@@ -14,14 +14,14 @@ android {
         applicationId = "io.github.clovercmd.otozuku"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         vectorDrawables { useSupportLibrary = true }
     }
 
     buildTypes {
         release {
-            // v0.1.0 is debug-signed for sideload testing until a release
+            // Releases are debug-signed for sideload testing until a release
             // keystore is provided through CI secrets. See README.
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true

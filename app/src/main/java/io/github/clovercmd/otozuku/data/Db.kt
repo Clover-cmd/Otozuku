@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
@@ -58,6 +60,28 @@ data class LogEntity(
     val undone: Boolean = false,
 )
 
+/** Snapshot taken automatically before a debloat/batch freeze or uninstall. */
+@Entity(tableName = "restore_points")
+data class RestorePointEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val createdAt: Long = System.currentTimeMillis(),
+    val label: String,
+    val actionType: String,
+    /** Encoded RestoreItem lines, see RestoreCodec. */
+    val itemsEncoded: String = "",
+    val restored: Boolean = false,
+)
+
+@Dao
+interface RestorePointDao {
+    @Query("SELECT * FROM restore_points ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<RestorePointEntity>>
+
+    @Insert suspend fun insert(point: RestorePointEntity): Long
+    @Update suspend fun update(point: RestorePointEntity)
+    @Query("DELETE FROM restore_points WHERE id = :id") suspend fun delete(id: Long)
+}
+
 @Dao
 interface RoutineDao {
     @Query("SELECT * FROM routines ORDER BY createdAt DESC")
@@ -104,21 +128,40 @@ interface LogDao {
 }
 
 @Database(
-    entities = [RoutineEntity::class, ProfileEntity::class, LogEntity::class],
-    version = 1,
+    entities = [
+        RoutineEntity::class, ProfileEntity::class, LogEntity::class,
+        RestorePointEntity::class,
+    ],
+    version = 2,
     exportSchema = false,
 )
 abstract class OtozukuDb : RoomDatabase() {
     abstract fun routines(): RoutineDao
     abstract fun profiles(): ProfileDao
     abstract fun logs(): LogDao
+    abstract fun restorePoints(): RestorePointDao
 
     companion object {
+        /** v1 -> v2 adds restore points; existing routines/profiles/logs are kept. */
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS restore_points (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "createdAt INTEGER NOT NULL, label TEXT NOT NULL, " +
+                        "actionType TEXT NOT NULL, itemsEncoded TEXT NOT NULL, " +
+                        "restored INTEGER NOT NULL)"
+                )
+            }
+        }
+
         @Volatile private var instance: OtozukuDb? = null
         fun get(context: Context): OtozukuDb = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(
                 context.applicationContext, OtozukuDb::class.java, "otozuku.db"
-            ).fallbackToDestructiveMigration().build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2)
+                .fallbackToDestructiveMigration()
+                .build().also { instance = it }
         }
     }
 }

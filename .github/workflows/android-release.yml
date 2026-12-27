@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versi rilis, contoh v0.1.0'
+        description: 'Versi rilis, contoh v0.2.0'
         required: true
-        default: 'v0.1.0'
+        default: 'v0.2.0'
 
 permissions:
   contents: write
@@ -58,6 +58,15 @@ jobs:
             dengan pemulihan, dan ekspor/impor JSON. Butuh Android 11+
             dan Shizuku yang berjalan.
 
+            Baru di v0.2 — App Manager + Debloat Aman: daftar aplikasi
+            pengguna/sistem/nonaktif/ter-uninstall dengan cari, filter,
+            urutan, dan multi-select; aksi bekukan, aktifkan, paksa
+            berhenti, hapus cache/data, uninstall untuk user ini, dan
+            pulihkan; klasifikasi risiko debloat konservatif dengan
+            perlindungan komponen kritis dan peran bawaan; preset
+            konservatif dengan pratinjau; restore point otomatis sebelum
+            batch; ekspor/impor preset JSON tervalidasi.
+
             Dibuat oleh **Fikri** — TikTok [@gtfelaina](https://www.tiktok.com/@gtfelaina) ·
             GitHub [Clover-cmd](https://github.com/Clover-cmd)
 
@@ -68,5 +77,8 @@ jobs:
             > uninstall versi lama sebelum update.
             >
             > Catatan QA: build dan unit test lulus, tetapi runtime
-            > Shizuku, pemicu latar, dan aksi per OEM masih perlu
-            > diuji di perangkat nyata. Laporkan hasil uji lewat Issues.
+            > Shizuku, pemicu latar, dan aksi package per OEM/Android
+            > masih perlu diuji di perangkat nyata. Untuk debloat,
+            > bekukan dulu dan amati sebelum uninstall; restore point
+            > dibuat otomatis sebelum batch. Laporkan hasil uji lewat
+            > Issues.

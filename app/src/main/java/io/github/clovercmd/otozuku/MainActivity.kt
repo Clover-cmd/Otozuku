@@ -79,6 +79,7 @@ import io.github.clovercmd.otozuku.engine.AutomationEngine
 import io.github.clovercmd.otozuku.service.AutomationService
 import io.github.clovercmd.otozuku.shizuku.ShizukuManager
 import io.github.clovercmd.otozuku.shizuku.ShizukuState
+import io.github.clovercmd.otozuku.ui.AppsTab
 import io.github.clovercmd.otozuku.ui.Brand
 import io.github.clovercmd.otozuku.ui.OtozukuTheme
 import io.github.clovercmd.otozuku.ui.ProfileEditorScreen
@@ -109,7 +110,8 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Tab(val label: String) {
-    HOME("Beranda"), ROUTINES("Rangkaian"), PROFILES("Profil"), LOGS("Jejak"), ABOUT("Tentang")
+    HOME("Beranda"), ROUTINES("Rangkaian"), APPS("Aplikasi"),
+    PROFILES("Profil"), LOGS("Jejak"), ABOUT("Tentang")
 }
 
 private sealed interface Screen {
@@ -198,6 +200,11 @@ private fun OtozukuAppUi() {
                     label = { Text(Tab.ROUTINES.label) }
                 )
                 NavigationBarItem(
+                    selected = tab == Tab.APPS, onClick = { tab = Tab.APPS },
+                    icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+                    label = { Text(Tab.APPS.label) }
+                )
+                NavigationBarItem(
                     selected = tab == Tab.PROFILES, onClick = { tab = Tab.PROFILES },
                     icon = { Icon(Icons.Filled.Star, contentDescription = null) },
                     label = { Text(Tab.PROFILES.label) }
@@ -241,6 +248,7 @@ private fun OtozukuAppUi() {
                     routines = routines,
                     onEdit = { screen = Screen.EditRoutine(it) },
                 )
+                Tab.APPS -> AppsTab(shizukuState = shizukuState)
                 Tab.PROFILES -> ProfilesTab(
                     profiles = profiles,
                     onEdit = { screen = Screen.EditProfile(it) },

@@ -176,6 +176,13 @@ object AutomationEngine {
             ActionType.UNFREEZE_APP ->
                 "pm enable $v" to listOf(OtoAction(ActionType.FREEZE_APP, v))
             ActionType.FORCE_STOP -> "am force-stop $v" to emptyList()
+            ActionType.CLEAR_CACHE ->
+                "pm clear --cache-only --user 0 $v" to emptyList()
+            ActionType.CLEAR_DATA -> "pm clear --user 0 $v" to emptyList()
+            ActionType.UNINSTALL_USER ->
+                "pm uninstall --user 0 $v" to listOf(OtoAction(ActionType.RESTORE_APP, v))
+            ActionType.RESTORE_APP ->
+                "cmd package install-existing --user 0 $v" to emptyList()
             ActionType.REFRESH_RATE ->
                 ("settings put system peak_refresh_rate $v; " +
                     "settings put system min_refresh_rate $v") to
@@ -198,12 +205,25 @@ object AutomationEngine {
             else -> return ActionOutcome(action, false, "Aksi tidak dikenal.")
         }
         val result = ShizukuManager.execute(context, command)
+        // PackageManager shell commands often exit 0 while printing
+        // "Failure [...]" or an exception, so inspect the output too.
+        val packageAction = action.type in setOf(
+            ActionType.FREEZE_APP, ActionType.UNFREEZE_APP, ActionType.CLEAR_CACHE,
+            ActionType.CLEAR_DATA, ActionType.UNINSTALL_USER, ActionType.RESTORE_APP,
+        )
+        val outputFailed = packageAction && (
+            result.output.contains("Failure", ignoreCase = true) ||
+                result.output.contains("Exception", ignoreCase = true) ||
+                result.output.contains("Error:", ignoreCase = true) ||
+                result.output.contains("Unknown option", ignoreCase = true)
+            )
+        val success = result.success && !outputFailed
         val message = when {
-            result.success -> result.output.ifBlank { "Berhasil." }
+            success -> result.output.ifBlank { "Berhasil." }
             result.output.isNotBlank() -> result.output
             else -> "Perintah gagal (exit ${result.exitCode}). Perangkat/OEM mungkin membatasi aksi ini."
         }
-        return ActionOutcome(action, result.success, message, if (result.success) undo else emptyList())
+        return ActionOutcome(action, success, message, if (success) undo else emptyList())
     }
 
     fun notify(context: Context, text: String) {

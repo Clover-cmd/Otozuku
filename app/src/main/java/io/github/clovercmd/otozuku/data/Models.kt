@@ -35,6 +35,10 @@ enum class ActionType(val label: String, val risk: Risk, val needsValue: Boolean
     BATTERY_SAVER("Hemat baterai (on/off)", Risk.AMAN, true, "on atau off"),
     PRIVATE_DNS("Private DNS (hostname/off)", Risk.HATI_HATI, true, "contoh dns.google atau off"),
     OPEN_APP("Buka aplikasi", Risk.AMAN, true, "package aplikasi"),
+    CLEAR_CACHE("Hapus cache aplikasi", Risk.AMAN, true, "package aplikasi"),
+    CLEAR_DATA("Hapus data aplikasi", Risk.HATI_HATI, true, "package aplikasi"),
+    UNINSTALL_USER("Uninstall aplikasi untuk user ini", Risk.HATI_HATI, true, "package aplikasi"),
+    RESTORE_APP("Pulihkan aplikasi (install-existing)", Risk.AMAN, true, "package aplikasi"),
     NOTIFY("Tampilkan notifikasi", Risk.AMAN, true, "isi notifikasi"),
     RUN_PROFILE("Jalankan profil", Risk.AMAN, true, "nama profil"),
     SHELL("Shell command (mode ahli)", Risk.AHLI, true, "perintah shell"),
@@ -96,12 +100,32 @@ object Validation {
         "android", "com.android.systemui", "com.android.settings",
         "com.android.phone", "com.android.server.telecom",
         "moe.shizuku.privileged.api", "io.github.clovercmd.otozuku",
-        "com.google.android.gms", "com.android.packageinstaller",
-        "com.google.android.packageinstaller",
+        "com.google.android.gms", "com.google.android.gsf",
+        "com.android.packageinstaller", "com.google.android.packageinstaller",
+        "com.android.permissioncontroller", "com.google.android.permissioncontroller",
+        "com.android.bluetooth", "com.android.nfc", "com.android.shell",
+        "com.android.keychain", "com.android.certinstaller",
+        "com.android.vpndialogs", "com.android.externalstorage",
+        "com.android.documentsui", "com.android.managedprovisioning",
+        "com.android.providers.settings", "com.android.providers.media",
+        "com.android.providers.media.module", "com.android.providers.downloads",
+        "com.android.providers.telephony", "com.android.providers.contacts",
+        "com.android.providers.calendar", "com.android.inputdevices",
+        "com.android.wifi.resources", "com.android.tethering",
+        "com.google.android.webview", "com.android.webview",
+    )
+
+    /** Prefixes whose packages are treated as critical system components. */
+    val protectedPrefixes: List<String> = listOf(
+        "com.android.providers.", "com.android.server.",
+        "com.qualcomm.", "com.mediatek.", "vendor.",
     )
 
     fun isValidPackage(value: String): Boolean = packageRegex.matches(value.trim())
-    fun isProtected(value: String): Boolean = value.trim() in protectedPackages
+    fun isProtected(value: String): Boolean {
+        val v = value.trim()
+        return v in protectedPackages || protectedPrefixes.any { v.startsWith(it) }
+    }
     fun isValidHostname(value: String): Boolean = hostnameRegex.matches(value.trim())
     fun isValidTime(value: String): Boolean = timeRegex.matches(value.trim())
 
@@ -110,10 +134,15 @@ object Validation {
         val v = action.value.trim()
         return when (action.type) {
             ActionType.FREEZE_APP, ActionType.UNFREEZE_APP,
-            ActionType.FORCE_STOP, ActionType.OPEN_APP -> when {
+            ActionType.FORCE_STOP, ActionType.OPEN_APP,
+            ActionType.CLEAR_CACHE, ActionType.CLEAR_DATA,
+            ActionType.UNINSTALL_USER, ActionType.RESTORE_APP -> when {
                 !isValidPackage(v) -> "Package aplikasi tidak valid: $v"
-                action.type == ActionType.FREEZE_APP && isProtected(v) ->
-                    "Aplikasi sistem penting dilindungi dan tidak boleh dibekukan: $v"
+                action.type in setOf(
+                    ActionType.FREEZE_APP, ActionType.CLEAR_DATA,
+                    ActionType.UNINSTALL_USER,
+                ) && isProtected(v) ->
+                    "Aplikasi sistem penting dilindungi dan tidak boleh diubah dengan cara ini: $v"
                 else -> null
             }
             ActionType.REFRESH_RATE -> {

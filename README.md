@@ -14,7 +14,7 @@ GitHub [Clover-cmd](https://github.com/Clover-cmd)
 
 APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases).
 
-> Catatan signing: APK v0.1.0 ditandatangani dengan debug key untuk
+> Catatan signing: APK ditandatangani dengan debug key untuk
 > sideload/testing, belum release-signed dan belum siap Play Store.
 > Android mungkin meminta izin "Install unknown apps". Bila signing key
 > berubah di versi berikutnya, kamu mungkin perlu uninstall versi lama
@@ -52,8 +52,56 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
   ekspor/impor JSON.
 - **Tentang** — versi, lisensi, GitHub, dan kredit pembuat.
 
-Belum masuk v0.1: firewall per aplikasi, module store, debloat massal,
-editor blok visual, sinkronisasi cloud, Android TV/Wear OS.
+Belum masuk: firewall per aplikasi, module store, editor blok visual,
+sinkronisasi cloud, Android TV/Wear OS.
+
+## Fitur v0.2 — App Manager + Debloat Aman
+
+- **Tab Aplikasi** — daftar aplikasi pengguna, sistem, nonaktif/dibekukan,
+  ditangguhkan, dan yang ter-uninstall untuk user ini; ikon, versi,
+  ukuran APK/data/cache (data/cache butuh izin Akses Penggunaan),
+  pemasang, SDK, dan izin ringkas. Cari, filter, urutkan nama/ukuran/
+  terbaru, dan multi-select untuk aksi batch.
+- **Aksi aplikasi** — bekukan, aktifkan, paksa berhenti, hapus cache,
+  hapus data, uninstall untuk user ini, pulihkan (install-existing),
+  buka aplikasi, dan buka Info aplikasi. Semua aksi destruktif memakai
+  konfirmasi yang menjelaskan dampak dan bisa/tidaknya dibatalkan, dan
+  tercatat di Jejak. Aksi yang sama juga tersedia sebagai aksi rangkaian
+  otomasi (hapus cache/data, uninstall, pulihkan).
+- **Klasifikasi risiko debloat** — Aman / Hati-hati / Berbahaya-dilindungi /
+  Tidak dikenal, dengan alasan yang ditampilkan. "Aman" hanya untuk
+  aplikasi pengguna dan daftar kurasi konservatif aplikasi
+  konsumen/preload opsional; aplikasi layanan OEM/Google berlabel
+  Hati-hati; komponen kritis dan pemegang peran bawaan saat ini
+  (launcher, keyboard, telepon, SMS, browser) dilindungi dan tidak bisa
+  masuk batch debloat. Label adalah panduan konservatif, bukan jaminan.
+- **Preset konservatif + pratinjau** — satu ketuk memilih aplikasi sistem
+  berlabel Aman, lalu pratinjau menampilkan daftar, pilihan bekukan vs
+  uninstall-user, dan aplikasi dilindungi yang dilewati sebelum eksekusi.
+- **Restore point otomatis** — sebelum batch bekukan/uninstall, Otozuku
+  menyimpan snapshot package/status/aksi/waktu. Restore point bisa
+  dipulihkan semua dari tab Aplikasi; data yang sudah terhapus tidak
+  kembali.
+- **Ekspor/impor preset JSON** — preset berisi package, aksi, label
+  risiko, dan catatan; impor divalidasi ketat (package tidak valid,
+  duplikat, atau aplikasi kritis ditolak) dan tidak langsung
+  mengeksekusi apa pun. Label risiko di file dihitung ulang dari kondisi
+  perangkat saat pratinjau.
+
+### Keamanan debloat
+
+Bekukan dulu, amati beberapa hari, baru uninstall bila perlu. Uninstall
+untuk user ini pada aplikasi sistem tidak menghapus APK dari partisi
+sistem, sehingga umumnya bisa dipulihkan dengan install-existing, tetapi
+data aplikasi hilang dan sebagian OEM membatasi aksi ini. Hapus data
+tidak bisa dibatalkan. Bila perangkat bermasalah setelah debloat,
+pulihkan restore point terakhir dari tab Aplikasi; bila Otozuku tidak
+bisa dibuka, gunakan ADB: `adb shell cmd package install-existing
+<package>` atau `adb shell pm enable <package>`.
+
+Otozuku meminta izin `QUERY_ALL_PACKAGES` agar App Manager bisa melihat
+semua package termasuk yang nonaktif/ter-uninstall untuk user ini.
+Distribusi saat ini lewat sideload GitHub Releases.
 
 ## Batas akses ADB vs root
 
