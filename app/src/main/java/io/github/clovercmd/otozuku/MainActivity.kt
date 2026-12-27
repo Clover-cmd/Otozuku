@@ -38,8 +38,6 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -80,6 +78,8 @@ import io.github.clovercmd.otozuku.service.AutomationService
 import io.github.clovercmd.otozuku.shizuku.ShizukuManager
 import io.github.clovercmd.otozuku.shizuku.ShizukuState
 import io.github.clovercmd.otozuku.ui.AppsTab
+import io.github.clovercmd.otozuku.ui.GlassCard
+import io.github.clovercmd.otozuku.ui.LiquidGlassBackground
 import io.github.clovercmd.otozuku.ui.Brand
 import io.github.clovercmd.otozuku.ui.OtozukuTheme
 import io.github.clovercmd.otozuku.ui.ProfileEditorScreen
@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
         }
-        setContent { OtozukuTheme { OtozukuAppUi() } }
+        setContent { OtozukuTheme { LiquidGlassBackground { OtozukuAppUi() } } }
     }
 
     override fun onResume() {
@@ -173,8 +173,12 @@ private fun OtozukuAppUi() {
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
+                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                ),
                 title = {
                     Column {
                         Text("Otozuku", fontWeight = FontWeight.Bold)
@@ -188,36 +192,39 @@ private fun OtozukuAppUi() {
             )
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(
+                containerColor = Brand.SurfaceVariant,
+                tonalElevation = 0.dp,
+            ) {
                 NavigationBarItem(
                     selected = tab == Tab.HOME, onClick = { tab = Tab.HOME },
                     icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                    label = { Text(Tab.HOME.label) }
+                    label = { Text(Tab.HOME.label) }, colors = navItemColors()
                 )
                 NavigationBarItem(
                     selected = tab == Tab.ROUTINES, onClick = { tab = Tab.ROUTINES },
                     icon = { Icon(Icons.Filled.List, contentDescription = null) },
-                    label = { Text(Tab.ROUTINES.label) }
+                    label = { Text(Tab.ROUTINES.label) }, colors = navItemColors()
                 )
                 NavigationBarItem(
                     selected = tab == Tab.APPS, onClick = { tab = Tab.APPS },
                     icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                    label = { Text(Tab.APPS.label) }
+                    label = { Text(Tab.APPS.label) }, colors = navItemColors()
                 )
                 NavigationBarItem(
                     selected = tab == Tab.PROFILES, onClick = { tab = Tab.PROFILES },
                     icon = { Icon(Icons.Filled.Star, contentDescription = null) },
-                    label = { Text(Tab.PROFILES.label) }
+                    label = { Text(Tab.PROFILES.label) }, colors = navItemColors()
                 )
                 NavigationBarItem(
                     selected = tab == Tab.LOGS, onClick = { tab = Tab.LOGS },
                     icon = { Icon(Icons.Filled.Refresh, contentDescription = null) },
-                    label = { Text(Tab.LOGS.label) }
+                    label = { Text(Tab.LOGS.label) }, colors = navItemColors()
                 )
                 NavigationBarItem(
                     selected = tab == Tab.ABOUT, onClick = { tab = Tab.ABOUT },
                     icon = { Icon(Icons.Filled.Info, contentDescription = null) },
-                    label = { Text(Tab.ABOUT.label) }
+                    label = { Text(Tab.ABOUT.label) }, colors = navItemColors()
                 )
             }
         },
@@ -261,6 +268,15 @@ private fun OtozukuAppUi() {
 }
 
 @Composable
+private fun navItemColors() = androidx.compose.material3.NavigationBarItemDefaults.colors(
+    selectedIconColor = Brand.Lime,
+    selectedTextColor = Brand.OnDark,
+    indicatorColor = Brand.Lime.copy(alpha = 0.22f),
+    unselectedIconColor = Brand.Muted,
+    unselectedTextColor = Brand.Muted,
+)
+
+@Composable
 private fun StatusCard(state: ShizukuState) {
     val context = LocalContext.current
     val (color, explanation) = when (state) {
@@ -276,7 +292,7 @@ private fun StatusCard(state: ShizukuState) {
         ShizukuState.ACTIVE_ROOT -> Brand.Lime to
             "Mode root: akses paling luas. Tetap hati-hati dengan aksi berlabel Ahli."
     }
-    Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+    GlassCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -338,7 +354,7 @@ private fun HomeTab(
             Spacer(Modifier.height(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 profiles.take(4).forEach { profile ->
-                    Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+                    GlassCard {
                         Row(
                             Modifier.padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -392,10 +408,7 @@ private fun HomeTab(
 
 @Composable
 private fun StatCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = Brand.Surface),
-        modifier = modifier
-    ) {
+    GlassCard(modifier = modifier) {
         Column(Modifier.padding(16.dp)) {
             Text(value, style = MaterialTheme.typography.headlineMedium, color = Brand.Lime)
             Text(label, color = Brand.Muted)
@@ -425,7 +438,7 @@ private fun RoutinesTab(routines: List<RoutineEntity>, onEdit: (RoutineEntity?) 
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(routines, key = { it.id }) { routine ->
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
@@ -517,7 +530,7 @@ private fun ProfilesTab(profiles: List<ProfileEntity>, onEdit: (ProfileEntity?) 
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(profiles, key = { it.id }) { profile ->
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -571,7 +584,7 @@ private fun LogCard(log: LogEntity, showUndo: Boolean) {
     val time = remember(log.timestamp) {
         SimpleDateFormat("dd MMM yyyy HH:mm:ss", Locale("id", "ID")).format(Date(log.timestamp))
     }
-    Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+    GlassCard {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -695,7 +708,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Otozuku", style = MaterialTheme.typography.headlineMedium, color = Brand.Lime)
                     Text("Android bergerak sendiri, lewat Shizuku.", color = Brand.Muted)
@@ -709,7 +722,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Dibuat oleh", style = MaterialTheme.typography.titleMedium)
                     Text("Fikri", fontWeight = FontWeight.Bold)
@@ -723,7 +736,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -751,7 +764,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Cadangan", style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -770,7 +783,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Lisensi & batas akses", style = MaterialTheme.typography.titleMedium)
                     Text(

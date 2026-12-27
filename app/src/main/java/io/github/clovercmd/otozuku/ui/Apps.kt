@@ -30,8 +30,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -279,7 +277,7 @@ fun AppsTab(shizukuState: ShizukuState) {
         }
         if (!shizukuActive) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+                GlassCard {
                     Row(
                         Modifier.padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -295,7 +293,7 @@ fun AppsTab(shizukuState: ShizukuState) {
             }
         }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Debloat Aman", style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -371,7 +369,7 @@ fun AppsTab(shizukuState: ShizukuState) {
                     SimpleDateFormat("dd MMM yyyy HH:mm", Locale("id", "ID"))
                         .format(Date(point.createdAt))
                 }
-                Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+                GlassCard {
                     Column(
                         Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -422,6 +420,18 @@ fun AppsTab(shizukuState: ShizukuState) {
                         selected = filter == option,
                         onClick = { filter = option },
                         label = { Text(option.label) },
+                        colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                            containerColor = Brand.Surface,
+                            labelColor = Brand.Muted,
+                            selectedContainerColor = Brand.Lime.copy(alpha = 0.28f),
+                            selectedLabelColor = Brand.OnDark,
+                        ),
+                        border = androidx.compose.material3.FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = filter == option,
+                            borderColor = Brand.GlassBorder,
+                            selectedBorderColor = Brand.Lime.copy(alpha = 0.65f),
+                        ),
                     )
                 }
             }
@@ -454,7 +464,7 @@ fun AppsTab(shizukuState: ShizukuState) {
         }
         if (selectedApps.isNotEmpty()) {
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Brand.SurfaceVariant)) {
+                GlassCard(strong = true) {
                     Column(
                         Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -816,7 +826,7 @@ private fun AppRow(
             value = loaded
         }
     }
-    Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+    GlassCard(elevation = 2.dp) {
         Row(
             Modifier.fillMaxWidth().clickable { onClick() }.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically

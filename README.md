@@ -55,6 +55,17 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 Belum masuk: firewall per aplikasi, module store, editor blok visual,
 sinkronisasi cloud, Android TV/Wear OS.
 
+## UI Liquid Glass (v0.2.1)
+
+Seluruh antarmuka memakai bahasa visual Liquid Glass di atas identitas
+Graphite Circuit: permukaan kaca translucent berlapis, highlight
+specular di tepi atas kartu, border kaca tipis, bayangan lembut, dan
+gradasi graphite dengan pendaran electric lime/cyan. Lapisan pendaran
+diblur di Android 12+ sehingga kartu terbaca seperti kaca buram;
+perangkat lebih lama memakai translucency yang sama tanpa blur.
+Alpha permukaan dijaga tinggi agar teks tetap kontras dan terbaca,
+termasuk dialog yang hampir opak.
+
 ## Fitur v0.2 — App Manager + Debloat Aman
 
 - **Tab Aplikasi** — daftar aplikasi pengguna, sistem, nonaktif/dibekukan,

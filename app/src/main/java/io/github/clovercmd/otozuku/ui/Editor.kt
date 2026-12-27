@@ -20,8 +20,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -84,8 +83,8 @@ fun <T> EnumDropdown(
     Column {
         Text(label, style = MaterialTheme.typography.labelMedium, color = Brand.Muted)
         Spacer(Modifier.height(4.dp))
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Brand.SurfaceVariant),
+        GlassCard(
+            strong = true,
             modifier = Modifier.fillMaxWidth().clickable { expanded = true }
         ) {
             Text(
@@ -175,7 +174,7 @@ fun ActionEditorList(
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         actions.forEachIndexed { index, action ->
-            Card(colors = CardDefaults.cardColors(containerColor = Brand.Surface)) {
+            GlassCard {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -306,8 +305,12 @@ fun RoutineEditorScreen(
     var error by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
+                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                ),
                 title = { Text(if (existing == null) "Rangkaian baru" else "Edit rangkaian") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -437,8 +440,12 @@ fun ProfileEditorScreen(
     var error by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
+                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                ),
                 title = { Text(if (existing == null) "Profil baru" else "Edit profil") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

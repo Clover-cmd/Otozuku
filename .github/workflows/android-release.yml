@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versi rilis, contoh v0.2.0'
+        description: 'Versi rilis, contoh v0.2.1'
         required: true
-        default: 'v0.2.0'
+        default: 'v0.2.1'
 
 permissions:
   contents: write
@@ -66,6 +66,12 @@ jobs:
             perlindungan komponen kritis dan peran bawaan; preset
             konservatif dengan pratinjau; restore point otomatis sebelum
             batch; ekspor/impor preset JSON tervalidasi.
+
+            v0.2.1 — UI Liquid Glass di seluruh aplikasi: permukaan kaca
+            translucent berlapis, highlight specular, border kaca tipis,
+            gradasi graphite dengan pendaran lime/cyan, blur pendaran di
+            Android 12+ dengan fallback translucency di perangkat lama,
+            tanpa mengorbankan keterbacaan teks.
 
             Dibuat oleh **Fikri** — TikTok [@gtfelaina](https://www.tiktok.com/@gtfelaina) ·
             GitHub [Clover-cmd](https://github.com/Clover-cmd)
