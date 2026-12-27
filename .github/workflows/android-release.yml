@@ -66,3 +66,7 @@ jobs:
             > mungkin meminta izin "Install unknown apps". Bila signing
             > key berubah di versi berikutnya, kamu mungkin perlu
             > uninstall versi lama sebelum update.
+            >
+            > Catatan QA: build dan unit test lulus, tetapi runtime
+            > Shizuku, pemicu latar, dan aksi per OEM masih perlu
+            > diuji di perangkat nyata. Laporkan hasil uji lewat Issues.
