@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Circuit ring forming the letter O -->
+    <path
+        android:pathData="M54,20 a34,34 0 1,0 0.01,0"
+        android:strokeWidth="6"
+        android:strokeColor="#8DFF2F"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,20 a34,34 0 0,1 30,17"
+        android:strokeWidth="6"
+        android:strokeColor="#00CFFF"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Trigger spark, lower left -->
+    <path
+        android:pathData="M30,68 L24,84 L33,84 L28,96 L44,78 L35,78 L40,68 Z"
+        android:fillColor="#8DFF2F" />
+    <!-- Switch node, center -->
+    <path
+        android:pathData="M42,47 h24 a7,7 0 0,1 0,14 h-24 a7,7 0 0,1 0,-14 Z"
+        android:fillColor="#00CFFF" />
+    <path
+        android:pathData="M61,50 a4,4 0 1,0 0.01,0"
+        android:fillColor="#111417" />
+    <!-- Action play node, upper right -->
+    <path
+        android:pathData="M78,26 a11,11 0 1,0 0.01,0"
+        android:strokeWidth="4"
+        android:strokeColor="#8DFF2F"
+        android:fillColor="#111417" />
+    <path
+        android:pathData="M75,21 L84,26 L75,31 Z"
+        android:fillColor="#8DFF2F" />
+</vector>
