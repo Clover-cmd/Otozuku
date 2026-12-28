@@ -301,8 +301,7 @@ class WarnetKuTest {
     @Test
     fun importLegacyWarnetKuState() {
         val pcs = (1..7).joinToString(",") { i ->
-            """{"id":"pc-$i","name":"PC $i","spec":"","monitor":"","keyboard":"","mouse":""" +
-                """"headset":"","status":"kosong","note":"","repairs":[],"col":$i,"row":1}"""
+            """{"id":"pc-$i","name":"PC $i","spec":"","monitor":"","keyboard":"","mouse":"","headset":"","status":"kosong","note":"","repairs":[],"col":$i,"row":1}"""
         }
         val legacy = """
             {
