@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versi rilis, contoh v0.2.1'
+        description: 'Versi rilis, contoh v1.0.0'
         required: true
-        default: 'v0.2.1'
+        default: 'v1.0.0'
 
 permissions:
   contents: write
@@ -73,6 +73,20 @@ jobs:
             Android 12+ dengan fallback translucency di perangkat lama,
             tanpa mengorbankan keterbacaan teks.
 
+            v1.0 Ultimate — dashboard kesehatan dan mode
+            Pemula/Lanjutan/Developer/Gaming; profil Gaming/Harian/Hemat
+            Daya/Streaming/Belajar/Tidur dengan preview dan rollback;
+            Labs Refresh/Rendering/DNS/Jaringan/Baterai/Tampilan/Sentuh/
+            Audio/Database/Thermal/Performa/Shell; Plugin Manager ZIP
+            dengan manifest, izin granular, Action, Web UI terisolasi,
+            hash SHA-256, plugin contoh, dan repository JSON HTTPS;
+            diagnostik, terminal, script, logcat, Permission/AppOps,
+            analisis dan ekstraksi APK/split, file browser/editor,
+            benchmark, backup Ultimate, otomasi plugin/profil/tweak/
+            script/Bluetooth/variabel, personalisasi, dan Quick Settings
+            tile. Marketplace Supabase, firewall penuh, kontrol GPU/
+            thermal OEM, dan FPS overlay belum diklaim live.
+
             Dibuat oleh **Fikri** — TikTok [@gtfelaina](https://www.tiktok.com/@gtfelaina) ·
             GitHub [Clover-cmd](https://github.com/Clover-cmd)
 
@@ -83,7 +97,7 @@ jobs:
             > uninstall versi lama sebelum update.
             >
             > Catatan QA: build dan unit test lulus, tetapi runtime
-            > Shizuku, pemicu latar, dan aksi package per OEM/Android
+            > Shizuku, plugin/Web UI, tweak OEM, pemicu latar, dan aksi package per OEM/Android
             > masih perlu diuji di perangkat nyata. Untuk debloat,
             > bekukan dulu dan amati sebelum uninstall; restore point
             > dibuat otomatis sebelum batch. Laporkan hasil uji lewat

@@ -27,6 +27,42 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
   berjalan (Wireless debugging, ADB, atau root).
 - Izin Shizuku diberikan ke Otozuku.
 
+## v1.0 Ultimate
+
+Otozuku Ultimate mengubah aplikasi otomasi menjadi pusat kontrol Android
+non-root yang tetap jujur soal batas Shizuku/ADB:
+
+- **Beranda Ultimate** — skor kesehatan perangkat, mode
+  Pemula/Lanjutan/Developer/Gaming, informasi perangkat/kernel/SELinux,
+  RAM/storage/baterai/suhu/jaringan, update checker GitHub Releases,
+  audit terakhir, banner galeri, dan profil Gaming, Harian, Hemat Daya,
+  Streaming, Belajar, serta Tidur dengan preview dan rollback.
+- **Labs** — kategori Refresh, Rendering, DNS, Jaringan, Baterai,
+  Tampilan, Sentuh, Audio, Database, Thermal, Performa, dan Shell.
+  Setiap tweak menampilkan nilai terbaca, penjelasan, risiko, perintah,
+  reset, dan error OEM apa adanya.
+- **Plugin Manager** — plugin ZIP original dengan manifest tervalidasi,
+  preview izin/risiko/hash SHA-256, log instalasi, enable/disable,
+  urutan, update, hapus, izin granular default-deny, Action yang
+  ditampilkan sebelum jalan, Web UI terisolasi, plugin contoh, dan
+  repository katalog JSON HTTPS dengan verifikasi hash. Panduan ada di
+  [`docs/plugin-sdk`](docs/plugin-sdk/README.md).
+- **Alat** — diagnostik, screenshot/screen record shell, input Developer
+  terkonfirmasi, terminal dengan command palette dan blokir perintah
+  destruktif, script manager, logcat, Permission/AppOps, analisis
+  aplikasi, ekstraksi APK/split, file browser/editor, dan benchmark.
+- **Otomasi lanjutan** — trigger Bluetooth, aksi plugin, profil Labs,
+  tweak, script tersimpan, variabel `{battery}`, `{charging}`, `{wifi}`,
+  dan `{time}`, serta Quick Settings tile.
+- **Personalisasi dan backup** — aksen Liquid Glass, navigasi bawah atau
+  samping, kepadatan UI, bahasa Indonesia/Inggris untuk navigasi utama,
+  banner, dan backup/impor pengaturan Ultimate JSON.
+
+Akun developer, marketplace Supabase, rating/komentar, firewall penuh,
+kontrol GPU/thermal OEM, dan FPS overlay belum diklaim live. Repository
+JSON publik adalah fondasi Library yang sudah berfungsi; rencana fase
+berikutnya ada di [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
 ## Fitur v0.1
 
 - **Beranda** — status Shizuku (belum terpasang / belum berjalan / belum
@@ -52,8 +88,8 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
   ekspor/impor JSON.
 - **Tentang** — versi, lisensi, GitHub, dan kredit pembuat.
 
-Belum masuk: firewall per aplikasi, module store, editor blok visual,
-sinkronisasi cloud, Android TV/Wear OS.
+Belum masuk: firewall penuh per aplikasi, marketplace terpusat, editor
+blok visual, sinkronisasi cloud, Android TV/Wear OS.
 
 ## UI Liquid Glass (v0.2.1)
 

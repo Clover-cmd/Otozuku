@@ -10,6 +10,7 @@ import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.bluetooth.BluetoothAdapter
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.Network
@@ -108,6 +109,12 @@ class AutomationService : Service() {
                     Intent.ACTION_SCREEN_ON -> fire(TriggerType.SCREEN_ON)
                     Intent.ACTION_SCREEN_OFF -> fire(TriggerType.SCREEN_OFF)
                     Intent.ACTION_BATTERY_CHANGED -> onBatteryChanged()
+                    BluetoothAdapter.ACTION_STATE_CHANGED -> {
+                        when (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
+                            BluetoothAdapter.STATE_ON -> fire(TriggerType.BLUETOOTH_ON)
+                            BluetoothAdapter.STATE_OFF -> fire(TriggerType.BLUETOOTH_OFF)
+                        }
+                    }
                 }
             }
         }
@@ -118,6 +125,7 @@ class AutomationService : Service() {
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_BATTERY_CHANGED)
+            addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
         }
         ContextCompat.registerReceiver(this, r, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
     }

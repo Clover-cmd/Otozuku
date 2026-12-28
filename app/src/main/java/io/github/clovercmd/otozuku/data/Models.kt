@@ -13,6 +13,8 @@ enum class TriggerType(val label: String, val needsValue: Boolean, val valueHint
     WIFI_OFF("Wi-Fi terputus", false, ""),
     APP_OPENED("Aplikasi dibuka", true, "package aplikasi"),
     BOOT("Perangkat selesai booting", false, ""),
+    BLUETOOTH_ON("Bluetooth menyala", false, ""),
+    BLUETOOTH_OFF("Bluetooth mati", false, ""),
 }
 
 enum class ConditionType(val label: String) {
@@ -42,6 +44,10 @@ enum class ActionType(val label: String, val risk: Risk, val needsValue: Boolean
     NOTIFY("Tampilkan notifikasi", Risk.AMAN, true, "isi notifikasi"),
     RUN_PROFILE("Jalankan profil", Risk.AMAN, true, "nama profil"),
     SHELL("Shell command (mode ahli)", Risk.AHLI, true, "perintah shell"),
+    RUN_PLUGIN("Jalankan aksi plugin", Risk.HATI_HATI, true, "pluginId/actionId"),
+    APPLY_LABS_PROFILE("Terapkan profil Labs", Risk.HATI_HATI, true, "Gaming/Harian/Hemat Daya/Streaming/Belajar/Tidur"),
+    APPLY_TWEAK("Terapkan tweak Labs", Risk.HATI_HATI, true, "tweakId=nilai"),
+    RUN_SCRIPT("Jalankan script tersimpan", Risk.AHLI, true, "nama script"),
 }
 
 data class OtoAction(val type: ActionType, val value: String = "") {
@@ -157,6 +163,18 @@ object Validation {
             ActionType.NOTIFY -> if (v.isEmpty()) "Isi notifikasi kosong" else null
             ActionType.RUN_PROFILE -> if (v.isEmpty()) "Nama profil kosong" else null
             ActionType.SHELL -> if (v.isEmpty()) "Perintah shell kosong" else null
+            ActionType.RUN_PLUGIN -> {
+                val parts = v.split("/")
+                if (parts.size != 2 || parts.any { it.isBlank() })
+                    "Format plugin harus pluginId/actionId" else null
+            }
+            ActionType.APPLY_LABS_PROFILE ->
+                if (v.isEmpty()) "Nama profil Labs kosong" else null
+            ActionType.APPLY_TWEAK ->
+                if (!v.contains("=") || v.substringBefore("=").isBlank() ||
+                    v.substringAfter("=").isBlank()) "Format tweak harus tweakId=nilai" else null
+            ActionType.RUN_SCRIPT ->
+                if (v.isEmpty()) "Nama script kosong" else null
         }
     }
 

@@ -45,6 +45,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -84,6 +87,12 @@ import io.github.clovercmd.otozuku.ui.Brand
 import io.github.clovercmd.otozuku.ui.OtozukuTheme
 import io.github.clovercmd.otozuku.ui.ProfileEditorScreen
 import io.github.clovercmd.otozuku.ui.RoutineEditorScreen
+import io.github.clovercmd.otozuku.ultimate.LabsTab
+import io.github.clovercmd.otozuku.ultimate.PluginTab
+import io.github.clovercmd.otozuku.ultimate.ToolsTab
+import io.github.clovercmd.otozuku.ultimate.UltimateDashboard
+import io.github.clovercmd.otozuku.ultimate.UltimatePrefs
+import io.github.clovercmd.otozuku.ultimate.UltimateSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,9 +118,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Tab(val label: String) {
-    HOME("Beranda"), ROUTINES("Rangkaian"), APPS("Aplikasi"),
-    PROFILES("Profil"), LOGS("Jejak"), ABOUT("Tentang")
+private enum class Tab(val label: String, val labelEn: String) {
+    HOME("Beranda", "Home"), LABS("Labs", "Labs"), PLUGIN("Plugin", "Plugins"),
+    APPS("Aplikasi", "Apps"), AUTOMATION("Otomasi", "Automation"),
+    TOOLS("Alat", "Tools"), SETTINGS("Pengaturan", "Settings")
 }
 
 private sealed interface Screen {
@@ -181,7 +191,7 @@ private fun OtozukuAppUi() {
                 ),
                 title = {
                     Column {
-                        Text("Otozuku", fontWeight = FontWeight.Bold)
+                        Text("Otozuku Ultimate", fontWeight = FontWeight.Bold)
                         Text(
                             "Android bergerak sendiri, lewat Shizuku.",
                             style = MaterialTheme.typography.labelMedium,
@@ -192,81 +202,142 @@ private fun OtozukuAppUi() {
             )
         },
         bottomBar = {
-            NavigationBar(
-                containerColor = Brand.SurfaceVariant,
-                tonalElevation = 0.dp,
-            ) {
-                NavigationBarItem(
-                    selected = tab == Tab.HOME, onClick = { tab = Tab.HOME },
-                    icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                    label = { Text(Tab.HOME.label) }, colors = navItemColors()
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.ROUTINES, onClick = { tab = Tab.ROUTINES },
-                    icon = { Icon(Icons.Filled.List, contentDescription = null) },
-                    label = { Text(Tab.ROUTINES.label) }, colors = navItemColors()
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.APPS, onClick = { tab = Tab.APPS },
-                    icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                    label = { Text(Tab.APPS.label) }, colors = navItemColors()
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.PROFILES, onClick = { tab = Tab.PROFILES },
-                    icon = { Icon(Icons.Filled.Star, contentDescription = null) },
-                    label = { Text(Tab.PROFILES.label) }, colors = navItemColors()
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.LOGS, onClick = { tab = Tab.LOGS },
-                    icon = { Icon(Icons.Filled.Refresh, contentDescription = null) },
-                    label = { Text(Tab.LOGS.label) }, colors = navItemColors()
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.ABOUT, onClick = { tab = Tab.ABOUT },
-                    icon = { Icon(Icons.Filled.Info, contentDescription = null) },
-                    label = { Text(Tab.ABOUT.label) }, colors = navItemColors()
-                )
+            if (!UltimatePrefs.sideNavigation(context)) {
+                NavigationBar(
+                    containerColor = Brand.SurfaceVariant,
+                    tonalElevation = 0.dp,
+                ) {
+                    Tab.entries.forEach { item ->
+                        NavigationBarItem(
+                            selected = tab == item, onClick = { tab = item },
+                            icon = {
+                                Icon(
+                                    when (item) {
+                                        Tab.HOME -> Icons.Filled.Home
+                                        Tab.LABS -> Icons.Filled.Star
+                                        Tab.PLUGIN -> Icons.Filled.Add
+                                        Tab.APPS -> Icons.Filled.List
+                                        Tab.AUTOMATION -> Icons.Filled.PlayArrow
+                                        Tab.TOOLS -> Icons.Filled.Settings
+                                        Tab.SETTINGS -> Icons.Filled.Info
+                                    },
+                                    contentDescription = null
+                                )
+                            },
+                            label = {
+                                Text(
+                                    if (UltimatePrefs.language(context) == "en")
+                                        item.labelEn else item.label
+                                )
+                            },
+                            colors = navItemColors()
+                        )
+                    }
+                }
             }
         },
         floatingActionButton = {
-            when (tab) {
-                Tab.ROUTINES -> FloatingActionButton(
+            if (tab == Tab.AUTOMATION) {
+                FloatingActionButton(
                     onClick = { screen = Screen.EditRoutine(null) },
                     containerColor = Brand.Lime, contentColor = Color(0xFF14240A)
                 ) { Icon(Icons.Filled.Add, contentDescription = "Rangkaian baru") }
-                Tab.PROFILES -> FloatingActionButton(
-                    onClick = { screen = Screen.EditProfile(null) },
-                    containerColor = Brand.Lime, contentColor = Color(0xFF14240A)
-                ) { Icon(Icons.Filled.Add, contentDescription = "Profil baru") }
-                else -> Unit
             }
         }
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            when (tab) {
-                Tab.HOME -> HomeTab(
-                    shizukuState = shizukuState,
-                    routines = routines,
-                    profiles = profiles,
-                    latestLog = logs.firstOrNull(),
-                    onOpenRoutines = { tab = Tab.ROUTINES },
-                )
-                Tab.ROUTINES -> RoutinesTab(
-                    routines = routines,
-                    onEdit = { screen = Screen.EditRoutine(it) },
-                )
-                Tab.APPS -> AppsTab(shizukuState = shizukuState)
-                Tab.PROFILES -> ProfilesTab(
-                    profiles = profiles,
-                    onEdit = { screen = Screen.EditProfile(it) },
-                )
-                Tab.LOGS -> LogsTab(logs = logs)
-                Tab.ABOUT -> AboutTab(routines = routines, profiles = profiles)
+        Row(Modifier.fillMaxSize().padding(padding)) {
+            if (UltimatePrefs.sideNavigation(context)) {
+                NavigationRail(containerColor = Brand.SurfaceVariant) {
+                    Tab.entries.forEach { item ->
+                        NavigationRailItem(
+                            selected = tab == item,
+                            onClick = { tab = item },
+                            icon = {
+                                Icon(
+                                    when (item) {
+                                        Tab.HOME -> Icons.Filled.Home
+                                        Tab.LABS -> Icons.Filled.Star
+                                        Tab.PLUGIN -> Icons.Filled.Add
+                                        Tab.APPS -> Icons.Filled.List
+                                        Tab.AUTOMATION -> Icons.Filled.PlayArrow
+                                        Tab.TOOLS -> Icons.Filled.Settings
+                                        Tab.SETTINGS -> Icons.Filled.Info
+                                    },
+                                    contentDescription = null
+                                )
+                            },
+                            label = {
+                                Text(
+                                    if (UltimatePrefs.language(context) == "en")
+                                        item.labelEn else item.label
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+            Column(Modifier.weight(1f).fillMaxSize()) {
+                when (tab) {
+                    Tab.HOME -> HomeTab(
+                        shizukuState = shizukuState,
+                        routines = routines,
+                        profiles = profiles,
+                        logs = logs,
+                        onOpenRoutines = { tab = Tab.AUTOMATION },
+                        onOpenLabs = { tab = Tab.LABS },
+                        onOpenPlugins = { tab = Tab.PLUGIN },
+                        onOpenTools = { tab = Tab.TOOLS },
+                    )
+                    Tab.LABS -> LabsTab()
+                    Tab.PLUGIN -> PluginTab()
+                    Tab.APPS -> AppsTab(shizukuState = shizukuState)
+                    Tab.AUTOMATION -> AutomationTab(
+                        routines = routines,
+                        profiles = profiles,
+                        logs = logs,
+                        onEditRoutine = { screen = Screen.EditRoutine(it) },
+                        onEditProfile = { screen = Screen.EditProfile(it) },
+                    )
+                    Tab.TOOLS -> ToolsTab()
+                    Tab.SETTINGS -> AboutTab(routines = routines, profiles = profiles)
+                }
             }
         }
     }
 }
 
+@Composable
+private fun AutomationTab(
+    routines: List<RoutineEntity>,
+    profiles: List<ProfileEntity>,
+    logs: List<LogEntity>,
+    onEditRoutine: (RoutineEntity?) -> Unit,
+    onEditProfile: (ProfileEntity?) -> Unit,
+) {
+    var section by remember { mutableStateOf("Rangkaian") }
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            listOf("Rangkaian", "Profil", "Jejak").forEach { item ->
+                FilterChip(
+                    selected = section == item,
+                    onClick = { section = item },
+                    label = { Text(item) },
+                )
+            }
+            if (section == "Profil") {
+                TextButton(onClick = { onEditProfile(null) }) { Text("Profil baru") }
+            }
+        }
+        when (section) {
+            "Rangkaian" -> RoutinesTab(routines = routines, onEdit = onEditRoutine)
+            "Profil" -> ProfilesTab(profiles = profiles, onEdit = onEditProfile)
+            else -> LogsTab(logs = logs)
+        }
+    }
+}
 @Composable
 private fun navItemColors() = androidx.compose.material3.NavigationBarItemDefaults.colors(
     selectedIconColor = Brand.Lime,
@@ -333,8 +404,11 @@ private fun HomeTab(
     shizukuState: ShizukuState,
     routines: List<RoutineEntity>,
     profiles: List<ProfileEntity>,
-    latestLog: LogEntity?,
+    logs: List<LogEntity>,
     onOpenRoutines: () -> Unit,
+    onOpenLabs: () -> Unit,
+    onOpenPlugins: () -> Unit,
+    onOpenTools: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -342,6 +416,15 @@ private fun HomeTab(
         Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        item {
+            UltimateDashboard(
+                shizukuState = shizukuState,
+                logs = logs,
+                onOpenLabs = onOpenLabs,
+                onOpenPlugins = onOpenPlugins,
+                onOpenTools = onOpenTools,
+            )
+        }
         item { StatusCard(shizukuState) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -391,6 +474,7 @@ private fun HomeTab(
         item {
             Text("Eksekusi terakhir", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
+            val latestLog = logs.firstOrNull()
             if (latestLog == null) {
                 Text("Belum ada eksekusi. Buat rangkaian pertamamu.", color = Brand.Muted)
             } else {
@@ -782,6 +866,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
                 }
             }
         }
+        item { UltimateSettings() }
         item {
             GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

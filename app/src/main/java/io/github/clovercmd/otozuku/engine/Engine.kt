@@ -20,6 +20,11 @@ import io.github.clovercmd.otozuku.data.RoutineEntity
 import io.github.clovercmd.otozuku.data.Validation
 import io.github.clovercmd.otozuku.data.ActionCodec
 import io.github.clovercmd.otozuku.shizuku.ShizukuManager
+import io.github.clovercmd.otozuku.ultimate.AutomationVariables
+import io.github.clovercmd.otozuku.ultimate.LabsCatalog
+import io.github.clovercmd.otozuku.ultimate.PluginStore
+import io.github.clovercmd.otozuku.ultimate.TerminalSafety
+import io.github.clovercmd.otozuku.ultimate.UltimatePrefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -153,6 +158,92 @@ object AutomationEngine {
             ActionType.NOTIFY -> {
                 notify(context, v)
                 ActionOutcome(action, true, "Notifikasi ditampilkan.")
+            }
+            ActionType.RUN_PLUGIN -> {
+                val parts = v.split("/", limit = 2)
+                val plugin = PluginStore.list(context)
+                    .firstOrNull { it.manifest.id == parts.getOrNull(0) }
+                val pluginAction = plugin?.manifest?.actions
+                    ?.firstOrNull { it.id == parts.getOrNull(1) }
+                if (plugin == null || pluginAction == null) {
+                    ActionOutcome(action, false, "Plugin atau aksi tidak ditemukan: $v")
+                } else {
+                    val result = PluginStore.runAction(context, plugin, pluginAction)
+                    ActionOutcome(action, result.first, result.second)
+                }
+            }
+            ActionType.APPLY_LABS_PROFILE -> {
+                val commands = LabsCatalog.profileCommands(v)
+                if (commands.isEmpty()) {
+                    ActionOutcome(action, false, "Profil Labs tidak dikenal: $v")
+                } else {
+                    val applied = mutableListOf<io.github.clovercmd.otozuku.ultimate.TweakDefinition>()
+                    var failure: String? = null
+                    for ((tweak, option) in commands) {
+                        val result = ShizukuManager.execute(context, option.command)
+                        if (result.success) applied += tweak
+                        else {
+                            failure = "${tweak.title}: ${result.output.ifBlank { "gagal" }}"
+                            break
+                        }
+                    }
+                    if (failure == null) {
+                        ActionOutcome(action, true, "Profil Labs $v diterapkan (${applied.size} tweak).")
+                    } else {
+                        LabsCatalog.rollbackCommands(applied).forEach {
+                            ShizukuManager.execute(context, it)
+                        }
+                        ActionOutcome(action, false, "Profil Labs gagal dan di-rollback: $failure")
+                    }
+                }
+            }
+            ActionType.APPLY_TWEAK -> {
+                val tweakId = v.substringBefore("=")
+                val value = v.substringAfter("=")
+                val tweak = LabsCatalog.byId(tweakId)
+                val option = tweak?.options?.firstOrNull { it.value == value }
+                if (tweak == null || option == null) {
+                    ActionOutcome(action, false, "Tweak atau nilai tidak dikenal: $v")
+                } else {
+                    val result = ShizukuManager.execute(context, option.command)
+                    ActionOutcome(
+                        action, result.success,
+                        result.output.ifBlank {
+                            if (result.success) "${tweak.title} diterapkan."
+                            else "${tweak.title} gagal (exit ${result.exitCode})."
+                        },
+                        if (result.success) listOf(
+                            OtoAction(ActionType.SHELL, tweak.resetCommand)
+                        ) else emptyList(),
+                    )
+                }
+            }
+            ActionType.RUN_SCRIPT -> {
+                val command = UltimatePrefs.scripts(context)[v]
+                if (command == null) {
+                    ActionOutcome(action, false, "Script tersimpan tidak ditemukan: $v")
+                } else {
+                    val expanded = AutomationVariables.expand(
+                        command,
+                        mapOf(
+                            "battery" to (DeviceState.batteryLevel(context)?.toString() ?: ""),
+                            "charging" to DeviceState.isCharging(context).toString(),
+                            "wifi" to DeviceState.isWifiConnected(context).toString(),
+                            "time" to System.currentTimeMillis().toString(),
+                        )
+                    )
+                    TerminalSafety.blockedReason(expanded)?.let {
+                        return ActionOutcome(action, false, it)
+                    }
+                    val result = ShizukuManager.execute(context, expanded)
+                    ActionOutcome(
+                        action, result.success,
+                        result.output.ifBlank {
+                            if (result.success) "Script $v berhasil."
+                            else "Script $v gagal (exit ${result.exitCode})."
+                        }
+                    )
+                }
             }
             ActionType.RUN_PROFILE -> {
                 if (depth >= 2) ActionOutcome(action, false, "Profil bersarang terlalu dalam.")
