@@ -21,7 +21,7 @@ jobs:
           ./gradlew testDebugUnitTest lintDebug assembleDebug --console=plain 2>&1 | tee ci.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            { grep -E 'Execution failed for task|> Task .* FAILED|BUILD FAILED|What went wrong' ci.log | tail -4; grep -E '^e: |error:|Duplicate|duplicate|More than one file|A failure occurred|MergeJavaResWorkAction|AssertionError|expected:|ComparisonFailure|There were failing tests|FAILED$|Could not|Unresolved reference|Type mismatch|None of the following|requires|compileSdk|minSdk|targetSdk|AAR metadata|currently compiled|Manifest merger' ci.log | tail -8; } | while IFS= read -r line; do
+            { grep -E 'Execution failed for task|> Task .* FAILED|BUILD FAILED|What went wrong' ci.log | tail -4; grep -E '^e: |error:|: Error:|Lint found|Duplicate|duplicate|More than one file|A failure occurred|MergeJavaResWorkAction|AssertionError|expected:|ComparisonFailure|There were failing tests|FAILED$|Could not|Unresolved reference|Type mismatch|None of the following|requires|compileSdk|minSdk|targetSdk|AAR metadata|currently compiled|Manifest merger' ci.log | tail -8; } | while IFS= read -r line; do
               line=${line//'%'/'%25'}
               line=${line//$'\r'/'%0D'}
               line=${line//$'\n'/'%0A'}
