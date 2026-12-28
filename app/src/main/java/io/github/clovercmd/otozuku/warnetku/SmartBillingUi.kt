@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
 
-@OptIn(androidx.camera.core.ExperimentalGetImage::class)
+@androidx.camera.core.ExperimentalGetImage
 @Composable
 fun SmartBillingSection() {
     val context = LocalContext.current
@@ -345,7 +345,7 @@ fun SmartBillingSection() {
     }
 }
 
-@OptIn(androidx.camera.core.ExperimentalGetImage::class)
+@androidx.camera.core.ExperimentalGetImage
 @Composable
 private fun QrScannerDialog(onDismiss: () -> Unit, onScanned: (String) -> Unit) {
     val context = LocalContext.current
