@@ -1,5 +1,7 @@
 package io.github.clovercmd.otozuku.warnetku
 
+import android.annotation.SuppressLint
+
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -522,6 +524,7 @@ class WarnetKuTileService : TileService() {
         }
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         super.onClick()
         val intent = Intent(this, MainActivity::class.java)
