@@ -1,6 +1,6 @@
-package io.github.clovercmd.otozuku.warnetku
-
 @file:OptIn(androidx.camera.core.ExperimentalGetImage::class)
+
+package io.github.clovercmd.otozuku.warnetku
 
 import android.Manifest
 import android.app.NotificationChannel
