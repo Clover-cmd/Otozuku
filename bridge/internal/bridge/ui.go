@@ -43,6 +43,8 @@ label{font-size:13px;color:var(--muted)}#qr{width:min(320px,100%);aspect-ratio:1
 <section class="card">
 <h2>Scan QR</h2><img id="qr" alt="QR pairing WarnetKu Bridge">
 <p class="sub">Kode manual</p><div class="code" id="code">------</div><p id="address" class="sub"></p>
+<p class="sub">Alamat PC counter yang terdeteksi. QR berisi semua alamat dan HP mencoba satu per satu. Jika pairing gagal, pilih alamat yang satu jaringan dengan HP, klik <b>Izin Windows Firewall</b>, lalu scan lagi.</p>
+<div id="hosts"></div><p id="expiry" class="sub"></p>
 </section>
 </div>
 <section class="card" style="margin-top:18px">
@@ -54,6 +56,10 @@ label{font-size:13px;color:var(--muted)}#qr{width:min(320px,100%);aspect-ratio:1
 <label>Database</label><input id="database" placeholder="Nama database Smart Billing (opsional)">
 <label>User SQL read-only</label><input id="user" autocomplete="username">
 <label>Password</label><input id="password" type="password" autocomplete="current-password">
+<h3>Akses internet (relay Supabase, opsional)</h3>
+<p class="sub">Isi Project URL dan anon/publishable key Supabase setelah menjalankan <b>docs/supabase/warnetku-relay.sql</b> sekali di SQL Editor. Bridge mengirim snapshot read-only keluar lewat HTTPS; tidak perlu port forwarding. Jangan isi service-role key.</p>
+<label>Supabase Project URL</label><input id="relayUrl" placeholder="https://xxxx.supabase.co">
+<label>Anon / publishable key</label><input id="relayKey" autocomplete="off">
 <button onclick="credentials()">Simpan dan cari lagi</button>
 <button class="secondary" onclick="location='/api/admin/diagnostics'">Unduh diagnostik metadata</button>
 <button class="secondary" onclick="autostart()">Aktifkan auto-start</button>
@@ -63,15 +69,20 @@ label{font-size:13px;color:var(--muted)}#qr{width:min(320px,100%);aspect-ratio:1
 </main><script>
 async function post(url,body={}){await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});refresh()}
 async function simulate(){if(confirm('Aktifkan data simulasi untuk pengujian?'))post('/api/admin/simulate',{enabled:true})}
-async function credentials(){post('/api/admin/credentials',{host:host.value,port:Number(port.value||0),instance:instance.value,database:database.value,user:user.value,password:password.value});password.value=''}
+async function credentials(){post('/api/admin/credentials',{host:host.value,port:Number(port.value||0),instance:instance.value,database:database.value,user:user.value,password:password.value,relayUrl:relayUrl.value,relayKey:relayKey.value});password.value=''}
 async function autostart(){post('/api/admin/autostart',{enabled:true})}
 async function revoke(){if(confirm('Cabut akses semua HP yang sudah pairing?'))post('/api/admin/revoke',{})}
+let selectedHost='',lastQrKey='';
 async function refresh(){try{let s=await(await fetch('/api/admin/status')).json();
 state.textContent=s.running?(s.simulate?'Mode simulasi aktif':'Bridge aktif'):'Belum dimulai';
-detail.textContent=[s.databaseStatus,s.diagnostic,s.smartBillingFound?'Smart Billing terdeteksi':''].filter(Boolean).join(' · ');
-code.textContent=s.pairingCode||'------';address.textContent=s.host+':'+s.port+' · '+s.name;
+detail.textContent=[s.databaseStatus,s.diagnostic,s.smartBillingFound?'Smart Billing terdeteksi':'',s.relayConfigured?(s.relayStatus||'Relay terkonfigurasi'):'Relay internet belum dikonfigurasi'].filter(Boolean).join(' · ');
+code.textContent=s.pairingCode||'------';address.textContent=(selectedHost||s.host)+':'+s.port+' · '+s.name;
 logs.textContent=(s.logs||[]).join('\n');
-if(s.running&&s.pairingCode){qr.src='/api/admin/qr.png?t='+Date.now();qr.style.display='block'}else qr.style.display='none';
+hosts.innerHTML=(s.hosts||[]).map(h=>'<button class="secondary" onclick="selectHost(\''+h.ip+'\')">'+h.ip+':'+s.port+' · '+h.interface+' · '+h.reason+'</button>').join('');
+expiry.textContent=s.pairingExpiresAt?('QR/kode berlaku sampai '+new Date(s.pairingExpiresAt).toLocaleTimeString()):'';
+let qrKey=(s.pairingCode||'')+'|'+selectedHost;
+if(s.running&&s.pairingCode){if(qrKey!==lastQrKey){lastQrKey=qrKey;qr.src='/api/admin/qr.png?host='+encodeURIComponent(selectedHost)}qr.style.display='block'}else{qr.style.display='none';lastQrKey=''}
 }catch(e){state.textContent='Bridge tidak merespons'}}
+function selectHost(ip){selectedHost=ip;lastQrKey='';refresh()}
 refresh();setInterval(refresh,3000);
 </script></body></html>`

@@ -37,6 +37,9 @@ type App struct {
 	sqlTarget         sqlTarget
 	database          string
 	tables            []TableSchema
+	sqlInstances      []SQLInstanceInfo
+	sqlAttempts       []string
+	relayStatus       string
 	mapping           Mapping
 	server            *http.Server
 	udpConn           *net.UDPConn
@@ -91,6 +94,7 @@ func (a *App) Run() error {
 	}
 	a.server = &http.Server{Handler: securityHeaders(mux), ReadHeaderTimeout: 5 * time.Second}
 	go a.runUDPDiscovery()
+	go a.relayLoop()
 	localURL := fmt.Sprintf("http://127.0.0.1:%d/", a.config.Port)
 	a.logf("WarnetKu Bridge %s siap di %s", Version, localURL)
 	if a.options.OpenBrowser {
@@ -189,12 +193,14 @@ func (a *App) status() Status {
 	for i := range devices {
 		devices[i].TokenHash = ""
 	}
+	hosts := networkCandidates()
 	st := Status{
 		Running: a.running, Simulate: a.simulate, BridgeID: a.config.BridgeID,
-		Name: a.config.Name, Host: lanIP(), Port: a.config.Port,
+		Name: a.config.Name, Host: hosts[0].IP, Hosts: hosts, SQLInstances: append([]SQLInstanceInfo(nil), a.sqlInstances...), Port: a.config.Port,
 		SmartBillingFound: a.smartBillingFound, DatabaseStatus: a.databaseStatus,
 		SchemaRecognized: a.schemaRecognized, Diagnostic: a.diagnostic,
 		Devices: devices, Logs: append([]string(nil), a.logs...), AutoStart: a.config.AutoStart,
+		RelayConfigured: a.relayConfigured(), RelayStatus: a.relayStatus,
 	}
 	if a.running && time.Now().Before(a.pairingExpires) {
 		st.PairingCode = a.pairingCode
@@ -203,15 +209,31 @@ func (a *App) status() Status {
 	return st
 }
 
-func (a *App) pairingPayload() string {
+func (a *App) pairingPayload() string { return a.pairingPayloadFor("") }
+
+func (a *App) pairingPayloadFor(selectedHost string) string {
 	st := a.status()
+	hosts := []string{}
+	if selectedHost != "" {
+		hosts = append(hosts, selectedHost)
+	}
+	for _, h := range st.Hosts {
+		if h.IP != selectedHost {
+			hosts = append(hosts, h.IP)
+		}
+	}
 	q := url.Values{}
-	q.Set("v", "1")
-	q.Set("host", st.Host)
+	q.Set("v", "2")
+	q.Set("host", hosts[0])
+	q.Set("hosts", strings.Join(hosts, ","))
 	q.Set("port", strconv.Itoa(st.Port))
 	q.Set("code", st.PairingCode)
 	q.Set("bridge", st.BridgeID)
 	q.Set("name", st.Name)
+	if a.relayConfigured() {
+		q.Set("relay", a.config.RelayURL)
+		q.Set("relayKey", a.config.RelayAnonKey)
+	}
 	return "warnetku://pair?" + q.Encode()
 }
 
@@ -256,9 +278,14 @@ func (a *App) handlePair(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "terlalu banyak percobaan pairing"})
 		return
 	}
-	if !a.running || body.Code == "" || body.Code != a.pairingCode || now.After(a.pairingExpires) {
+	if !a.running {
 		a.mu.Unlock()
-		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "kode pairing salah atau kedaluwarsa"})
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "bridge belum dimulai, klik Mulai di PC counter"})
+		return
+	}
+	if body.Code == "" || body.Code != a.pairingCode || now.After(a.pairingExpires) {
+		a.mu.Unlock()
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "kode pairing salah atau kedaluwarsa, scan QR terbaru"})
 		return
 	}
 	token := randomHex(32)
@@ -273,9 +300,11 @@ func (a *App) handlePair(w http.ResponseWriter, r *http.Request) {
 	_ = a.saveConfigLocked()
 	a.mu.Unlock()
 	a.logf("Perangkat %s berhasil pairing", device.Name)
+	go a.relayRegisterDevice(context.Background(), device.TokenHash)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"token": token, "deviceId": device.ID, "bridgeId": a.config.BridgeID,
 		"bridgeName": a.config.Name, "version": Version, "readOnly": true,
+		"relayUrl": a.config.RelayURL, "relayKey": a.config.RelayAnonKey,
 	})
 }
 
@@ -382,6 +411,8 @@ func (a *App) handleAdminCredentials(w http.ResponseWriter, r *http.Request) {
 		User     string  `json:"user"`
 		Password string  `json:"password"`
 		Mapping  Mapping `json:"mapping"`
+		RelayURL string  `json:"relayUrl"`
+		RelayKey string  `json:"relayKey"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 65536)).Decode(&body); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "data kredensial rusak"})
@@ -394,6 +425,10 @@ func (a *App) handleAdminCredentials(w http.ResponseWriter, r *http.Request) {
 	a.config.Database = strings.TrimSpace(body.Database)
 	a.config.SQLUser = strings.TrimSpace(body.User)
 	a.config.Mapping = body.Mapping
+	if body.RelayURL != "" || body.RelayKey != "" {
+		a.config.RelayURL = strings.TrimSpace(body.RelayURL)
+		a.config.RelayAnonKey = strings.TrimSpace(body.RelayKey)
+	}
 	if body.Password != "" {
 		encrypted, err := encryptSecret(body.Password)
 		if err != nil {
@@ -407,6 +442,14 @@ func (a *App) handleAdminCredentials(w http.ResponseWriter, r *http.Request) {
 	a.mu.Unlock()
 	a.logf("Pengaturan SQL read-only diperbarui")
 	a.startLocked(false)
+	if a.relayConfigured() {
+		go func() {
+			_ = a.relayPublish(context.Background())
+			for _, d := range a.config.Devices {
+				a.relayRegisterDevice(context.Background(), d.TokenHash)
+			}
+		}()
+	}
 	writeJSON(w, http.StatusOK, a.status())
 }
 
@@ -436,6 +479,9 @@ func (a *App) handleAdminRevoke(w http.ResponseWriter, r *http.Request) {
 	}
 	_ = a.saveConfigLocked()
 	a.mu.Unlock()
+	if body.DeviceID == "" {
+		go a.relayRevokeDevices(context.Background())
+	}
 	writeJSON(w, http.StatusOK, a.status())
 }
 
@@ -469,7 +515,18 @@ func (a *App) handleQR(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusConflict, map[string]string{"error": "klik Mulai dulu"})
 		return
 	}
-	png, err := qrcode.Encode(a.pairingPayload(), qrcode.Medium, 512)
+	selected := r.URL.Query().Get("host")
+	valid := selected == ""
+	for _, h := range st.Hosts {
+		if h.IP == selected {
+			valid = true
+		}
+	}
+	if !valid {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "host tidak dikenal"})
+		return
+	}
+	png, err := qrcode.Encode(a.pairingPayloadFor(selected), qrcode.Medium, 512)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "QR gagal dibuat"})
 		return
@@ -498,7 +555,7 @@ func (a *App) runUDPDiscovery() {
 		st := a.status()
 		payload, _ := json.Marshal(map[string]any{
 			"type": "warnetku-bridge", "version": Version, "bridgeId": st.BridgeID,
-			"name": st.Name, "host": st.Host, "port": st.Port, "running": st.Running,
+			"name": st.Name, "host": st.Host, "hosts": st.Hosts, "port": st.Port, "running": st.Running,
 		})
 		_, _ = conn.WriteToUDP(payload, remote)
 	}

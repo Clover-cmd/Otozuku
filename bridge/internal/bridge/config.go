@@ -108,52 +108,6 @@ func (a *App) logf(format string, args ...any) {
 	a.mu.Unlock()
 }
 
-func lanIP() string {
-	ifaces, err := net.Interfaces()
-	if err != nil {
-		return "127.0.0.1"
-	}
-	var fallback string
-	for _, iface := range ifaces {
-		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
-			continue
-		}
-		addrs, _ := iface.Addrs()
-		for _, addr := range addrs {
-			var ip net.IP
-			switch v := addr.(type) {
-			case *net.IPNet:
-				ip = v.IP
-			case *net.IPAddr:
-				ip = v.IP
-			}
-			ip4 := ip.To4()
-			if ip4 == nil || ip4.IsLinkLocalUnicast() {
-				continue
-			}
-			if ip4.IsPrivate() {
-				return ip4.String()
-			}
-			if fallback == "" {
-				fallback = ip4.String()
-			}
-		}
-	}
-	if fallback != "" {
-		return fallback
-	}
-	return "127.0.0.1"
-}
-
-func isLANRequest(remote string) bool {
-	host, _, err := net.SplitHostPort(remote)
-	if err != nil {
-		host = remote
-	}
-	ip := net.ParseIP(strings.Trim(host, "[]"))
-	return ip != nil && (ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast())
-}
-
 func isLoopbackRequest(remote string) bool {
 	host, _, err := net.SplitHostPort(remote)
 	if err != nil {

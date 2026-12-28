@@ -20,6 +20,15 @@ class SmartBillingTest {
     }
 
     @Test
+    fun parsesMultiHostQrForScanToConnect() {
+        val pairing = SmartBillingLogic.parseQr(
+            "warnetku://pair?v=2&host=22.22.22.252&hosts=22.22.22.252%2C192.168.1.10%2C10.0.0.5&port=8765&code=482913&bridge=abc&name=PC+Counter"
+        )
+        assertNotNull(pairing)
+        assertEquals(listOf("22.22.22.252", "192.168.1.10", "10.0.0.5"), pairing!!.hosts)
+    }
+
+    @Test
     fun rejectsInvalidQr() {
         assertNull(SmartBillingLogic.parseQr("https://example.com"))
         assertNull(SmartBillingLogic.parseQr("warnetku://pair?host=192.168.1.10&code=12"))
@@ -64,6 +73,14 @@ class SmartBillingTest {
         assertTrue(
             SmartBillingLogic.friendlyError(Exception("connect timed out"))
                 .contains("Wi-Fi/LAN")
+        )
+        assertTrue(
+            SmartBillingLogic.friendlyError(Exception("HTTP 401 kode pairing salah atau kedaluwarsa"))
+                .contains("scan QR terbaru")
+        )
+        assertTrue(
+            SmartBillingLogic.friendlyError(Exception("HTTP 403 hanya jaringan lokal"))
+                .contains("beda subnet")
         )
     }
 }

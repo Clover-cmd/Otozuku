@@ -78,6 +78,7 @@ fun SmartBillingSection() {
     var busy by remember { mutableStateOf(false) }
     var scanning by remember { mutableStateOf(false) }
     var manualHost by remember { mutableStateOf("") }
+    var manualPort by remember { mutableStateOf("8765") }
     var manualCode by remember { mutableStateOf("") }
     val notified = remember { mutableSetOf<String>() }
 
@@ -93,10 +94,12 @@ fun SmartBillingSection() {
                 connection = updated
                 SmartBillingStore.save(context, updated)
                 status = when {
-                    next.isSimulation -> "Terhubung · mode simulasi"
-                    next.isLive && next.schemaRecognized -> "Terhubung · Smart Billing live read-only"
-                    next.isLive -> "Terhubung · database ditemukan, skema perlu diverifikasi"
-                    else -> "Terhubung · diagnostik bridge"
+                    next.isSimulation -> "Terhubung ${next.transport} · mode simulasi"
+                    next.isLive && next.schemaRecognized ->
+                        "Terhubung ${next.transport} · Smart Billing live read-only"
+                    next.isLive ->
+                        "Terhubung ${next.transport} · database ditemukan, skema perlu diverifikasi"
+                    else -> "Terhubung ${next.transport} · database belum terbaca"
                 }
                 next.pcs.filter { it.status == "active" }.forEach { pc ->
                     val key = SmartBillingLogic.notificationKey(pc)
@@ -220,6 +223,35 @@ fun SmartBillingSection() {
                         modifier = Modifier.fillMaxWidth(),
                     )
                     OutlinedTextField(
+                        value = manualPort,
+                        onValueChange = { manualPort = it.filter(Char::isDigit).take(5) },
+                        label = { Text("Port bridge") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val parsed = parseManualHost(manualHost, manualPort)
+                            if (parsed == null) {
+                                status = "Isi IP PC counter yang benar, contoh 22.22.22.252 atau 192.168.1.10."
+                            } else {
+                                busy = true
+                                status = "Menguji koneksi ke ${parsed.first}:${parsed.second}..."
+                                scope.launch {
+                                    status = runCatching {
+                                        withContext(Dispatchers.IO) {
+                                            SmartBillingClient.testConnection(parsed.first, parsed.second)
+                                        }
+                                    }.getOrElse { SmartBillingLogic.friendlyError(it) }
+                                    busy = false
+                                }
+                            }
+                        },
+                        enabled = !busy,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Tes koneksi") }
+                    OutlinedTextField(
                         value = manualCode,
                         onValueChange = { manualCode = it.filter(Char::isDigit).take(6) },
                         label = { Text("Kode pairing 6 digit") },
@@ -229,12 +261,18 @@ fun SmartBillingSection() {
                     )
                     OutlinedButton(
                         onClick = {
-                            if (manualHost.isBlank() || manualCode.length != 6) {
+                            val parsed = parseManualHost(manualHost, manualPort)
+                            if (parsed == null || manualCode.length != 6) {
                                 status = "Isi IP PC counter dan kode pairing 6 digit dari bridge."
                             } else {
                                 pair(
                                     SmartBillingPairing(
-                                        manualHost, 8765, manualCode, "", "WarnetKu Bridge"
+                                        host = parsed.first,
+                                        hosts = listOf(parsed.first),
+                                        port = parsed.second,
+                                        code = manualCode,
+                                        bridgeId = "",
+                                        bridgeName = "WarnetKu Bridge",
                                     )
                                 )
                             }
@@ -334,9 +372,10 @@ fun SmartBillingSection() {
             onScanned = { raw ->
                 val pairing = SmartBillingLogic.parseQr(raw)
                 if (pairing == null) {
-                    status = "QR bukan QR pairing WarnetKu Bridge."
+                    status = "QR terbaca, tetapi bukan QR pairing WarnetKu Bridge. Arahkan ke QR di layar bridge PC counter."
                     scanning = false
                 } else {
+                    status = "QR terbaca. Mencoba ${pairing.hosts.size} alamat bridge otomatis..."
                     pair(pairing)
                 }
             },
@@ -447,6 +486,18 @@ private fun processQrImage(
                 ?.let(onScanned)
         }
         .addOnCompleteListener { imageProxy.close() }
+}
+
+private fun parseManualHost(rawHost: String, rawPort: String): Pair<String, Int>? {
+    var host = rawHost.trim().removePrefix("http://").removePrefix("https://").trimEnd('/')
+    var port = rawPort.toIntOrNull() ?: 8765
+    if (":" in host) {
+        val pieces = host.split(":", limit = 2)
+        host = pieces[0].trim()
+        port = pieces[1].trim().toIntOrNull() ?: return null
+    }
+    if (host.isBlank() || host.any { it.isWhitespace() } || port !in 1..65535) return null
+    return host to port
 }
 
 object SmartBillingNotifications {

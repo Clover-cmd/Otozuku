@@ -38,10 +38,16 @@ func (a *App) openSQL(ctx context.Context, target sqlTarget, database string) (*
 		host = "127.0.0.1"
 	}
 	port := target.Port
-	if port == 0 {
+	if port == 0 && target.Instance == "" {
 		port = 1433
 	}
-	u := &url.URL{Scheme: "sqlserver", Host: net.JoinHostPort(host, strconv.Itoa(port))}
+	// Named instance without a known port: omit the port so the driver
+	// resolves it through SQL Browser instead of forcing 1433.
+	hostPort := host
+	if port != 0 {
+		hostPort = net.JoinHostPort(host, strconv.Itoa(port))
+	}
+	u := &url.URL{Scheme: "sqlserver", Host: hostPort}
 	q := url.Values{}
 	q.Set("database", database)
 	q.Set("connection timeout", "3")
@@ -112,16 +118,34 @@ func (a *App) discoverSQL(ctx context.Context) {
 	a.smartBillingFound = detectSmartBillingInstall()
 	a.mu.Unlock()
 
+	instances := discoverSQLInstances()
+	a.mu.Lock()
+	a.sqlInstances = instances
+	a.sqlAttempts = nil
+	a.mu.Unlock()
+	if len(instances) > 0 {
+		names := []string{}
+		for _, in := range instances {
+			desc := in.Name
+			if in.ServiceState != "" {
+				desc += " (" + in.ServiceState + ")"
+			}
+			if in.StaticPort != 0 {
+				desc += " port " + strconv.Itoa(in.StaticPort)
+			} else if in.DynamicPort != 0 {
+				desc += " port dinamis " + strconv.Itoa(in.DynamicPort)
+			}
+			names = append(names, desc)
+		}
+		a.logf("Instance SQL Server terdeteksi: %s", strings.Join(names, ", "))
+	}
 	targets := []sqlTarget{}
 	if a.config.SQLHost != "" || a.config.SQLPort != 0 || a.config.SQLInstance != "" {
 		targets = append(targets, sqlTarget{Host: a.config.SQLHost, Port: a.config.SQLPort, Instance: a.config.SQLInstance})
 	}
+	targets = append(targets, sqlTargetsForInstances(instances, machineHostname())...)
 	targets = append(targets, sqlBrowserInstances(ctx)...)
-	targets = append(targets,
-		sqlTarget{Host: "127.0.0.1", Port: 1433},
-		sqlTarget{Host: "127.0.0.1", Port: 1433, Instance: "SQLEXPRESS"},
-		sqlTarget{Host: "127.0.0.1", Port: 1433, Instance: "MSSQLSERVER"},
-	)
+	targets = append(targets, defaultSQLTargets(machineHostname())...)
 	seen := map[string]bool{}
 	var lastErr error
 	for _, target := range targets {
@@ -133,6 +157,11 @@ func (a *App) discoverSQL(ctx context.Context) {
 		db, err := a.openSQL(ctx, target, "master")
 		if err != nil {
 			lastErr = err
+			attempt := fmt.Sprintf("%s:%d/%s — %s", target.Host, target.Port, target.Instance, classifySQLError(err))
+			a.mu.Lock()
+			a.sqlAttempts = append(a.sqlAttempts, attempt)
+			a.mu.Unlock()
+			a.logf("Coba SQL %s", attempt)
 			continue
 		}
 		databases, err := listDatabases(ctx, db)
@@ -195,11 +224,7 @@ func (a *App) discoverSQL(ctx context.Context) {
 	a.mu.Lock()
 	a.databaseStatus = "SQL Server Smart Billing belum ditemukan"
 	a.schemaRecognized = false
-	if a.smartBillingFound {
-		a.diagnostic = "Instalasi Smart Billing terdeteksi, tetapi database belum dapat dibuka. Isi kredensial SQL read-only di bridge bila diminta."
-	} else {
-		a.diagnostic = "Smart Billing/SQL Server lokal belum terdeteksi. Pastikan bridge dijalankan di PC counter dan SQL Server berjalan."
-	}
+	a.diagnostic = sqlDiagnostic(instances, a.smartBillingFound)
 	a.mu.Unlock()
 	if lastErr != nil {
 		a.logf("Discovery SQL belum berhasil: %v", lastErr)

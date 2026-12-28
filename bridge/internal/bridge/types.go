@@ -2,7 +2,7 @@ package bridge
 
 import "time"
 
-const Version = "2.1.0"
+const Version = "2.1.1"
 
 type Options struct {
 	Port        int
@@ -52,6 +52,9 @@ type Config struct {
 	Mapping           Mapping  `json:"mapping"`
 	Devices           []Device `json:"devices,omitempty"`
 	AutoStart         bool     `json:"autoStart,omitempty"`
+	RelayURL          string   `json:"relayUrl,omitempty"`
+	RelayAnonKey      string   `json:"relayAnonKey,omitempty"`
+	RelaySecretEnc    string   `json:"relaySecretEnc,omitempty"`
 }
 
 type PCStatus struct {
@@ -91,29 +94,53 @@ type TableSchema struct {
 }
 
 type Diagnostics struct {
-	BridgeVersion string        `json:"bridgeVersion"`
-	GeneratedAt   string        `json:"generatedAt"`
-	Database      string        `json:"database,omitempty"`
-	Status        string        `json:"status"`
-	Mapping       Mapping       `json:"mapping"`
-	Tables        []TableSchema `json:"tables,omitempty"`
-	Notes         []string      `json:"notes,omitempty"`
+	BridgeVersion string             `json:"bridgeVersion"`
+	GeneratedAt   string             `json:"generatedAt"`
+	Database      string             `json:"database,omitempty"`
+	Status        string             `json:"status"`
+	Mapping       Mapping            `json:"mapping"`
+	Tables        []TableSchema      `json:"tables,omitempty"`
+	Network       []NetworkCandidate `json:"network,omitempty"`
+	SQLInstances  []SQLInstanceInfo  `json:"sqlInstances,omitempty"`
+	SQLAttempts   []string           `json:"sqlAttempts,omitempty"`
+	Notes         []string           `json:"notes,omitempty"`
+}
+
+type NetworkCandidate struct {
+	IP        string `json:"ip"`
+	Interface string `json:"interface"`
+	Score     int    `json:"score"`
+	Reason    string `json:"reason"`
+}
+
+type SQLInstanceInfo struct {
+	Name         string `json:"name"`
+	RegistryID   string `json:"registryId,omitempty"`
+	ServiceName  string `json:"serviceName,omitempty"`
+	ServiceState string `json:"serviceState,omitempty"`
+	TCPEnabled   *bool  `json:"tcpEnabled,omitempty"`
+	StaticPort   int    `json:"staticPort,omitempty"`
+	DynamicPort  int    `json:"dynamicPort,omitempty"`
 }
 
 type Status struct {
-	Running           bool     `json:"running"`
-	Simulate          bool     `json:"simulate"`
-	BridgeID          string   `json:"bridgeId"`
-	Name              string   `json:"name"`
-	Host              string   `json:"host"`
-	Port              int      `json:"port"`
-	PairingCode       string   `json:"pairingCode,omitempty"`
-	PairingExpiresAt  string   `json:"pairingExpiresAt,omitempty"`
-	SmartBillingFound bool     `json:"smartBillingFound"`
-	DatabaseStatus    string   `json:"databaseStatus"`
-	SchemaRecognized  bool     `json:"schemaRecognized"`
-	Diagnostic        string   `json:"diagnostic,omitempty"`
-	Devices           []Device `json:"devices,omitempty"`
-	Logs              []string `json:"logs,omitempty"`
-	AutoStart         bool     `json:"autoStart"`
+	Running           bool               `json:"running"`
+	Simulate          bool               `json:"simulate"`
+	BridgeID          string             `json:"bridgeId"`
+	Name              string             `json:"name"`
+	Host              string             `json:"host"`
+	Hosts             []NetworkCandidate `json:"hosts,omitempty"`
+	SQLInstances      []SQLInstanceInfo  `json:"sqlInstances,omitempty"`
+	Port              int                `json:"port"`
+	PairingCode       string             `json:"pairingCode,omitempty"`
+	PairingExpiresAt  string             `json:"pairingExpiresAt,omitempty"`
+	SmartBillingFound bool               `json:"smartBillingFound"`
+	DatabaseStatus    string             `json:"databaseStatus"`
+	SchemaRecognized  bool               `json:"schemaRecognized"`
+	Diagnostic        string             `json:"diagnostic,omitempty"`
+	Devices           []Device           `json:"devices,omitempty"`
+	Logs              []string           `json:"logs,omitempty"`
+	AutoStart         bool               `json:"autoStart"`
+	RelayConfigured   bool               `json:"relayConfigured"`
+	RelayStatus       string             `json:"relayStatus,omitempty"`
 }

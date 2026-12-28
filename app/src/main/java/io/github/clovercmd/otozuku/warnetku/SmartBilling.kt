@@ -19,10 +19,13 @@ import javax.crypto.spec.GCMParameterSpec
 
 data class SmartBillingPairing(
     val host: String,
+    val hosts: List<String> = listOf(host),
     val port: Int,
     val code: String,
     val bridgeId: String,
     val bridgeName: String,
+    val relayUrl: String = "",
+    val relayKey: String = "",
 )
 
 data class SmartBillingConnection(
@@ -32,6 +35,8 @@ data class SmartBillingConnection(
     val bridgeName: String,
     val token: String,
     val lastSyncAt: Long = 0L,
+    val relayUrl: String = "",
+    val relayKey: String = "",
 )
 
 data class SmartBillingPc(
@@ -61,6 +66,7 @@ data class SmartBillingSnapshot(
     val revenueToday: Long,
     val timestamp: String,
     val readOnly: Boolean,
+    val transport: String = "LAN",
 ) {
     val isSimulation: Boolean get() = source == "simulation"
     val isLive: Boolean get() = source == "smart_billing"
@@ -78,7 +84,9 @@ object SmartBillingLogic {
                     URLDecoder.decode(pieces[1], "UTF-8")
             }
         }.toMap()
-        val host = params["host"]?.trim().orEmpty()
+        val hosts = (params["hosts"].orEmpty().split(",") + params["host"].orEmpty())
+            .map { it.trim() }.filter { it.isNotBlank() }.distinct()
+        val host = hosts.firstOrNull().orEmpty()
         val code = params["code"]?.trim().orEmpty()
         val port = params["port"]?.toIntOrNull() ?: 8765
         if (host.isBlank() || code.length != 6 || !code.all(Char::isDigit) || port !in 1..65535) {
@@ -86,14 +94,17 @@ object SmartBillingLogic {
         }
         return SmartBillingPairing(
             host = host,
+            hosts = hosts,
             port = port,
             code = code,
             bridgeId = params["bridge"].orEmpty(),
             bridgeName = params["name"].orEmpty().ifBlank { "WarnetKu Bridge" },
+            relayUrl = params["relay"].orEmpty(),
+            relayKey = params["relayKey"].orEmpty(),
         )
     }
 
-    fun parseSnapshot(json: String): SmartBillingSnapshot {
+    fun parseSnapshot(json: String, transport: String = "LAN"): SmartBillingSnapshot {
         val root = JSONObject(json)
         val pcArray = root.optJSONArray("pcs")
         val pcs = buildList {
@@ -131,22 +142,28 @@ object SmartBillingLogic {
             revenueToday = root.optLong("revenueToday"),
             timestamp = root.optString("timestamp"),
             readOnly = root.optBoolean("readOnly", true),
+            transport = transport,
         )
     }
 
     fun friendlyError(error: Throwable): String {
         val message = error.message.orEmpty()
+        val lower = message.lowercase()
         return when {
-            "401" in message || "token" in message.lowercase() ->
+            "kode pairing" in lower ->
+                "QR terbaca dan bridge terjangkau, tetapi kode pairing salah/kedaluwarsa. Klik Berhenti lalu Mulai di bridge, kemudian scan QR terbaru."
+            "403" in message || "jaringan lokal" in lower ->
+                "Bridge menolak HP ini karena beda subnet/jaringan. Sambungkan HP ke Wi-Fi/LAN operator yang sama dengan PC counter, bukan Wi-Fi pelanggan terisolasi."
+            "401" in message || "token" in lower ->
                 "Token ditolak. Pairing ulang dengan QR terbaru dari bridge."
-            "503" in message ->
-                "Bridge ditemukan, tetapi belum dimulai. Klik Mulai di PC counter."
-            "timeout" in message.lowercase() || "timed out" in message.lowercase() ->
-                "Bridge tidak merespons. Pastikan HP dan PC counter di Wi-Fi/LAN yang sama dan firewall mengizinkan port 8765."
-            "refused" in message.lowercase() ->
-                "Koneksi ditolak. Pastikan WarnetKu Bridge berjalan dan tombol Mulai sudah diklik."
-            "unreachable" in message.lowercase() || "no route" in message.lowercase() ->
-                "PC counter tidak terjangkau. Periksa apakah HP memakai Wi-Fi pelanggan yang terpisah dari jaringan counter."
+            "503" in message || "belum dimulai" in lower ->
+                "Bridge ditemukan, tetapi belum dimulai. Klik Mulai di PC counter, lalu scan lagi."
+            "timeout" in lower || "timed out" in lower ->
+                "Bridge tidak merespons di semua alamat QR. Periksa HP dan PC counter satu Wi-Fi/LAN, lalu klik Izin Windows Firewall di bridge dan scan lagi."
+            "refused" in lower ->
+                "Koneksi ditolak. Pastikan WarnetKu Bridge berjalan, tombol Mulai sudah diklik, dan izin Windows Firewall diberikan."
+            "unreachable" in lower || "no route" in lower || "failed to connect" in lower ->
+                "PC counter tidak terjangkau. HP kemungkinan memakai Wi-Fi pelanggan yang terpisah dari jaringan counter; pindah ke LAN operator yang sama."
             else -> message.ifBlank { "Koneksi Smart Billing gagal." }
         }
     }
@@ -172,6 +189,8 @@ object SmartBillingStore {
                 bridgeName = json.optString("bridgeName", "WarnetKu Bridge"),
                 token = decrypt(json.getString("token")),
                 lastSyncAt = json.optLong("lastSyncAt"),
+                relayUrl = json.optString("relayUrl"),
+                relayKey = json.optString("relayKey"),
             )
         }.getOrNull()
     }
@@ -184,6 +203,8 @@ object SmartBillingStore {
             .put("bridgeName", connection.bridgeName)
             .put("token", encrypt(connection.token))
             .put("lastSyncAt", connection.lastSyncAt)
+            .put("relayUrl", connection.relayUrl)
+            .put("relayKey", connection.relayKey)
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putString(KEY, json.toString()).apply()
     }
@@ -233,33 +254,80 @@ object SmartBillingStore {
 }
 
 object SmartBillingClient {
+    fun testConnection(host: String, port: Int): String {
+        val response = request("http://$host:$port/api/health")
+        val json = JSONObject(response)
+        return if (json.optBoolean("running")) {
+            "Bridge terjangkau di $host:$port dan sudah dimulai. Masukkan kode pairing lalu sambungkan."
+        } else {
+            "Bridge terjangkau di $host:$port, tetapi belum dimulai. Klik Mulai di PC counter."
+        }
+    }
+
     fun pair(pairing: SmartBillingPairing, deviceName: String): SmartBillingConnection {
         val body = JSONObject()
             .put("code", pairing.code)
             .put("deviceName", deviceName)
             .toString()
-        val response = request(
-            "http://${pairing.host}:${pairing.port}/api/pair",
-            method = "POST",
-            body = body,
-        )
-        val json = JSONObject(response)
-        return SmartBillingConnection(
-            host = pairing.host,
-            port = pairing.port,
-            bridgeId = json.optString("bridgeId", pairing.bridgeId),
-            bridgeName = json.optString("bridgeName", pairing.bridgeName),
-            token = json.getString("token"),
-            lastSyncAt = System.currentTimeMillis(),
-        )
+        var lastError: Throwable? = null
+        // Scan-to-connect: try every address embedded in the QR automatically.
+        for (host in pairing.hosts.ifEmpty { listOf(pairing.host) }) {
+            try {
+                val response = request(
+                    "http://$host:${pairing.port}/api/pair",
+                    method = "POST",
+                    body = body,
+                )
+                val json = JSONObject(response)
+                return SmartBillingConnection(
+                    host = host,
+                    port = pairing.port,
+                    bridgeId = json.optString("bridgeId", pairing.bridgeId),
+                    bridgeName = json.optString("bridgeName", pairing.bridgeName),
+                    token = json.getString("token"),
+                    lastSyncAt = System.currentTimeMillis(),
+                    relayUrl = json.optString("relayUrl").ifBlank { pairing.relayUrl },
+                    relayKey = json.optString("relayKey").ifBlank { pairing.relayKey },
+                )
+            } catch (error: Throwable) {
+                lastError = error
+                val msg = error.message.orEmpty().lowercase()
+                // Bridge was reached: code/running errors will not be fixed by
+                // trying another address of the same bridge.
+                if ("kode pairing" in msg || "belum dimulai" in msg || "429" in msg) throw error
+            }
+        }
+        throw lastError ?: IllegalStateException("Bridge tidak terjangkau di semua alamat QR.")
     }
 
     fun snapshot(connection: SmartBillingConnection): SmartBillingSnapshot {
+        return try {
+            val response = request(
+                "http://${connection.host}:${connection.port}/api/snapshot",
+                token = connection.token,
+            )
+            SmartBillingLogic.parseSnapshot(response, transport = "LAN")
+        } catch (lanError: Throwable) {
+            if (connection.relayUrl.isBlank() || connection.relayKey.isBlank()) throw lanError
+            relaySnapshot(connection)
+        }
+    }
+
+    fun relaySnapshot(connection: SmartBillingConnection): SmartBillingSnapshot {
+        val body = JSONObject()
+            .put("p_bridge_id", connection.bridgeId)
+            .put("p_token", connection.token)
+            .toString()
         val response = request(
-            "http://${connection.host}:${connection.port}/api/snapshot",
-            token = connection.token,
+            connection.relayUrl.trimEnd('/') + "/rest/v1/rpc/warnetku_relay_fetch",
+            method = "POST",
+            body = body,
+            relayKey = connection.relayKey,
         )
-        return SmartBillingLogic.parseSnapshot(response)
+        val root = JSONObject(response)
+        val snapshot = root.optJSONObject("snapshot")
+            ?: error("Bridge offline: relay belum menerima snapshot dari PC counter.")
+        return SmartBillingLogic.parseSnapshot(snapshot.toString(), transport = "internet/relay")
     }
 
     fun discover(expectedBridgeId: String): Pair<String, Int>? {
@@ -296,6 +364,7 @@ object SmartBillingClient {
         method: String = "GET",
         body: String? = null,
         token: String? = null,
+        relayKey: String? = null,
     ): String {
         val connection = URL(url).openConnection() as HttpURLConnection
         connection.requestMethod = method
@@ -304,6 +373,10 @@ object SmartBillingClient {
         connection.setRequestProperty("Accept", "application/json")
         if (!token.isNullOrBlank()) {
             connection.setRequestProperty("Authorization", "Bearer $token")
+        }
+        if (!relayKey.isNullOrBlank()) {
+            connection.setRequestProperty("apikey", relayKey)
+            connection.setRequestProperty("Authorization", "Bearer $relayKey")
         }
         if (body != null) {
             connection.doOutput = true

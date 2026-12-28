@@ -40,3 +40,5 @@ func executableDir() string {
 	}
 	return filepath.Dir(exe)
 }
+
+func discoverSQLInstances() []SQLInstanceInfo { return nil }

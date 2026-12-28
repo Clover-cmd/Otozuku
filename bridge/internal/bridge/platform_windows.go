@@ -112,7 +112,7 @@ func setAutoStart(enabled bool) error {
 func requestFirewall(port int) error {
 	rule := fmt.Sprintf("WarnetKu Bridge %d", port)
 	command := fmt.Sprintf(
-		"Start-Process netsh -ArgumentList 'advfirewall firewall add rule name=\"%s\" dir=in action=allow protocol=TCP localport=%d profile=private' -Verb RunAs",
+		"Start-Process netsh -ArgumentList 'advfirewall firewall add rule name=\"%s\" dir=in action=allow protocol=TCP localport=%d profile=private,public' -Verb RunAs",
 		rule, port,
 	)
 	return exec.Command("powershell", "-NoProfile", "-Command", command).Start()
@@ -124,4 +124,9 @@ func executableDir() string {
 		return "."
 	}
 	return filepath.Dir(exe)
+}
+
+func discoverSQLInstances() []SQLInstanceInfo {
+	// Implemented in sql_windows.go via registry + service queries.
+	return discoverSQLInstancesWindows()
 }

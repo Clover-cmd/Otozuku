@@ -8,7 +8,7 @@ on:
       version:
         description: 'Versi rilis, contoh v1.0.0'
         required: true
-        default: 'v2.1.0'
+        default: 'v2.1.1'
 
 permissions:
   contents: write
@@ -75,12 +75,25 @@ jobs:
           body: |
             ## Otozuku ${{ steps.version.outputs.tag }}
 
+            v2.1.1 — perbaikan scan langsung nyambung berdasarkan tes
+            nyata di Warnet Jemi: QR berisi semua alamat LAN PC counter
+            dan Otozuku mencoba semuanya otomatis, jaringan statis
+            non-privat seperti 22.22.22.x diterima bila satu subnet,
+            izin firewall mencakup profil private/public, dan bridge
+            menemukan instance/port SQL Server dari registry/service
+            Windows (termasuk named instance dan port dinamis) dengan
+            diagnostik spesifik. Ditambah relay internet Supabase
+            outbound-only (secret per bridge, token per HP, dapat
+            dicabut) agar setelah pairing QR sekali, status dapat
+            dipantau dari data seluler/Wi-Fi lain tanpa port
+            forwarding; aktivasi relay perlu menjalankan
+            docs/supabase/warnetku-relay.sql dan mengisi Project URL +
+            anon key di bridge. Tetap read-only; pemetaan skema dan
+            instance SQL Warnet Jemi perlu diverifikasi di PC counter.
+
             v2.1 — WarnetKu Bridge satu klik + scan QR untuk Smart
             Billing. Jalankan WarnetKuBridge.exe di PC counter, klik
             Mulai, lalu scan QR dari Otozuku > WarnetKu > Smart Billing.
-            Bridge menemukan Smart Billing/SQL Server lokal, membaca
-            status PC/sesi/transaksi secara read-only, dan Otozuku
-            menampilkan PC 1-7 real-time dengan notifikasi billing.
             Sewa HP dan voucher tetap manual dan terpisah agar pendapatan
             tidak dobel. Bridge tidak mengubah database Smart Billing;
             pemetaan skema Warnet Jemi perlu diverifikasi di PC counter asli.
