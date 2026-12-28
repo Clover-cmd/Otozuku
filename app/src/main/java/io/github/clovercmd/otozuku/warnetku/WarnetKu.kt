@@ -511,12 +511,12 @@ class WarnetKuBillingReceiver : BroadcastReceiver() {
 class WarnetKuTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
-        val state = WarnetKuStore.load(this)
-        val activePc = state.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PC }
-        val activePhone = state.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PHONE }
+        val warnetState = WarnetKuStore.load(this)
+        val activePc = warnetState.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PC }
+        val activePhone = warnetState.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PHONE }
         qsTile?.apply {
             label = "WarnetKu"
-            subtitle = "$activePc PC · $activePhone HP · ${WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(state, System.currentTimeMillis()))}"
+            subtitle = "$activePc PC · $activePhone HP · ${WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(warnetState, System.currentTimeMillis()))}"
             state = if (activePc + activePhone > 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             updateTile()
         }
