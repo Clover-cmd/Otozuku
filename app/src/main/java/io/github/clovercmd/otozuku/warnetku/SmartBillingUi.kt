@@ -378,6 +378,7 @@ private fun QrScannerDialog(onDismiss: () -> Unit, onScanned: (String) -> Unit) 
     )
 }
 
+@androidx.camera.core.ExperimentalGetImage
 @Composable
 private fun QrCameraPreview(onScanned: (String) -> Unit) {
     val context = LocalContext.current
