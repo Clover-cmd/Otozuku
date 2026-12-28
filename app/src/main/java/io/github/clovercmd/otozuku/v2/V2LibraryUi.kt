@@ -508,7 +508,7 @@ fun V2DeveloperConsole(
     onSyncNow: (() -> Unit)? = null,
 ) {
     Column(
-        modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         V2SectionHeader(
@@ -669,7 +669,7 @@ fun V2UploadMetadataForm(
     val problems = form.problems()
 
     Column(
-        modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         V2SectionHeader(

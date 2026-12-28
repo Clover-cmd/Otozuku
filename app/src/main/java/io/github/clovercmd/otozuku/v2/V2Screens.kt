@@ -526,7 +526,10 @@ fun LibraryTabV2() {
                     )
                 }
             }
-            "Developer" -> V2DeveloperConsole(
+            "Developer" -> LazyColumn(
+                Modifier.fillMaxSize().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { item { V2DeveloperConsole(
                 state = V2DevConsoleState(
                     backend = if (supabaseUrl.startsWith("https://") && supabaseAnon.isNotBlank())
                         V2DevBackend.SUPABASE_READY else V2DevBackend.LOCAL,
@@ -541,7 +544,7 @@ fun LibraryTabV2() {
                 onDisconnectSupabase = { toast("Supabase belum terhubung live.") },
                 onNewUpload = { section = "Supabase" },
                 onOpenSubmission = { toast("Plugin bawaan dapat diekspor dari Plugin Manager.") },
-            )
+            ) } }
             else -> LazyColumn(
                 Modifier.fillMaxSize().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),

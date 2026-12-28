@@ -193,7 +193,7 @@ fun V2ThemeStudio(
 ) {
     val current = choice.coerced()
     Column(
-        modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+        modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         V2SectionHeader(
