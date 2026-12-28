@@ -12,6 +12,9 @@ import io.github.clovercmd.otozuku.MainActivity
 import io.github.clovercmd.otozuku.R
 import io.github.clovercmd.otozuku.shizuku.ShizukuManager
 import io.github.clovercmd.otozuku.shizuku.ShizukuState
+import io.github.clovercmd.otozuku.warnetku.WarnetKuLogic
+import io.github.clovercmd.otozuku.warnetku.WarnetKuStore
+import io.github.clovercmd.otozuku.warnetku.WarnetUnitKind
 
 class OtozukuWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -22,17 +25,18 @@ class OtozukuWidgetProvider : AppWidgetProvider() {
             ShizukuManager.isActive() -> "Shizuku aktif"
             else -> "Akses belum aktif"
         }
-        val detail = when (ShizukuManager.state.value) {
-            ShizukuState.ACTIVE_ROOT -> "Mode root · pusat kendali siap"
-            ShizukuState.ACTIVE_ADB -> "Mode shell UID 2000 · pusat kendali siap"
-            else -> AdbWirelessManager.state.value.message
-        }
+        val warnet = WarnetKuStore.load(context)
+        val activePc = warnet.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PC }
+        val activePhone = warnet.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PHONE }
+        val detail = "WarnetKu $activePc/${warnet.settings.pcCount} PC · $activePhone HP · " +
+            WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(warnet, System.currentTimeMillis()))
         ids.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.otozuku_widget)
             views.setTextViewText(R.id.widget_status, status)
             views.setTextViewText(R.id.widget_detail, detail)
             val pending = PendingIntent.getActivity(
-                context, id, Intent(context, MainActivity::class.java),
+                context, id, Intent(context, MainActivity::class.java)
+                    .putExtra("open_tab", "warnetku"),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
             views.setOnClickPendingIntent(R.id.widget_root, pending)

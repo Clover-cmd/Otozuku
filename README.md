@@ -6,7 +6,7 @@
 
 Otozuku adalah pusat kendali Android open source berbasis
 [Shizuku](https://shizuku.rikka.app/) dan ADB nirkabel mandiri. Kelola
-plugin, tweak Labs, aplikasi, otomasi **Saat–Jika–Lakukan**, diagnostik,
+plugin, tweak Labs, aplikasi, WarnetKu, otomasi **Saat–Jika–Lakukan**, diagnostik,
 terminal, Library, dan tema tanpa root.
 
 Dibuat oleh **Fikri** — TikTok [@gtfelaina](https://www.tiktok.com/@gtfelaina) ·
@@ -34,6 +34,17 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 v1.0 terasa terlalu dangkal untuk label Ultimate. v2.0 memperdalam produk
 secara nyata, bukan menggelembungkan APK dengan padding:
 
+- **WarnetKu bawaan** — modul native di dalam Otozuku, bukan tautan:
+  dashboard pendapatan/PC/HP/voucher/jam ramai, billing 7 PC default
+  (PC 1–PC 7) 1 jam Rp3.000 / 2 jam Rp5.000, sewa HP 1 jam Rp3.000 /
+  2 jam Rp5.000 dengan unit yang dapat ditambah, kasir voucher Wi-Fi
+  4 jam Rp2.000, 1 hari Rp5.000, 3 hari Rp10.000, 1 minggu Rp18.000,
+  stok/kode manual/generate/impor CSV, jual/tandai terpakai/masa berlaku,
+  pembayaran tunai/QRIS/manual, struk salin/bagikan, timer dan notifikasi
+  billing selesai, riwayat, harga/jumlah PC dapat diubah, backup/impor
+  JSON termasuk format WarnetKu lama, Quick Settings tile, widget, dan
+  ringkasan di Beranda. Data lokal; sinkronisasi live belum terhubung.
+  Panduan: [`docs/WARNETKU.md`](docs/WARNETKU.md).
 - **Onboarding + Pusat Akses** — kompatibilitas, izin, pilihan Shizuku atau
   ADB nirkabel, diagnosis Shizuku, deteksi Wireless Debugging, penemuan
   endpoint mDNS, pairing kode 6 digit, input kode lewat notifikasi,

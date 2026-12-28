@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -97,6 +98,8 @@ import io.github.clovercmd.otozuku.v2.AccessCenterTab
 import io.github.clovercmd.otozuku.v2.LibraryTabV2
 import io.github.clovercmd.otozuku.v2.ThemeSettingsV2
 import io.github.clovercmd.otozuku.v2.V2OnboardingScreen
+import io.github.clovercmd.otozuku.warnetku.WarnetKuSummaryCard
+import io.github.clovercmd.otozuku.warnetku.WarnetKuTab
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -118,7 +121,7 @@ class MainActivity : ComponentActivity() {
             var darkTheme by remember { mutableStateOf(UltimatePrefs.darkTheme(this)) }
             OtozukuTheme(themeName, darkTheme) {
                 LiquidGlassBackground {
-                    OtozukuAppUi(onThemeChanged = {
+                    OtozukuAppUi(initialTab = intent?.getStringExtra("open_tab"), onThemeChanged = {
                         themeName = UltimatePrefs.theme(this)
                         darkTheme = UltimatePrefs.darkTheme(this)
                     })
@@ -134,7 +137,8 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Tab(val label: String, val labelEn: String) {
-    HOME("Beranda", "Home"), ACCESS("Akses", "Access"), LABS("Labs", "Labs"),
+    HOME("Beranda", "Home"), WARNETKU("WarnetKu", "WarnetKu"),
+    ACCESS("Akses", "Access"), LABS("Labs", "Labs"),
     PLUGIN("Plugin", "Plugins"), LIBRARY("Library", "Library"),
     APPS("Aplikasi", "Apps"), AUTOMATION("Otomasi", "Automation"),
     TOOLS("Alat", "Tools"), SETTINGS("Setelan", "Settings")
@@ -148,11 +152,11 @@ private sealed interface Screen {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
+private fun OtozukuAppUi(initialTab: String? = null, onThemeChanged: () -> Unit = {}) {
     val context = LocalContext.current
     val db = remember { OtozukuDb.get(context) }
     val scope = rememberCoroutineScope()
-    var tab by remember { mutableStateOf(Tab.HOME) }
+    var tab by remember { mutableStateOf(if (initialTab == "warnetku") Tab.WARNETKU else Tab.HOME) }
     var screen by remember { mutableStateOf<Screen>(Screen.Main) }
     var onboardingDone by remember { mutableStateOf(UltimatePrefs.onboardingDone(context)) }
 
@@ -215,7 +219,7 @@ private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
                     Column {
                         Text("Otozuku v2.0", fontWeight = FontWeight.Bold)
                         Text(
-                            "Shizuku + ADB nirkabel · Plugin · Labs · Library",
+                            "Shizuku + ADB nirkabel · WarnetKu · Plugin · Labs",
                             style = MaterialTheme.typography.labelMedium,
                             color = Brand.Muted
                         )
@@ -236,6 +240,7 @@ private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
                                 Icon(
                                     when (item) {
                                         Tab.HOME -> Icons.Filled.Home
+                                        Tab.WARNETKU -> Icons.Filled.ShoppingCart
                                         Tab.ACCESS -> Icons.Filled.CheckCircle
                                         Tab.LABS -> Icons.Filled.Star
                                         Tab.PLUGIN -> Icons.Filled.Add
@@ -254,6 +259,7 @@ private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
                                         item.labelEn else item.label
                                 )
                             },
+                            alwaysShowLabel = false,
                             colors = navItemColors()
                         )
                     }
@@ -280,6 +286,7 @@ private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
                                 Icon(
                                     when (item) {
                                         Tab.HOME -> Icons.Filled.Home
+                                        Tab.WARNETKU -> Icons.Filled.ShoppingCart
                                         Tab.ACCESS -> Icons.Filled.CheckCircle
                                         Tab.LABS -> Icons.Filled.Star
                                         Tab.PLUGIN -> Icons.Filled.Add
@@ -313,7 +320,9 @@ private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
                         onOpenLabs = { tab = Tab.LABS },
                         onOpenPlugins = { tab = Tab.PLUGIN },
                         onOpenTools = { tab = Tab.TOOLS },
+                        onOpenWarnetKu = { tab = Tab.WARNETKU },
                     )
+                    Tab.WARNETKU -> WarnetKuTab()
                     Tab.ACCESS -> AccessCenterTab(logs)
                     Tab.LABS -> LabsTab()
                     Tab.PLUGIN -> PluginTab()
@@ -437,6 +446,7 @@ private fun HomeTab(
     onOpenLabs: () -> Unit,
     onOpenPlugins: () -> Unit,
     onOpenTools: () -> Unit,
+    onOpenWarnetKu: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -453,6 +463,7 @@ private fun HomeTab(
                 onOpenTools = onOpenTools,
             )
         }
+        item { WarnetKuSummaryCard(onOpen = onOpenWarnetKu) }
         item { StatusCard(shizukuState) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -823,7 +834,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Otozuku", style = MaterialTheme.typography.headlineMedium, color = Brand.Lime)
-                    Text("Shizuku + ADB nirkabel · Plugin · Labs · Library", color = Brand.Muted)
+                    Text("Shizuku + ADB nirkabel · WarnetKu · Plugin · Labs", color = Brand.Muted)
                     Text("Versi ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium)
                     Text(
                         "Aplikasi otomasi Android open source berbasis Shizuku. " +

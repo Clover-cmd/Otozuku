@@ -16,6 +16,7 @@ import io.github.clovercmd.otozuku.data.LogEntity
 import io.github.clovercmd.otozuku.data.OtozukuDb
 import io.github.clovercmd.otozuku.engine.AutomationEngine
 import io.github.clovercmd.otozuku.shizuku.ShizukuManager
+import io.github.clovercmd.otozuku.warnetku.WarnetKuStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -149,6 +150,7 @@ object UltimatePrefs {
               "bannerPreset": ${UltimateJson.quote(bannerPreset(context))},
               "dashboardCards": ${dashboardCards(context).joinToString(",", "[", "]") { UltimateJson.quote(it) }},
               "repositories": $repos,
+              "warnetku": ${UltimateJson.quote(WarnetKuStore.export(context))},
               "scripts": $scriptsJson
             }
         """.trimIndent()
@@ -194,6 +196,9 @@ object UltimatePrefs {
             "${UltimateJson.quote(it.key)}:${UltimateJson.quote(it.value)}"
         }
         prefs(context).edit().putString("scripts", scriptsJson).apply()
+        (root["warnetku"] as? String)?.takeIf { it.isNotBlank() }?.let {
+            runCatching { WarnetKuStore.import(context, it) }
+        }
     }
 }
 

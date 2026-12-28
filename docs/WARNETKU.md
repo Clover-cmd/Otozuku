@@ -1,0 +1,129 @@
+# WarnetKu di dalam Otozuku
+
+WarnetKu adalah modul manajemen warnet yang dibangun native di dalam Otozuku
+(package `io.github.clovercmd.otozuku.warnetku`). Modul ini bukan WebView dan
+bukan aplikasi terpisah: layar, logika harga, timer, kasir, dan penyimpanan
+datanya berjalan langsung di aplikasi Android Otozuku, sehingga bisa dipakai
+offline di HP operator warnet.
+
+Logika inti modul ada di `WarnetKu.kt` sebagai fungsi murni
+(`WarnetKuLogic`) yang terpisah dari UI, dan diuji oleh unit test
+`WarnetKuTest.kt`.
+
+## Preset harga
+
+Preset bawaan mengikuti harga yang dipakai Fikri. Semua harga bisa diubah di
+pengaturan modul, tetapi nilai awalnya persis seperti berikut:
+
+| Layanan | Durasi | Harga |
+| --- | --- | --- |
+| PC | 1 jam | Rp3.000 |
+| PC | 2 jam | Rp5.000 |
+| HP (sewa HP) | 1 jam | Rp3.000 |
+| HP (sewa HP) | 2 jam | Rp5.000 |
+| Voucher Wi-Fi | 4 jam | Rp2.000 |
+| Voucher Wi-Fi | 1 hari | Rp5.000 |
+| Voucher Wi-Fi | 3 hari | Rp10.000 |
+| Voucher Wi-Fi | 7 hari | Rp18.000 |
+
+Jumlah PC bawaan adalah 7 unit (PC 1 sampai PC 7) dan unit HP bawaan adalah
+1 unit (HP 1). Keduanya bisa ditambah atau dikurangi dari pengaturan.
+
+## Fitur
+
+### PC dan HP
+
+- Daftar unit PC (PC 1..PC 7 secara bawaan) dan unit HP.
+- Mulai sesi rental per unit: nama pelanggan, durasi 1 jam atau 2 jam, harga
+  otomatis dari preset, dan metode pembayaran.
+- Timer sesi berjalan dengan sisa waktu yang terlihat, dan sesi yang habis
+  waktunya ditandai kedaluwarsa.
+- Sesi bisa diakhiri dari kasir; pembayaran dan total tercatat sebagai
+  transaksi.
+
+### Voucher Wi-Fi
+
+- Stok voucher per durasi (4 jam, 1 hari, 3 hari, 7 hari) dengan harga preset
+  di atas.
+- Penjualan voucher mencatat kode, pelanggan, metode pembayaran, waktu jual,
+  dan masa berlaku.
+- Stok tersisa bisa dilihat per durasi maupun total, hanya menghitung voucher
+  berstatus stok.
+
+### Kasir
+
+- Setiap pembayaran rental dan voucher tercatat sebagai transaksi dengan
+  kategori, jumlah, metode (misalnya tunai atau QRIS), catatan, dan referensi
+  sesi/voucher terkait.
+- Pengeluaran juga bisa dicatat sebagai transaksi kategori expense.
+- Struk teks bisa dibuat untuk setiap pembayaran, berisi judul warnet, rincian
+  layanan, total dalam format Rupiah (misalnya Rp5.000), dan metode
+  pembayaran.
+
+### Dashboard
+
+- Pendapatan hari ini dihitung dari transaksi masuk pada hari lokal berjalan.
+- Prediksi jam ramai sederhana: jam lokal yang paling sering muncul dari
+  riwayat sesi dan transaksi. Jika belum ada data, dashboard menampilkan
+  keadaan kosong, bukan angka tebakan.
+- Ringkasan unit yang sedang dipakai dan stok voucher tersisa.
+
+### Notifikasi
+
+- Notifikasi Android saat sesi rental hampir habis dan saat waktu sesi habis,
+  supaya operator tidak perlu terus menatap timer.
+- Sesi yang sudah dinotifikasi ditandai agar notifikasi tidak berulang.
+
+### Backup dan impor
+
+- Ekspor seluruh state WarnetKu (pengaturan, unit HP, sesi, voucher,
+  transaksi) ke satu file JSON, dan impor kembali file tersebut. Hasil
+  ekspor-impor harus identik dengan state asal.
+- Impor juga menerima backup lama dari aplikasi WarnetKu versi web/PWA
+  (state dengan `pcs`, `packages`, `sessions`, `transactions`, dan
+  `settings`): jumlah PC diambil dari daftar `pcs`, sesi lama dipetakan ke
+  sesi rental, dan transaksi lama dipetakan ke transaksi kasir.
+- Impor voucher dari CSV (lihat bagian berikutnya).
+
+## Impor voucher dari CSV
+
+Stok voucher bisa diimpor massal dari file CSV. Satu baris adalah satu
+voucher, dengan format:
+
+```csv
+code,durationMinutes,price
+ABCD-1234,240,2000
+EFGH-5678,1440,5000
+IJKL-9012,10080,18000
+QRST-7890,4320
+MNOP-3456
+```
+
+Aturan format:
+
+- Baris header (`code,durationMinutes,price`) boleh ada dan akan dilewati.
+- Baris kosong dilewati.
+- Kode yang duplikat di dalam file yang sama hanya diimpor sekali.
+- Kolom `durationMinutes` dan `price` opsional: baris boleh hanya berisi kode,
+  atau kode plus durasi. Jika harga tidak ditulis, harga mengikuti preset
+  durasi tersebut.
+- Durasi preset: 240 menit (4 jam), 1440 menit (1 hari), 4320 menit (3 hari),
+  10080 menit (7 hari).
+- Voucher hasil impor masuk sebagai stok dan siap dijual.
+
+## Batas sinkronisasi
+
+Modul WarnetKu di Otozuku saat ini bekerja lokal di satu perangkat.
+Sinkronisasi live antarperangkat (misalnya Supabase seperti pada WarnetKu
+versi web) belum terhubung di modul native ini: data tidak otomatis
+tersinkron ke HP operator lain atau ke versi web. Untuk memindahkan data,
+gunakan ekspor/impor JSON. Backup berkala tetap disarankan sebelum mengganti
+perangkat atau menghapus aplikasi.
+
+## Kredit dan lisensi
+
+- Dibuat oleh Fikri.
+- TikTok: @gtfelaina
+- GitHub: Clover-cmd (https://github.com/Clover-cmd)
+- Lisensi: GPL-3.0, sama dengan lisensi Otozuku. Lihat file `LICENSE` di root
+  repositori.

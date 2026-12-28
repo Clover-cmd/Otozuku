@@ -8,7 +8,6 @@ plugins {
 android {
     namespace = "io.github.clovercmd.otozuku"
     compileSdk = 36
-    buildToolsVersion = "35.0.0"
 
     defaultConfig {
         applicationId = "io.github.clovercmd.otozuku"

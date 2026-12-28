@@ -57,6 +57,14 @@ jobs:
 
             Android bergerak sendiri, lewat Shizuku atau ADB nirkabel.
 
+            WarnetKu kini modul bawaan native Otozuku: billing 7 PC
+            (1 jam Rp3.000 / 2 jam Rp5.000), sewa HP (1 jam Rp3.000 /
+            2 jam Rp5.000), voucher Wi-Fi 4 jam Rp2.000, 1 hari
+            Rp5.000, 3 hari Rp10.000, 1 minggu Rp18.000, kasir/stok/
+            CSV/struk, dashboard, notifikasi billing, backup/impor,
+            tile, dan widget. Data lokal; sinkronisasi live belum
+            terhubung.
+
             v2.0 — pembangunan ulang besar: onboarding dan pusat akses
             Shizuku + pairing/connect ADB nirkabel Android 11+ dengan
             mDNS dan input kode lewat notifikasi; dashboard banner,
