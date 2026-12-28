@@ -63,7 +63,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
 
-@androidx.camera.core.ExperimentalGetImage
 @Composable
 fun SmartBillingSection() {
     val context = LocalContext.current
@@ -345,7 +344,7 @@ fun SmartBillingSection() {
     }
 }
 
-@androidx.camera.core.ExperimentalGetImage
+@android.annotation.SuppressLint("UnsafeOptInUsageError")
 @Composable
 private fun QrScannerDialog(onDismiss: () -> Unit, onScanned: (String) -> Unit) {
     val context = LocalContext.current
