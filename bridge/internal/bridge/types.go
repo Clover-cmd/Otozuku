@@ -1,0 +1,119 @@
+package bridge
+
+import "time"
+
+const Version = "2.1.0"
+
+type Options struct {
+	Port        int
+	Simulate    bool
+	OpenBrowser bool
+	ConfigDir   string
+}
+
+type Mapping struct {
+	ClientTable       string `json:"clientTable,omitempty"`
+	ClientIDColumn    string `json:"clientIdColumn,omitempty"`
+	ClientNameColumn  string `json:"clientNameColumn,omitempty"`
+	ClientIPColumn    string `json:"clientIpColumn,omitempty"`
+	ClientStateColumn string `json:"clientStateColumn,omitempty"`
+
+	SessionTable         string `json:"sessionTable,omitempty"`
+	SessionClientColumn  string `json:"sessionClientColumn,omitempty"`
+	SessionStartColumn   string `json:"sessionStartColumn,omitempty"`
+	SessionEndColumn     string `json:"sessionEndColumn,omitempty"`
+	SessionPackageColumn string `json:"sessionPackageColumn,omitempty"`
+	SessionAmountColumn  string `json:"sessionAmountColumn,omitempty"`
+	SessionStateColumn   string `json:"sessionStateColumn,omitempty"`
+
+	TransactionTable        string `json:"transactionTable,omitempty"`
+	TransactionDateColumn   string `json:"transactionDateColumn,omitempty"`
+	TransactionAmountColumn string `json:"transactionAmountColumn,omitempty"`
+}
+
+type Device struct {
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	TokenHash string    `json:"tokenHash"`
+	CreatedAt time.Time `json:"createdAt"`
+	LastSeen  time.Time `json:"lastSeen,omitempty"`
+}
+
+type Config struct {
+	BridgeID          string   `json:"bridgeId"`
+	Name              string   `json:"name"`
+	Port              int      `json:"port"`
+	SQLHost           string   `json:"sqlHost,omitempty"`
+	SQLPort           int      `json:"sqlPort,omitempty"`
+	SQLInstance       string   `json:"sqlInstance,omitempty"`
+	Database          string   `json:"database,omitempty"`
+	SQLUser           string   `json:"sqlUser,omitempty"`
+	EncryptedPassword string   `json:"encryptedPassword,omitempty"`
+	Mapping           Mapping  `json:"mapping"`
+	Devices           []Device `json:"devices,omitempty"`
+	AutoStart         bool     `json:"autoStart,omitempty"`
+}
+
+type PCStatus struct {
+	ID               string `json:"id"`
+	Name             string `json:"name"`
+	IP               string `json:"ip,omitempty"`
+	Status           string `json:"status"` // free, active, offline, unknown
+	PackageName      string `json:"packageName,omitempty"`
+	StartedAt        string `json:"startedAt,omitempty"`
+	EndsAt           string `json:"endsAt,omitempty"`
+	RemainingSeconds int64  `json:"remainingSeconds,omitempty"`
+	Amount           int64  `json:"amount,omitempty"`
+}
+
+type Snapshot struct {
+	BridgeVersion     string     `json:"bridgeVersion"`
+	BridgeID          string     `json:"bridgeId"`
+	BridgeName        string     `json:"bridgeName"`
+	Source            string     `json:"source"` // smart_billing, simulation, diagnostic
+	SmartBillingFound bool       `json:"smartBillingFound"`
+	DatabaseStatus    string     `json:"databaseStatus"`
+	SchemaRecognized  bool       `json:"schemaRecognized"`
+	Diagnostic        string     `json:"diagnostic,omitempty"`
+	PCs               []PCStatus `json:"pcs"`
+	ActiveSessions    int        `json:"activeSessions"`
+	TransactionsToday int        `json:"transactionsToday"`
+	RevenueToday      int64      `json:"revenueToday"`
+	Timestamp         string     `json:"timestamp"`
+	ReadOnly          bool       `json:"readOnly"`
+}
+
+type TableSchema struct {
+	Schema  string   `json:"schema"`
+	Name    string   `json:"name"`
+	Columns []string `json:"columns"`
+	Rows    int64    `json:"rows,omitempty"`
+}
+
+type Diagnostics struct {
+	BridgeVersion string        `json:"bridgeVersion"`
+	GeneratedAt   string        `json:"generatedAt"`
+	Database      string        `json:"database,omitempty"`
+	Status        string        `json:"status"`
+	Mapping       Mapping       `json:"mapping"`
+	Tables        []TableSchema `json:"tables,omitempty"`
+	Notes         []string      `json:"notes,omitempty"`
+}
+
+type Status struct {
+	Running           bool     `json:"running"`
+	Simulate          bool     `json:"simulate"`
+	BridgeID          string   `json:"bridgeId"`
+	Name              string   `json:"name"`
+	Host              string   `json:"host"`
+	Port              int      `json:"port"`
+	PairingCode       string   `json:"pairingCode,omitempty"`
+	PairingExpiresAt  string   `json:"pairingExpiresAt,omitempty"`
+	SmartBillingFound bool     `json:"smartBillingFound"`
+	DatabaseStatus    string   `json:"databaseStatus"`
+	SchemaRecognized  bool     `json:"schemaRecognized"`
+	Diagnostic        string   `json:"diagnostic,omitempty"`
+	Devices           []Device `json:"devices,omitempty"`
+	Logs              []string `json:"logs,omitempty"`
+	AutoStart         bool     `json:"autoStart"`
+}

@@ -22,6 +22,22 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 > berubah di versi berikutnya, kamu mungkin perlu uninstall versi lama
 > sebelum update.
 
+## v2.1 — WarnetKu Bridge Smart Billing
+
+WarnetKu Bridge menghubungkan Smart Billing di PC counter Windows ke Otozuku
+dengan alur satu klik + scan QR:
+
+1. Jalankan `WarnetKuBridge.exe` di PC counter.
+2. Klik **Mulai**.
+3. Bridge mencari Smart Billing/SQL Server lokal dan menampilkan QR.
+4. Buka Otozuku > WarnetKu > **Smart Billing** > **Scan QR**.
+5. Status PC 1–7, sesi, sisa waktu, paket, transaksi, dan pendapatan Smart
+   Billing tampil real-time read-only.
+
+Bridge tidak mengubah database Smart Billing. Sewa HP dan voucher tetap manual
+dan pendapatannya dipisah agar tidak dobel. Panduan lengkap:
+[`docs/SMART_BILLING_BRIDGE.md`](docs/SMART_BILLING_BRIDGE.md).
+
 ## Syarat
 
 - Android 11 atau lebih baru.

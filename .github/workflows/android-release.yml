@@ -8,7 +8,7 @@ on:
       version:
         description: 'Versi rilis, contoh v1.0.0'
         required: true
-        default: 'v2.0.0'
+        default: 'v2.1.0'
 
 permissions:
   contents: write
@@ -22,6 +22,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
       - name: Tentukan versi
         id: version
         run: |
@@ -32,6 +35,18 @@ jobs:
           fi
       - name: Tes dan build APK
         run: ./gradlew testDebugUnitTest assembleRelease
+      - name: Tes dan build WarnetKu Bridge
+        working-directory: bridge
+        run: |
+          go test ./...
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags='-s -w -H=windowsgui' -o dist/WarnetKuBridge.exe ./cmd/warnetku-bridge
+          cp README.md PANDUAN-SATU-HALAMAN.md dist/
+          cd dist
+          sha256sum WarnetKuBridge.exe > WarnetKuBridge.exe.sha256
+          zip -r ../WarnetKuBridge-windows.zip WarnetKuBridge.exe WarnetKuBridge.exe.sha256 README.md PANDUAN-SATU-HALAMAN.md
+          cd ..
+          sha256sum WarnetKuBridge-windows.zip > WarnetKuBridge-windows.zip.sha256
       - name: Siapkan asset rilis
         run: |
           TAG="${{ steps.version.outputs.tag }}"
@@ -39,6 +54,9 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "dist/otozuku-${TAG}.apk"
           python3 tools/package-bundled-plugins.py "${TAG}" dist
           cp dist/library-index.json library/index.json
+          cp bridge/dist/WarnetKuBridge.exe bridge/dist/WarnetKuBridge.exe.sha256 dist/
+          cp bridge/WarnetKuBridge-windows.zip bridge/WarnetKuBridge-windows.zip.sha256 dist/
+          cp docs/SMART_BILLING_BRIDGE.md dist/PANDUAN-SMART-BILLING.md
           cd dist
           sha256sum "otozuku-${TAG}.apk" > "otozuku-${TAG}.apk.sha256"
           cat "otozuku-${TAG}.apk.sha256"
@@ -51,9 +69,21 @@ jobs:
             dist/otozuku-${{ steps.version.outputs.tag }}.apk
             dist/otozuku-${{ steps.version.outputs.tag }}.apk.sha256
             dist/*.zip
+            dist/*.sha256
+            dist/PANDUAN-SMART-BILLING.md
             dist/library-index.json
           body: |
             ## Otozuku ${{ steps.version.outputs.tag }}
+
+            v2.1 — WarnetKu Bridge satu klik + scan QR untuk Smart
+            Billing. Jalankan WarnetKuBridge.exe di PC counter, klik
+            Mulai, lalu scan QR dari Otozuku > WarnetKu > Smart Billing.
+            Bridge menemukan Smart Billing/SQL Server lokal, membaca
+            status PC/sesi/transaksi secara read-only, dan Otozuku
+            menampilkan PC 1-7 real-time dengan notifikasi billing.
+            Sewa HP dan voucher tetap manual dan terpisah agar pendapatan
+            tidak dobel. Bridge tidak mengubah database Smart Billing;
+            pemetaan skema Warnet Jemi perlu diverifikasi di PC counter asli.
 
             Android bergerak sendiri, lewat Shizuku atau ADB nirkabel.
 

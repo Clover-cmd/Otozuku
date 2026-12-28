@@ -14,6 +14,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: WarnetKu Bridge tests and Windows build
+        working-directory: bridge
+        run: |
+          go test ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags='-s -w -H=windowsgui' -o WarnetKuBridge.exe ./cmd/warnetku-bridge
       - name: Unit tests, lint, and debug APK
         shell: bash
         run: |

@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -132,10 +134,10 @@ fun WarnetKuTab() {
 
     Column(Modifier.fillMaxSize()) {
         Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf("Dashboard", "PC", "HP", "Voucher", "Riwayat", "Atur").forEach { item ->
+            listOf("Dashboard", "Smart Billing", "PC", "HP", "Voucher", "Riwayat", "Atur").forEach { item ->
                 FilterChip(
                     selected = section == item,
                     onClick = { section = item },
@@ -145,6 +147,7 @@ fun WarnetKuTab() {
         }
         when (section) {
             "Dashboard" -> WarnetDashboard(state, now)
+            "Smart Billing" -> SmartBillingSection()
             "PC" -> RentalSection(
                 state = state, now = now, kind = WarnetUnitKind.PC,
                 units = WarnetKuLogic.pcNames(state.settings),
@@ -510,7 +513,7 @@ private fun WarnetDashboard(state: WarnetState, now: Long) {
         item {
             Text("WarnetKu di Otozuku", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "7 PC, sewa HP, dan voucher Wi-Fi dalam satu modul native. Data tersimpan lokal; sinkronisasi live belum terhubung.",
+                "7 PC, sewa HP, dan voucher Wi-Fi dalam satu modul native. Data manual tersimpan lokal. Smart Billing dapat dibaca live read-only lewat WarnetKu Bridge.",
                 color = Brand.Muted,
             )
         }
@@ -1055,10 +1058,10 @@ private fun sameDay(a: Long, b: Long): Boolean {
     return format.format(Date(a)) == format.format(Date(b))
 }
 
-private fun formatDateTime(ms: Long): String =
+internal fun formatDateTime(ms: Long): String =
     if (ms <= 0) "-" else SimpleDateFormat("dd MMM yyyy HH.mm", Locale("id", "ID")).format(Date(ms))
 
-private fun formatRemaining(ms: Long): String {
+internal fun formatRemaining(ms: Long): String {
     val overtime = ms < 0
     val totalSeconds = kotlin.math.abs(ms) / 1_000
     val hours = totalSeconds / 3_600
