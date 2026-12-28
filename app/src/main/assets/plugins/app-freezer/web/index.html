@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Freezer Helper — Otozuku</title>
+<style>
+  :root { --accent: #7DD3FC; --accent2: #A78BFA; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #7DD3FC44, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>App Freezer Helper</h1>
+<p class="sub">Lihat aplikasi nonaktif dan siapkan daftar bekukan dengan aman lewat App Manager.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Daftar aplikasi nonaktif</strong> — pm list packages -d (hanya membaca).<br><code>pm list packages -d</code></li><li><strong>Buka Pengaturan</strong> — Membuka aplikasi Pengaturan sistem.<br><code>com.android.settings</code></li><li><strong>Pengingat observasi</strong> — Notifikasi agar mengamati hasil bekukan beberapa hari.<br><code>Bekukan dulu, amati beberapa hari, baru uninstall bila perlu.</code></li></ul></section>
+
+      <section class="card"><h2>Siapkan daftar bekukan</h2>
+      <label>Nama package <input id="pkg" type="text" placeholder="com.example.app"></label>
+      <button onclick="check()">Buat pratinjau</button><p id="out" class="out"></p>
+      <script>function check(){var p=document.getElementById('pkg').value.trim();
+      var ok=/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(p);
+      document.getElementById('out').textContent=ok?('Pratinjau saja (tidak dijalankan dari Web UI): pm disable-user --user 0 '+p+' · Pulihkan: pm enable '+p):'Nama package tidak valid.';}</script></section>
+      <section class="card"><h2>Aturan aman</h2><ul><li>Jangan bekukan launcher/keyboard/telepon/SMS/browser bawaan aktif.</li>
+      <li>Buat restore point di App Manager sebelum batch.</li><li>Amati beberapa hari sebelum uninstall.</li></ul></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>SHELL</code></li><li><code>APPS</code></li><li><code>NOTIFICATIONS</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('App Freezer Helper: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>

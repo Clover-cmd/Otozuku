@@ -1,0 +1,323 @@
+{
+  "schema": 2,
+  "kind": "otozuku-bundled-library",
+  "version": "2.0.0",
+  "name": "Otozuku Library Bawaan",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "note": "Indeks konten bawaan offline. Ini bukan repository unduhan dan bukan marketplace live; repository komunitas memakai format indeks JSON HTTPS di Plugin SDK, sedangkan backend Supabase belum live (docs/SUPABASE_SETUP.md).",
+  "counts": {
+    "themes": 9,
+    "banners": 21,
+    "plugins": 8,
+    "tweakDefinitions": 36,
+    "tweakPresets": 14,
+    "debloatEntries": 118,
+    "scripts": 26,
+    "helpArticlesPerLocale": 24
+  },
+  "categories": [
+    "Aplikasi",
+    "Baterai",
+    "Developer",
+    "Jaringan",
+    "Otomasi",
+    "Personalisasi",
+    "Tampilan"
+  ],
+  "plugins": [
+    {
+      "id": "battery-guardian",
+      "name": "Battery Guardian",
+      "category": "Baterai",
+      "description": "Pantau baterai, aktifkan hemat daya, dan hitung estimasi daya tahan secara lokal.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/battery-guardian/manifest.json",
+      "iconAsset": "plugins/battery-guardian/icon.svg",
+      "bannerAsset": "plugins/battery-guardian/banner.svg",
+      "webUiAsset": "plugins/battery-guardian/web/index.html",
+      "permissions": [
+        "FILES",
+        "SHELL",
+        "SETTINGS",
+        "NOTIFICATIONS"
+      ],
+      "actionCount": 4,
+      "manifestSha256": "c4413dfbfa541a1ec0032d841e03b1670b9f1205e8d3d35238f226f1ce48bf2e",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "dns-switcher",
+      "name": "DNS Switcher",
+      "category": "Jaringan",
+      "description": "Ganti Private DNS (DNS over TLS) ke penyedia tepercaya atau kembali otomatis.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/dns-switcher/manifest.json",
+      "iconAsset": "plugins/dns-switcher/icon.svg",
+      "bannerAsset": "plugins/dns-switcher/banner.svg",
+      "webUiAsset": "plugins/dns-switcher/web/index.html",
+      "permissions": [
+        "FILES",
+        "SETTINGS",
+        "NOTIFICATIONS"
+      ],
+      "actionCount": 5,
+      "manifestSha256": "f8d6cab6710cf975d9fd2b93a299b032332b1ccd9e1bf2238604338730174962",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "refresh-lab",
+      "name": "Refresh Lab",
+      "category": "Tampilan",
+      "description": "Atur target refresh rate dan uji waktu frame secara visual di Web UI.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/refresh-lab/manifest.json",
+      "iconAsset": "plugins/refresh-lab/icon.svg",
+      "bannerAsset": "plugins/refresh-lab/banner.svg",
+      "webUiAsset": "plugins/refresh-lab/web/index.html",
+      "permissions": [
+        "FILES",
+        "SETTINGS"
+      ],
+      "actionCount": 4,
+      "manifestSha256": "040a3192f0d39c6973d7322294d4875a38b8f006ec1a6c9f22db2cfd1c9ca1de",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "app-freezer",
+      "name": "App Freezer Helper",
+      "category": "Aplikasi",
+      "description": "Lihat aplikasi nonaktif dan siapkan daftar bekukan dengan aman lewat App Manager.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/app-freezer/manifest.json",
+      "iconAsset": "plugins/app-freezer/icon.svg",
+      "bannerAsset": "plugins/app-freezer/banner.svg",
+      "webUiAsset": "plugins/app-freezer/web/index.html",
+      "permissions": [
+        "FILES",
+        "SHELL",
+        "APPS",
+        "NOTIFICATIONS"
+      ],
+      "actionCount": 3,
+      "manifestSha256": "4b2036c261664dc6d3dfb25ff33bc3e406823c19333df28ba15c3c8a5fcbd408",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "logcat-lens",
+      "name": "Logcat Lens",
+      "category": "Developer",
+      "description": "Ambil log error/crash dan analisis teks log secara lokal di Web UI.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/logcat-lens/manifest.json",
+      "iconAsset": "plugins/logcat-lens/icon.svg",
+      "bannerAsset": "plugins/logcat-lens/banner.svg",
+      "webUiAsset": "plugins/logcat-lens/web/index.html",
+      "permissions": [
+        "FILES",
+        "SHELL"
+      ],
+      "actionCount": 3,
+      "manifestSha256": "4113180b0c4090704dec4ecfbf859e7683f14a917e9cd35b2feb50f4fe89a924",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "network-pulse",
+      "name": "Network Pulse",
+      "category": "Jaringan",
+      "description": "Baca status Wi-Fi, alamat IP, rute, dan Private DNS; kalkulator subnet lokal.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/network-pulse/manifest.json",
+      "iconAsset": "plugins/network-pulse/icon.svg",
+      "bannerAsset": "plugins/network-pulse/banner.svg",
+      "webUiAsset": "plugins/network-pulse/web/index.html",
+      "permissions": [
+        "FILES",
+        "SHELL"
+      ],
+      "actionCount": 3,
+      "manifestSha256": "d9c5381c8f10c2137a5328fa408c21684e797e79411de85a486eadeb2d73946a",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "theme-studio",
+      "name": "Theme Studio",
+      "category": "Personalisasi",
+      "description": "Buat palet warna, cek kontras WCAG, dan ekspor tema JSON secara lokal.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/theme-studio/manifest.json",
+      "iconAsset": "plugins/theme-studio/icon.svg",
+      "bannerAsset": "plugins/theme-studio/banner.svg",
+      "webUiAsset": "plugins/theme-studio/web/index.html",
+      "permissions": [
+        "FILES",
+        "NOTIFICATIONS",
+        "APPS"
+      ],
+      "actionCount": 2,
+      "manifestSha256": "ce0eca59b12d75c1200a6036fded61a032a9fd14e11e77e7885bdd90316a787a",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "automation-recipes",
+      "name": "Automation Recipes",
+      "category": "Otomasi",
+      "description": "Resep Saat–Jika–Lakukan siap pakai dan pembuat resep JSON lokal.",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "Fikri",
+      "source": "bundled",
+      "manifestAsset": "plugins/automation-recipes/manifest.json",
+      "iconAsset": "plugins/automation-recipes/icon.svg",
+      "bannerAsset": "plugins/automation-recipes/banner.svg",
+      "webUiAsset": "plugins/automation-recipes/web/index.html",
+      "permissions": [
+        "FILES",
+        "NOTIFICATIONS",
+        "AUTOMATION",
+        "APPS"
+      ],
+      "actionCount": 2,
+      "manifestSha256": "e3688d07e039c3623e8a6500003bbc511e557ae3d322e8e81b366002d73baa61",
+      "license": "GPL-3.0"
+    }
+  ],
+  "themes": [
+    {
+      "id": "graphite-circuit",
+      "name": "Graphite Circuit",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-graphite-circuit.webp",
+      "bannerAsset": "banners/wallpaper-graphite-circuit.webp"
+    },
+    {
+      "id": "aurora-glass",
+      "name": "Aurora Glass",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-aurora-glass.webp",
+      "bannerAsset": "banners/wallpaper-aurora-glass.webp"
+    },
+    {
+      "id": "midnight-violet",
+      "name": "Midnight Violet",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-midnight-violet.webp",
+      "bannerAsset": "banners/wallpaper-midnight-violet.webp"
+    },
+    {
+      "id": "solar-amber",
+      "name": "Solar Amber",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-solar-amber.webp",
+      "bannerAsset": "banners/wallpaper-solar-amber.webp"
+    },
+    {
+      "id": "ocean-depth",
+      "name": "Ocean Depth",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-ocean-depth.webp",
+      "bannerAsset": "banners/wallpaper-ocean-depth.webp"
+    },
+    {
+      "id": "sakura-dusk",
+      "name": "Sakura Dusk",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-sakura-dusk.webp",
+      "bannerAsset": "banners/wallpaper-sakura-dusk.webp"
+    },
+    {
+      "id": "forest-signal",
+      "name": "Forest Signal",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-forest-signal.webp",
+      "bannerAsset": "banners/wallpaper-forest-signal.webp"
+    },
+    {
+      "id": "crimson-pulse",
+      "name": "Crimson Pulse",
+      "mode": "dark",
+      "previewAsset": "otozuku/previews/theme-crimson-pulse.webp",
+      "bannerAsset": "banners/wallpaper-crimson-pulse.webp"
+    },
+    {
+      "id": "arctic-frost",
+      "name": "Arctic Frost",
+      "mode": "light",
+      "previewAsset": "otozuku/previews/theme-arctic-frost.webp",
+      "bannerAsset": "banners/wallpaper-arctic-frost.webp"
+    }
+  ],
+  "catalogs": [
+    {
+      "asset": "otozuku/themes.json",
+      "bytes": 13404,
+      "sha256": "b584dd128375d3e1d2b24bd2cc09f2ae1145f533fbb923eb5871eee37e4be50a"
+    },
+    {
+      "asset": "otozuku/banners.json",
+      "bytes": 17803,
+      "sha256": "9c0dbb59eddc24353d8965a45ba49e674fdbbb471785ed66eeba449c7e3a9099"
+    },
+    {
+      "asset": "otozuku/tweak-presets.json",
+      "bytes": 59148,
+      "sha256": "fe37095c871dabb4e2c8ac8c894f06dd54c7647d3d47174516b27cd7d5136ef0"
+    },
+    {
+      "asset": "otozuku/debloat-database.json",
+      "bytes": 58066,
+      "sha256": "01ff1f2b03cc732e65fa044321b6acd5aba42b9989d47e23619f4ed652b33b9f"
+    },
+    {
+      "asset": "otozuku/scripts.json",
+      "bytes": 15114,
+      "sha256": "b5133355cf913f82c121b69a9ea4b070c6bc4f994200a19eb55fe6cf9838aade"
+    },
+    {
+      "asset": "otozuku/help-id.json",
+      "bytes": 13647,
+      "sha256": "74b82f248975d3d30ccd12335d57a6854835c0dacb192ba98cc2c9a94d1febc8"
+    },
+    {
+      "asset": "otozuku/help-en.json",
+      "bytes": 13622,
+      "sha256": "865ec68a387475229d5801327b0f52b0067404a29fe39224d899ea275a495c47"
+    }
+  ],
+  "remoteRepository": {
+    "status": "supported-format-not-hosted-here",
+    "formatDoc": "docs/plugin-sdk/README.md",
+    "requires": [
+      "HTTPS index URL",
+      "ZIP downloadUrl",
+      "SHA-256 per plugin"
+    ]
+  },
+  "supabase": {
+    "status": "schema-only-not-live",
+    "schemaDoc": "docs/supabase/schema.sql",
+    "setupDoc": "docs/SUPABASE_SETUP.md"
+  }
+}

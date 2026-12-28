@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Theme Studio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1114"/><stop offset=".55" stop-color="#12262b"/><stop offset="1" stop-color="#17352f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".15" r=".55">
+      <stop offset="0" stop-color="#F9A8D4" stop-opacity=".55"/><stop offset="1" stop-color="#F9A8D4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#F9A8D4" stroke-opacity=".35" stroke-width="2" fill="none">
+    <path d="M760 520h180v-90h150"/><path d="M820 120h150v80h140"/><path d="M700 300h120v-70h110"/>
+  </g>
+  <g fill="#C4B5FD"><circle cx="760" cy="520" r="7"/><circle cx="1090" cy="430" r="7"/>
+  <circle cx="820" cy="120" r="7"/><circle cx="1110" cy="200" r="7"/></g>
+  <g transform="translate(880 250) scale(1.7)"><path d="M56 16a40 40 0 1 0 0 80c6 0 8-4 8-8s-3-6-3-10 3-7 9-7h6a20 20 0 0 0 20-20c0-19-18-35-40-35zM38 44a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm22-12a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm24 14a7 7 0 1 1 0 14 7 7 0 0 1 0-14z" fill="#F9A8D4"/></g>
+  <text x="84" y="238" font-family="system-ui,sans-serif" font-size="72" font-weight="800" fill="#f4f8f6">Theme Studio</text>
+  <text x="88" y="306" font-family="system-ui,sans-serif" font-size="31" fill="#b9cbc6">Personalisasi · Plugin bawaan Otozuku</text>
+  <text x="88" y="540" font-family="system-ui,sans-serif" font-size="26" fill="#8fa8a1">Fikri · TikTok @gtfelaina · GitHub Clover-cmd · GPL-3.0</text>
+</svg>

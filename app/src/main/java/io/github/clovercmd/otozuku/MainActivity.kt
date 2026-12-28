@@ -93,6 +93,10 @@ import io.github.clovercmd.otozuku.ultimate.ToolsTab
 import io.github.clovercmd.otozuku.ultimate.UltimateDashboard
 import io.github.clovercmd.otozuku.ultimate.UltimatePrefs
 import io.github.clovercmd.otozuku.ultimate.UltimateSettings
+import io.github.clovercmd.otozuku.v2.AccessCenterTab
+import io.github.clovercmd.otozuku.v2.LibraryTabV2
+import io.github.clovercmd.otozuku.v2.ThemeSettingsV2
+import io.github.clovercmd.otozuku.v2.V2OnboardingScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,7 +113,18 @@ class MainActivity : ComponentActivity() {
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
         }
-        setContent { OtozukuTheme { LiquidGlassBackground { OtozukuAppUi() } } }
+        setContent {
+            var themeName by remember { mutableStateOf(UltimatePrefs.theme(this)) }
+            var darkTheme by remember { mutableStateOf(UltimatePrefs.darkTheme(this)) }
+            OtozukuTheme(themeName, darkTheme) {
+                LiquidGlassBackground {
+                    OtozukuAppUi(onThemeChanged = {
+                        themeName = UltimatePrefs.theme(this)
+                        darkTheme = UltimatePrefs.darkTheme(this)
+                    })
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -119,9 +134,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Tab(val label: String, val labelEn: String) {
-    HOME("Beranda", "Home"), LABS("Labs", "Labs"), PLUGIN("Plugin", "Plugins"),
+    HOME("Beranda", "Home"), ACCESS("Akses", "Access"), LABS("Labs", "Labs"),
+    PLUGIN("Plugin", "Plugins"), LIBRARY("Library", "Library"),
     APPS("Aplikasi", "Apps"), AUTOMATION("Otomasi", "Automation"),
-    TOOLS("Alat", "Tools"), SETTINGS("Pengaturan", "Settings")
+    TOOLS("Alat", "Tools"), SETTINGS("Setelan", "Settings")
 }
 
 private sealed interface Screen {
@@ -132,12 +148,13 @@ private sealed interface Screen {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OtozukuAppUi() {
+private fun OtozukuAppUi(onThemeChanged: () -> Unit = {}) {
     val context = LocalContext.current
     val db = remember { OtozukuDb.get(context) }
     val scope = rememberCoroutineScope()
     var tab by remember { mutableStateOf(Tab.HOME) }
     var screen by remember { mutableStateOf<Screen>(Screen.Main) }
+    var onboardingDone by remember { mutableStateOf(UltimatePrefs.onboardingDone(context)) }
 
     val routines by db.routines().observeAll().collectAsState(initial = emptyList())
     val profiles by db.profiles().observeAll().collectAsState(initial = emptyList())
@@ -145,6 +162,11 @@ private fun OtozukuAppUi() {
     val shizukuState by ShizukuManager.state.collectAsState()
 
     LaunchedEffect(Unit) { ShizukuManager.init(context) }
+
+    if (!onboardingDone) {
+        V2OnboardingScreen(onDone = { onboardingDone = true })
+        return
+    }
 
     when (val current = screen) {
         is Screen.EditRoutine -> {
@@ -191,9 +213,9 @@ private fun OtozukuAppUi() {
                 ),
                 title = {
                     Column {
-                        Text("Otozuku Ultimate", fontWeight = FontWeight.Bold)
+                        Text("Otozuku v2.0", fontWeight = FontWeight.Bold)
                         Text(
-                            "Android bergerak sendiri, lewat Shizuku.",
+                            "Shizuku + ADB nirkabel · Plugin · Labs · Library",
                             style = MaterialTheme.typography.labelMedium,
                             color = Brand.Muted
                         )
@@ -214,8 +236,10 @@ private fun OtozukuAppUi() {
                                 Icon(
                                     when (item) {
                                         Tab.HOME -> Icons.Filled.Home
+                                        Tab.ACCESS -> Icons.Filled.CheckCircle
                                         Tab.LABS -> Icons.Filled.Star
                                         Tab.PLUGIN -> Icons.Filled.Add
+                                        Tab.LIBRARY -> Icons.Filled.Info
                                         Tab.APPS -> Icons.Filled.List
                                         Tab.AUTOMATION -> Icons.Filled.PlayArrow
                                         Tab.TOOLS -> Icons.Filled.Settings
@@ -256,8 +280,10 @@ private fun OtozukuAppUi() {
                                 Icon(
                                     when (item) {
                                         Tab.HOME -> Icons.Filled.Home
+                                        Tab.ACCESS -> Icons.Filled.CheckCircle
                                         Tab.LABS -> Icons.Filled.Star
                                         Tab.PLUGIN -> Icons.Filled.Add
+                                        Tab.LIBRARY -> Icons.Filled.Info
                                         Tab.APPS -> Icons.Filled.List
                                         Tab.AUTOMATION -> Icons.Filled.PlayArrow
                                         Tab.TOOLS -> Icons.Filled.Settings
@@ -288,8 +314,10 @@ private fun OtozukuAppUi() {
                         onOpenPlugins = { tab = Tab.PLUGIN },
                         onOpenTools = { tab = Tab.TOOLS },
                     )
+                    Tab.ACCESS -> AccessCenterTab(logs)
                     Tab.LABS -> LabsTab()
                     Tab.PLUGIN -> PluginTab()
+                    Tab.LIBRARY -> LibraryTabV2()
                     Tab.APPS -> AppsTab(shizukuState = shizukuState)
                     Tab.AUTOMATION -> AutomationTab(
                         routines = routines,
@@ -299,7 +327,7 @@ private fun OtozukuAppUi() {
                         onEditProfile = { screen = Screen.EditProfile(it) },
                     )
                     Tab.TOOLS -> ToolsTab()
-                    Tab.SETTINGS -> AboutTab(routines = routines, profiles = profiles)
+                    Tab.SETTINGS -> AboutTab(routines = routines, profiles = profiles, onThemeChanged = onThemeChanged)
                 }
             }
         }
@@ -730,7 +758,7 @@ private fun LogsTab(logs: List<LogEntity>) {
 }
 
 @Composable
-private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity>) {
+private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity>, onThemeChanged: () -> Unit = {}) {
     val context = LocalContext.current
     val db = remember { OtozukuDb.get(context) }
     val scope = rememberCoroutineScope()
@@ -795,7 +823,7 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
             GlassCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Otozuku", style = MaterialTheme.typography.headlineMedium, color = Brand.Lime)
-                    Text("Android bergerak sendiri, lewat Shizuku.", color = Brand.Muted)
+                    Text("Shizuku + ADB nirkabel · Plugin · Labs · Library", color = Brand.Muted)
                     Text("Versi ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium)
                     Text(
                         "Aplikasi otomasi Android open source berbasis Shizuku. " +
@@ -813,8 +841,8 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
                     LinkRow("TikTok", "@gtfelaina", "https://www.tiktok.com/@gtfelaina")
                     LinkRow("GitHub", "Clover-cmd", "https://github.com/Clover-cmd")
                     LinkRow(
-                        "Repository", "Clover-cmd/otozuku",
-                        "https://github.com/Clover-cmd/otozuku"
+                        "Repository", "Clover-cmd/Otozuku",
+                        "https://github.com/Clover-cmd/Otozuku"
                     )
                 }
             }
@@ -865,6 +893,13 @@ private fun AboutTab(routines: List<RoutineEntity>, profiles: List<ProfileEntity
                     }
                 }
             }
+        }
+        item { ThemeSettingsV2(onThemeChanged) }
+        item {
+            OutlinedButton(onClick = {
+                UltimatePrefs.setOnboardingDone(context, false)
+                Toast.makeText(context, "Onboarding akan tampil lagi saat aplikasi dibuka ulang.", Toast.LENGTH_LONG).show()
+            }) { Text("Ulangi onboarding") }
         }
         item { UltimateSettings() }
         item {

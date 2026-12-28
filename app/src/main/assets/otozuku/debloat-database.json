@@ -1,0 +1,1960 @@
+{
+  "schema": 2,
+  "kind": "otozuku-debloat-database",
+  "version": "2.0.0",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "disclaimer": "Label adalah panduan konservatif, bukan jaminan. Bekukan dulu, amati beberapa hari, buat restore point, dan jangan hapus aplikasi pemegang peran bawaan (launcher/keyboard/telepon/SMS/browser) yang sedang aktif.",
+  "riskLevels": [
+    {
+      "id": "AMAN",
+      "label": "Aman",
+      "meaning": "Aplikasi konsumen/preload opsional; menghapusnya hanya menghilangkan aplikasi ini."
+    },
+    {
+      "id": "HATI_HATI",
+      "label": "Hati-hati",
+      "meaning": "Layanan OEM/Google atau pemegang peran; fitur lain dapat ikut rusak."
+    },
+    {
+      "id": "DILINDUNGI",
+      "label": "Berbahaya / dilindungi",
+      "meaning": "Komponen kritis; Otozuku harus memblokir pembekuan/uninstall."
+    },
+    {
+      "id": "TIDAK_DIKENAL",
+      "label": "Tidak dikenal",
+      "meaning": "Tidak ada di database; jangan menebak aman."
+    }
+  ],
+  "protectedRoles": [
+    "launcher bawaan",
+    "keyboard bawaan",
+    "aplikasi telepon bawaan",
+    "aplikasi SMS bawaan",
+    "browser bawaan"
+  ],
+  "patterns": [
+    {
+      "match": "contains",
+      "value": ".stub",
+      "risk": "AMAN",
+      "reason": "Stub preload; umumnya hanya pintasan pemasangan."
+    },
+    {
+      "match": "contains",
+      "value": "preload",
+      "risk": "AMAN",
+      "reason": "Terlihat seperti preload opsional; tetap periksa label aplikasi."
+    },
+    {
+      "match": "contains",
+      "value": "demo",
+      "risk": "AMAN",
+      "reason": "Aplikasi demo/toko; umumnya opsional."
+    },
+    {
+      "match": "prefix",
+      "value": "com.samsung.android.knox.",
+      "risk": "DILINDUNGI",
+      "reason": "Komponen keamanan Knox."
+    },
+    {
+      "match": "prefix",
+      "value": "com.android.providers.",
+      "risk": "DILINDUNGI",
+      "reason": "Penyedia data sistem."
+    }
+  ],
+  "entries": [
+    {
+      "package": "com.facebook.katana",
+      "label": "Facebook",
+      "vendor": "Meta",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya aplikasi Facebook hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.facebook.katana",
+      "tags": [
+        "meta",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.facebook.orca",
+      "label": "Messenger",
+      "vendor": "Meta",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Messenger hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.facebook.orca",
+      "tags": [
+        "meta",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.facebook.services",
+      "label": "Facebook Services",
+      "vendor": "Meta",
+      "category": "Layanan preload",
+      "risk": "AMAN",
+      "reason": "Layanan pendukung preload Meta.",
+      "impact": "Fitur latar Facebook berhenti.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.facebook.services",
+      "tags": [
+        "meta",
+        "layanan-preload"
+      ]
+    },
+    {
+      "package": "com.facebook.system",
+      "label": "Facebook System",
+      "vendor": "Meta",
+      "category": "Layanan preload",
+      "risk": "AMAN",
+      "reason": "Komponen preload Meta.",
+      "impact": "Pembaruan diam-diam Facebook berhenti.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.facebook.system",
+      "tags": [
+        "meta",
+        "layanan-preload"
+      ]
+    },
+    {
+      "package": "com.facebook.appmanager",
+      "label": "Facebook App Manager",
+      "vendor": "Meta",
+      "category": "Layanan preload",
+      "risk": "AMAN",
+      "reason": "Pengelola preload Meta.",
+      "impact": "Tidak memengaruhi aplikasi lain.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.facebook.appmanager",
+      "tags": [
+        "meta",
+        "layanan-preload"
+      ]
+    },
+    {
+      "package": "com.instagram.android",
+      "label": "Instagram",
+      "vendor": "Meta",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Instagram hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.instagram.android",
+      "tags": [
+        "meta",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.twitter.android",
+      "label": "X (Twitter)",
+      "vendor": "X",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya aplikasi X hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.twitter.android",
+      "tags": [
+        "x",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.zhiliaoapp.musically",
+      "label": "TikTok",
+      "vendor": "ByteDance",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya TikTok hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.zhiliaoapp.musically",
+      "tags": [
+        "bytedance",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.snapchat.android",
+      "label": "Snapchat",
+      "vendor": "Snap",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Snapchat hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.snapchat.android",
+      "tags": [
+        "snap",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.linkedin.android",
+      "label": "LinkedIn",
+      "vendor": "Microsoft",
+      "category": "Sosial",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya LinkedIn hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.linkedin.android",
+      "tags": [
+        "microsoft",
+        "sosial"
+      ]
+    },
+    {
+      "package": "com.spotify.music",
+      "label": "Spotify",
+      "vendor": "Spotify",
+      "category": "Musik",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Spotify hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.spotify.music",
+      "tags": [
+        "spotify",
+        "musik"
+      ]
+    },
+    {
+      "package": "com.netflix.mediaclient",
+      "label": "Netflix",
+      "vendor": "Netflix",
+      "category": "Video",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Netflix hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.netflix.mediaclient",
+      "tags": [
+        "netflix",
+        "video"
+      ]
+    },
+    {
+      "package": "com.amazon.mShop.android.shopping",
+      "label": "Amazon Shopping",
+      "vendor": "Amazon",
+      "category": "Belanja",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Amazon Shopping hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.amazon.mShop.android.shopping",
+      "tags": [
+        "amazon",
+        "belanja"
+      ]
+    },
+    {
+      "package": "com.amazon.avod.thirdpartyclient",
+      "label": "Prime Video",
+      "vendor": "Amazon",
+      "category": "Video",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Prime Video hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.amazon.avod.thirdpartyclient",
+      "tags": [
+        "amazon",
+        "video"
+      ]
+    },
+    {
+      "package": "com.booking",
+      "label": "Booking.com",
+      "vendor": "Booking",
+      "category": "Travel",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Booking.com hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.booking",
+      "tags": [
+        "booking",
+        "travel"
+      ]
+    },
+    {
+      "package": "com.tripadvisor.tripadvisor",
+      "label": "Tripadvisor",
+      "vendor": "Tripadvisor",
+      "category": "Travel",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Tripadvisor hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.tripadvisor.tripadvisor",
+      "tags": [
+        "tripadvisor",
+        "travel"
+      ]
+    },
+    {
+      "package": "com.microsoft.office.word",
+      "label": "Microsoft Word",
+      "vendor": "Microsoft",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Word hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.microsoft.office.word",
+      "tags": [
+        "microsoft",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.microsoft.office.excel",
+      "label": "Microsoft Excel",
+      "vendor": "Microsoft",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Excel hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.microsoft.office.excel",
+      "tags": [
+        "microsoft",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.microsoft.office.powerpoint",
+      "label": "Microsoft PowerPoint",
+      "vendor": "Microsoft",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya PowerPoint hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.microsoft.office.powerpoint",
+      "tags": [
+        "microsoft",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.microsoft.office.outlook",
+      "label": "Microsoft Outlook",
+      "vendor": "Microsoft",
+      "category": "Email",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Outlook hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.microsoft.office.outlook",
+      "tags": [
+        "microsoft",
+        "email"
+      ]
+    },
+    {
+      "package": "com.microsoft.skydrive",
+      "label": "OneDrive",
+      "vendor": "Microsoft",
+      "category": "Cloud",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin menjadi jalur sinkronisasi foto/dokumen pengguna.",
+      "impact": "Sinkronisasi OneDrive berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.microsoft.skydrive",
+      "tags": [
+        "microsoft",
+        "cloud"
+      ]
+    },
+    {
+      "package": "com.skype.raider",
+      "label": "Skype",
+      "vendor": "Microsoft",
+      "category": "Komunikasi",
+      "risk": "AMAN",
+      "reason": "Preload konsumen opsional.",
+      "impact": "Hanya Skype hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.skype.raider",
+      "tags": [
+        "microsoft",
+        "komunikasi"
+      ]
+    },
+    {
+      "package": "com.king.candycrushsaga",
+      "label": "Candy Crush Saga",
+      "vendor": "King",
+      "category": "Game",
+      "risk": "AMAN",
+      "reason": "Game preload opsional.",
+      "impact": "Hanya game ini hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.king.candycrushsaga",
+      "tags": [
+        "king",
+        "game"
+      ]
+    },
+    {
+      "package": "com.google.android.youtube",
+      "label": "YouTube",
+      "vendor": "Google",
+      "category": "Video",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen; dapat dipasang lagi dari Play Store.",
+      "impact": "Hanya YouTube hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.youtube",
+      "tags": [
+        "google",
+        "video"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.youtube.music",
+      "label": "YouTube Music",
+      "vendor": "Google",
+      "category": "Musik",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya YouTube Music hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.youtube.music",
+      "tags": [
+        "google",
+        "musik"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.tachyon",
+      "label": "Google Meet (Duo lama)",
+      "vendor": "Google",
+      "category": "Komunikasi",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Meet/Duo hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.tachyon",
+      "tags": [
+        "google",
+        "komunikasi"
+      ]
+    },
+    {
+      "package": "com.google.android.videos",
+      "label": "Google TV / Play Movies",
+      "vendor": "Google",
+      "category": "Video",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Google TV hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.videos",
+      "tags": [
+        "google",
+        "video"
+      ]
+    },
+    {
+      "package": "com.google.android.music",
+      "label": "Play Music (lama)",
+      "vendor": "Google",
+      "category": "Musik",
+      "risk": "AMAN",
+      "reason": "Layanan lama yang sudah dihentikan.",
+      "impact": "Tidak ada fungsi aktif yang hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.music",
+      "tags": [
+        "google",
+        "musik"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.magazines",
+      "label": "Google Newsstand (lama)",
+      "vendor": "Google",
+      "category": "Berita",
+      "risk": "AMAN",
+      "reason": "Aplikasi lama opsional.",
+      "impact": "Hanya Newsstand hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.magazines",
+      "tags": [
+        "google",
+        "berita"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.books",
+      "label": "Google Play Books",
+      "vendor": "Google",
+      "category": "Buku",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Play Books hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.books",
+      "tags": [
+        "google",
+        "buku"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.podcasts",
+      "label": "Google Podcasts (lama)",
+      "vendor": "Google",
+      "category": "Podcast",
+      "risk": "AMAN",
+      "reason": "Layanan lama yang sudah dihentikan.",
+      "impact": "Tidak ada fungsi aktif yang hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.podcasts",
+      "tags": [
+        "google",
+        "podcast"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.docs",
+      "label": "Google Docs",
+      "vendor": "Google",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Docs hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.docs",
+      "tags": [
+        "google",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.docs.editors.sheets",
+      "label": "Google Sheets",
+      "vendor": "Google",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Sheets hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.docs.editors.sheets",
+      "tags": [
+        "google",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.docs.editors.slides",
+      "label": "Google Slides",
+      "vendor": "Google",
+      "category": "Produktivitas",
+      "risk": "AMAN",
+      "reason": "Aplikasi konsumen opsional.",
+      "impact": "Hanya Slides hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.docs.editors.slides",
+      "tags": [
+        "google",
+        "produktivitas"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "label": "Google Photos",
+      "vendor": "Google",
+      "category": "Galeri/Cloud",
+      "risk": "HATI_HATI",
+      "reason": "Sering menjadi galeri dan cadangan foto utama.",
+      "impact": "Cadangan foto dan editor Photos berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.photos",
+      "tags": [
+        "google",
+        "galeri/cloud"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.maps",
+      "label": "Google Maps",
+      "vendor": "Google",
+      "category": "Peta",
+      "risk": "HATI_HATI",
+      "reason": "Dipakai aplikasi lain untuk peta/lokasi.",
+      "impact": "Fitur peta tertanam dapat rusak.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.maps",
+      "tags": [
+        "google",
+        "peta"
+      ]
+    },
+    {
+      "package": "com.google.android.gm",
+      "label": "Gmail",
+      "vendor": "Google",
+      "category": "Email",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin klien email utama pengguna.",
+      "impact": "Notifikasi dan sinkronisasi Gmail berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.gm",
+      "tags": [
+        "google",
+        "email"
+      ]
+    },
+    {
+      "package": "com.google.android.calendar",
+      "label": "Google Calendar",
+      "vendor": "Google",
+      "category": "Kalender",
+      "risk": "HATI_HATI",
+      "reason": "Penyedia kalender dapat dipakai aplikasi lain.",
+      "impact": "Widget/sinkronisasi kalender dapat rusak.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.calendar",
+      "tags": [
+        "google",
+        "kalender"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.messaging",
+      "label": "Google Messages",
+      "vendor": "Google",
+      "category": "SMS/RCS",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin aplikasi SMS bawaan.",
+      "impact": "SMS/RCS dapat berhenti bila ini aplikasi bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.messaging",
+      "tags": [
+        "google",
+        "sms/rcs"
+      ]
+    },
+    {
+      "package": "com.google.android.dialer",
+      "label": "Google Phone",
+      "vendor": "Google",
+      "category": "Telepon",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin dialer bawaan.",
+      "impact": "Panggilan dapat terganggu bila ini dialer bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.dialer",
+      "tags": [
+        "google",
+        "telepon"
+      ]
+    },
+    {
+      "package": "com.google.android.contacts",
+      "label": "Google Contacts",
+      "vendor": "Google",
+      "category": "Kontak",
+      "risk": "HATI_HATI",
+      "reason": "Antarmuka kontak dan sinkronisasi.",
+      "impact": "Pengelolaan kontak dapat terganggu.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.contacts",
+      "tags": [
+        "google",
+        "kontak"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.wellbeing",
+      "label": "Digital Wellbeing",
+      "vendor": "Google",
+      "category": "Kesejahteraan digital",
+      "risk": "HATI_HATI",
+      "reason": "Mengelola batas aplikasi dan mode fokus.",
+      "impact": "Batas aplikasi/fokus berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.wellbeing",
+      "tags": [
+        "google",
+        "kesejahteraan-digital"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.turbo",
+      "label": "Device Health Services",
+      "vendor": "Google",
+      "category": "Layanan perangkat",
+      "risk": "HATI_HATI",
+      "reason": "Estimasi baterai dan perawatan perangkat.",
+      "impact": "Estimasi baterai dapat berubah.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.turbo",
+      "tags": [
+        "google",
+        "layanan-perangkat"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.restore",
+      "label": "Data Restore Tool",
+      "vendor": "Google",
+      "category": "Pemulihan",
+      "risk": "HATI_HATI",
+      "reason": "Dipakai saat pemulihan/transfer data.",
+      "impact": "Transfer data awal dapat gagal.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.restore",
+      "tags": [
+        "google",
+        "pemulihan"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.nexuslauncher",
+      "label": "Pixel Launcher",
+      "vendor": "Google",
+      "category": "Launcher",
+      "risk": "HATI_HATI",
+      "reason": "Launcher bawaan perangkat Pixel.",
+      "impact": "Layar utama hilang bila tidak ada launcher pengganti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.apps.nexuslauncher",
+      "tags": [
+        "google",
+        "launcher"
+      ]
+    },
+    {
+      "package": "com.samsung.android.game.gamehome",
+      "label": "Samsung Game Launcher",
+      "vendor": "Samsung",
+      "category": "Game",
+      "risk": "AMAN",
+      "reason": "Fitur game opsional.",
+      "impact": "Hanya Game Launcher hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.game.gamehome",
+      "tags": [
+        "samsung",
+        "game"
+      ]
+    },
+    {
+      "package": "com.samsung.android.game.gametools",
+      "label": "Game Tools",
+      "vendor": "Samsung",
+      "category": "Game",
+      "risk": "AMAN",
+      "reason": "Overlay game opsional.",
+      "impact": "Overlay perekam game hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.game.gametools",
+      "tags": [
+        "samsung",
+        "game"
+      ]
+    },
+    {
+      "package": "com.samsung.android.app.spage",
+      "label": "Samsung Free / Bixby Home",
+      "vendor": "Samsung",
+      "category": "Feed",
+      "risk": "AMAN",
+      "reason": "Feed opsional di layar utama.",
+      "impact": "Halaman feed kiri hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.app.spage",
+      "tags": [
+        "samsung",
+        "feed"
+      ]
+    },
+    {
+      "package": "com.samsung.android.bixby.agent",
+      "label": "Bixby Voice",
+      "vendor": "Samsung",
+      "category": "Asisten",
+      "risk": "AMAN",
+      "reason": "Asisten opsional bagi kebanyakan pengguna.",
+      "impact": "Perintah suara Bixby berhenti.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.bixby.agent",
+      "tags": [
+        "samsung",
+        "asisten"
+      ]
+    },
+    {
+      "package": "com.samsung.android.bixby.service",
+      "label": "Bixby Service",
+      "vendor": "Samsung",
+      "category": "Asisten",
+      "risk": "HATI_HATI",
+      "reason": "Layanan pendukung Bixby dan rutinitas.",
+      "impact": "Sebagian rutinitas Bixby dapat berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.bixby.service",
+      "tags": [
+        "samsung",
+        "asisten"
+      ]
+    },
+    {
+      "package": "com.samsung.android.visionintelligence",
+      "label": "Bixby Vision",
+      "vendor": "Samsung",
+      "category": "Kamera",
+      "risk": "AMAN",
+      "reason": "Fitur kamera opsional.",
+      "impact": "Bixby Vision di kamera hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.visionintelligence",
+      "tags": [
+        "samsung",
+        "kamera"
+      ]
+    },
+    {
+      "package": "com.samsung.android.app.tips",
+      "label": "Samsung Tips",
+      "vendor": "Samsung",
+      "category": "Tips",
+      "risk": "AMAN",
+      "reason": "Aplikasi tips opsional.",
+      "impact": "Hanya Tips hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.app.tips",
+      "tags": [
+        "samsung",
+        "tips"
+      ]
+    },
+    {
+      "package": "com.samsung.android.app.samsungapps",
+      "label": "Galaxy Store",
+      "vendor": "Samsung",
+      "category": "Toko aplikasi",
+      "risk": "HATI_HATI",
+      "reason": "Pembaruan aplikasi Samsung lewat toko ini.",
+      "impact": "Pembaruan aplikasi Samsung berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.app.samsungapps",
+      "tags": [
+        "samsung",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.sec.android.app.sbrowser",
+      "label": "Samsung Internet",
+      "vendor": "Samsung",
+      "category": "Browser",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin browser bawaan.",
+      "impact": "Tautan dapat gagal bila ini browser bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.sec.android.app.sbrowser",
+      "tags": [
+        "samsung",
+        "browser"
+      ]
+    },
+    {
+      "package": "com.samsung.android.messaging",
+      "label": "Samsung Messages",
+      "vendor": "Samsung",
+      "category": "SMS",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin aplikasi SMS bawaan.",
+      "impact": "SMS dapat terganggu bila ini aplikasi bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.messaging",
+      "tags": [
+        "samsung",
+        "sms"
+      ]
+    },
+    {
+      "package": "com.samsung.android.dialer",
+      "label": "Samsung Phone",
+      "vendor": "Samsung",
+      "category": "Telepon",
+      "risk": "HATI_HATI",
+      "reason": "Dialer bawaan Samsung.",
+      "impact": "Panggilan dapat terganggu.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.dialer",
+      "tags": [
+        "samsung",
+        "telepon"
+      ]
+    },
+    {
+      "package": "com.samsung.android.contacts",
+      "label": "Samsung Contacts",
+      "vendor": "Samsung",
+      "category": "Kontak",
+      "risk": "HATI_HATI",
+      "reason": "Antarmuka kontak Samsung.",
+      "impact": "Pengelolaan kontak dapat terganggu.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.contacts",
+      "tags": [
+        "samsung",
+        "kontak"
+      ]
+    },
+    {
+      "package": "com.samsung.android.calendar",
+      "label": "Samsung Calendar",
+      "vendor": "Samsung",
+      "category": "Kalender",
+      "risk": "HATI_HATI",
+      "reason": "Kalender dan sinkronisasi Samsung.",
+      "impact": "Widget/kalender Samsung dapat rusak.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.calendar",
+      "tags": [
+        "samsung",
+        "kalender"
+      ]
+    },
+    {
+      "package": "com.samsung.android.email.provider",
+      "label": "Samsung Email",
+      "vendor": "Samsung",
+      "category": "Email",
+      "risk": "AMAN",
+      "reason": "Klien email opsional.",
+      "impact": "Hanya Samsung Email hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.email.provider",
+      "tags": [
+        "samsung",
+        "email"
+      ]
+    },
+    {
+      "package": "com.samsung.android.app.notes",
+      "label": "Samsung Notes",
+      "vendor": "Samsung",
+      "category": "Catatan",
+      "risk": "AMAN",
+      "reason": "Aplikasi catatan opsional; periksa isi catatan dulu.",
+      "impact": "Catatan Samsung tidak dapat dibuka.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.app.notes",
+      "tags": [
+        "samsung",
+        "catatan"
+      ]
+    },
+    {
+      "package": "com.samsung.android.app.reminder",
+      "label": "Samsung Reminder",
+      "vendor": "Samsung",
+      "category": "Pengingat",
+      "risk": "AMAN",
+      "reason": "Pengingat opsional.",
+      "impact": "Pengingat Samsung berhenti.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.app.reminder",
+      "tags": [
+        "samsung",
+        "pengingat"
+      ]
+    },
+    {
+      "package": "com.samsung.android.scloud",
+      "label": "Samsung Cloud",
+      "vendor": "Samsung",
+      "category": "Cloud",
+      "risk": "HATI_HATI",
+      "reason": "Cadangan dan sinkronisasi Samsung.",
+      "impact": "Cadangan Samsung Cloud berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.scloud",
+      "tags": [
+        "samsung",
+        "cloud"
+      ]
+    },
+    {
+      "package": "com.samsung.android.mobileservice",
+      "label": "Samsung Experience Service",
+      "vendor": "Samsung",
+      "category": "Layanan akun",
+      "risk": "HATI_HATI",
+      "reason": "Layanan akun Samsung.",
+      "impact": "Fitur akun Samsung dapat error.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.samsung.android.mobileservice",
+      "tags": [
+        "samsung",
+        "layanan-akun"
+      ]
+    },
+    {
+      "package": "com.miui.player",
+      "label": "Mi Music",
+      "vendor": "Xiaomi",
+      "category": "Musik",
+      "risk": "AMAN",
+      "reason": "Pemutar musik opsional.",
+      "impact": "Hanya Mi Music hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.player",
+      "tags": [
+        "xiaomi",
+        "musik"
+      ]
+    },
+    {
+      "package": "com.miui.videoplayer",
+      "label": "Mi Video",
+      "vendor": "Xiaomi",
+      "category": "Video",
+      "risk": "AMAN",
+      "reason": "Pemutar video opsional.",
+      "impact": "Hanya Mi Video hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.videoplayer",
+      "tags": [
+        "xiaomi",
+        "video"
+      ]
+    },
+    {
+      "package": "com.miui.gallery",
+      "label": "Mi Gallery",
+      "vendor": "Xiaomi",
+      "category": "Galeri",
+      "risk": "HATI_HATI",
+      "reason": "Sering menjadi galeri bawaan.",
+      "impact": "Galeri bawaan dan editor hilang.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.gallery",
+      "tags": [
+        "xiaomi",
+        "galeri"
+      ]
+    },
+    {
+      "package": "com.miui.notes",
+      "label": "Mi Notes",
+      "vendor": "Xiaomi",
+      "category": "Catatan",
+      "risk": "AMAN",
+      "reason": "Catatan opsional; periksa isi dulu.",
+      "impact": "Catatan Mi tidak dapat dibuka.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.notes",
+      "tags": [
+        "xiaomi",
+        "catatan"
+      ]
+    },
+    {
+      "package": "com.miui.compass",
+      "label": "Kompas",
+      "vendor": "Xiaomi",
+      "category": "Utilitas",
+      "risk": "AMAN",
+      "reason": "Utilitas opsional.",
+      "impact": "Hanya kompas hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.compass",
+      "tags": [
+        "xiaomi",
+        "utilitas"
+      ]
+    },
+    {
+      "package": "com.miui.fm",
+      "label": "Radio FM",
+      "vendor": "Xiaomi",
+      "category": "Radio",
+      "risk": "AMAN",
+      "reason": "Radio opsional.",
+      "impact": "Hanya radio FM hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.fm",
+      "tags": [
+        "xiaomi",
+        "radio"
+      ]
+    },
+    {
+      "package": "com.miui.weather2",
+      "label": "Mi Weather",
+      "vendor": "Xiaomi",
+      "category": "Cuaca",
+      "risk": "AMAN",
+      "reason": "Cuaca opsional.",
+      "impact": "Widget cuaca Mi hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.weather2",
+      "tags": [
+        "xiaomi",
+        "cuaca"
+      ]
+    },
+    {
+      "package": "com.miui.calculator",
+      "label": "Kalkulator Mi",
+      "vendor": "Xiaomi",
+      "category": "Utilitas",
+      "risk": "AMAN",
+      "reason": "Kalkulator opsional.",
+      "impact": "Hanya kalkulator hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.calculator",
+      "tags": [
+        "xiaomi",
+        "utilitas"
+      ]
+    },
+    {
+      "package": "com.miui.cleanmaster",
+      "label": "Pembersih MIUI",
+      "vendor": "Xiaomi",
+      "category": "Pembersih",
+      "risk": "AMAN",
+      "reason": "Fitur pembersih opsional.",
+      "impact": "Pembersih bawaan hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.cleanmaster",
+      "tags": [
+        "xiaomi",
+        "pembersih"
+      ]
+    },
+    {
+      "package": "com.miui.msa.global",
+      "label": "MIUI System Ads",
+      "vendor": "Xiaomi",
+      "category": "Iklan sistem",
+      "risk": "HATI_HATI",
+      "reason": "Komponen rekomendasi/iklan MIUI; sebagian aplikasi mengandalkannya.",
+      "impact": "Rekomendasi berhenti; sebagian UI dapat error.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.msa.global",
+      "tags": [
+        "xiaomi",
+        "iklan-sistem"
+      ]
+    },
+    {
+      "package": "com.miui.analytics",
+      "label": "MIUI Analytics",
+      "vendor": "Xiaomi",
+      "category": "Analitik",
+      "risk": "HATI_HATI",
+      "reason": "Analitik sistem MIUI.",
+      "impact": "Sebagian layanan MIUI dapat mencatat error.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.analytics",
+      "tags": [
+        "xiaomi",
+        "analitik"
+      ]
+    },
+    {
+      "package": "com.miui.cloudservice",
+      "label": "Mi Cloud",
+      "vendor": "Xiaomi",
+      "category": "Cloud",
+      "risk": "HATI_HATI",
+      "reason": "Cadangan dan sinkronisasi Xiaomi.",
+      "impact": "Cadangan Mi Cloud berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.cloudservice",
+      "tags": [
+        "xiaomi",
+        "cloud"
+      ]
+    },
+    {
+      "package": "com.miui.bugreport",
+      "label": "MIUI Bug Report",
+      "vendor": "Xiaomi",
+      "category": "Diagnostik",
+      "risk": "HATI_HATI",
+      "reason": "Pelaporan bug sistem.",
+      "impact": "Laporan bug otomatis berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.bugreport",
+      "tags": [
+        "xiaomi",
+        "diagnostik"
+      ]
+    },
+    {
+      "package": "com.xiaomi.mipicks",
+      "label": "GetApps",
+      "vendor": "Xiaomi",
+      "category": "Toko aplikasi",
+      "risk": "AMAN",
+      "reason": "Toko aplikasi alternatif opsional.",
+      "impact": "Hanya GetApps hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.xiaomi.mipicks",
+      "tags": [
+        "xiaomi",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.miui.securitycenter",
+      "label": "Keamanan MIUI",
+      "vendor": "Xiaomi",
+      "category": "Keamanan",
+      "risk": "HATI_HATI",
+      "reason": "Pusat izin, baterai, dan keamanan MIUI.",
+      "impact": "Fitur keamanan/baterai MIUI dapat rusak.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.securitycenter",
+      "tags": [
+        "xiaomi",
+        "keamanan"
+      ]
+    },
+    {
+      "package": "com.miui.home",
+      "label": "MIUI Launcher",
+      "vendor": "Xiaomi",
+      "category": "Launcher",
+      "risk": "HATI_HATI",
+      "reason": "Launcher bawaan Xiaomi.",
+      "impact": "Layar utama hilang bila tidak ada pengganti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.miui.home",
+      "tags": [
+        "xiaomi",
+        "launcher"
+      ]
+    },
+    {
+      "package": "com.heytap.market",
+      "label": "App Market (HeyTap)",
+      "vendor": "Oppo/Realme",
+      "category": "Toko aplikasi",
+      "risk": "AMAN",
+      "reason": "Toko aplikasi alternatif opsional.",
+      "impact": "Hanya App Market hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.heytap.market",
+      "tags": [
+        "oppo-realme",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.oppo.market",
+      "label": "Oppo App Market",
+      "vendor": "Oppo",
+      "category": "Toko aplikasi",
+      "risk": "AMAN",
+      "reason": "Toko aplikasi alternatif opsional.",
+      "impact": "Hanya App Market hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.oppo.market",
+      "tags": [
+        "oppo",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.heytap.browser",
+      "label": "HeyTap Browser",
+      "vendor": "Oppo/Realme",
+      "category": "Browser",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin browser bawaan.",
+      "impact": "Tautan dapat gagal bila ini browser bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.heytap.browser",
+      "tags": [
+        "oppo-realme",
+        "browser"
+      ]
+    },
+    {
+      "package": "com.coloros.filemanager",
+      "label": "File Manager ColorOS",
+      "vendor": "Oppo",
+      "category": "File",
+      "risk": "HATI_HATI",
+      "reason": "Pengelola file bawaan.",
+      "impact": "Pilih file dari aplikasi lain dapat terganggu.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.coloros.filemanager",
+      "tags": [
+        "oppo",
+        "file"
+      ]
+    },
+    {
+      "package": "com.coloros.calculator",
+      "label": "Kalkulator ColorOS",
+      "vendor": "Oppo",
+      "category": "Utilitas",
+      "risk": "AMAN",
+      "reason": "Kalkulator opsional.",
+      "impact": "Hanya kalkulator hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.coloros.calculator",
+      "tags": [
+        "oppo",
+        "utilitas"
+      ]
+    },
+    {
+      "package": "com.coloros.assistantscreen",
+      "label": "Smart Assistant ColorOS",
+      "vendor": "Oppo",
+      "category": "Feed",
+      "risk": "AMAN",
+      "reason": "Halaman asisten opsional.",
+      "impact": "Halaman asisten kiri hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.coloros.assistantscreen",
+      "tags": [
+        "oppo",
+        "feed"
+      ]
+    },
+    {
+      "package": "com.coloros.weather.service",
+      "label": "Layanan Cuaca ColorOS",
+      "vendor": "Oppo",
+      "category": "Cuaca",
+      "risk": "HATI_HATI",
+      "reason": "Data cuaca untuk widget/launcher.",
+      "impact": "Widget cuaca dapat kosong.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.coloros.weather.service",
+      "tags": [
+        "oppo",
+        "cuaca"
+      ]
+    },
+    {
+      "package": "com.coloros.safecenter",
+      "label": "Phone Manager ColorOS",
+      "vendor": "Oppo",
+      "category": "Keamanan",
+      "risk": "HATI_HATI",
+      "reason": "Pusat keamanan dan izin ColorOS.",
+      "impact": "Fitur keamanan/baterai dapat rusak.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.coloros.safecenter",
+      "tags": [
+        "oppo",
+        "keamanan"
+      ]
+    },
+    {
+      "package": "com.oplus.appplatform",
+      "label": "OPlus App Platform",
+      "vendor": "OPlus",
+      "category": "Layanan",
+      "risk": "HATI_HATI",
+      "reason": "Platform layanan aplikasi OPlus.",
+      "impact": "Sebagian aplikasi OEM dapat error.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.oplus.appplatform",
+      "tags": [
+        "oplus",
+        "layanan"
+      ]
+    },
+    {
+      "package": "com.vivo.appstore",
+      "label": "V-Appstore",
+      "vendor": "Vivo",
+      "category": "Toko aplikasi",
+      "risk": "AMAN",
+      "reason": "Toko aplikasi alternatif opsional.",
+      "impact": "Hanya V-Appstore hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.vivo.appstore",
+      "tags": [
+        "vivo",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.vivo.browser",
+      "label": "Vivo Browser",
+      "vendor": "Vivo",
+      "category": "Browser",
+      "risk": "HATI_HATI",
+      "reason": "Mungkin browser bawaan.",
+      "impact": "Tautan dapat gagal bila ini browser bawaan.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.vivo.browser",
+      "tags": [
+        "vivo",
+        "browser"
+      ]
+    },
+    {
+      "package": "com.vivo.easyshare",
+      "label": "EasyShare",
+      "vendor": "Vivo",
+      "category": "Transfer",
+      "risk": "AMAN",
+      "reason": "Transfer file opsional.",
+      "impact": "Hanya EasyShare hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.vivo.easyshare",
+      "tags": [
+        "vivo",
+        "transfer"
+      ]
+    },
+    {
+      "package": "com.vivo.weather",
+      "label": "Vivo Weather",
+      "vendor": "Vivo",
+      "category": "Cuaca",
+      "risk": "AMAN",
+      "reason": "Cuaca opsional.",
+      "impact": "Widget cuaca Vivo hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.vivo.weather",
+      "tags": [
+        "vivo",
+        "cuaca"
+      ]
+    },
+    {
+      "package": "com.transsion.phoenix",
+      "label": "Phoenix Browser",
+      "vendor": "Transsion",
+      "category": "Browser",
+      "risk": "AMAN",
+      "reason": "Browser preload opsional.",
+      "impact": "Hanya Phoenix hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.transsion.phoenix",
+      "tags": [
+        "transsion",
+        "browser"
+      ]
+    },
+    {
+      "package": "com.transsion.hilauncher",
+      "label": "HiOS Launcher",
+      "vendor": "Transsion",
+      "category": "Launcher",
+      "risk": "HATI_HATI",
+      "reason": "Launcher bawaan sebagian perangkat Transsion.",
+      "impact": "Layar utama hilang bila tidak ada pengganti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.transsion.hilauncher",
+      "tags": [
+        "transsion",
+        "launcher"
+      ]
+    },
+    {
+      "package": "com.infinix.xshare",
+      "label": "XShare",
+      "vendor": "Infinix",
+      "category": "Transfer",
+      "risk": "AMAN",
+      "reason": "Transfer file opsional.",
+      "impact": "Hanya XShare hilang.",
+      "recommendedAction": "FREEZE_FIRST",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.infinix.xshare",
+      "tags": [
+        "infinix",
+        "transfer"
+      ]
+    },
+    {
+      "package": "com.android.systemui",
+      "label": "System UI",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Status bar, notifikasi, dan navigasi sistem.",
+      "impact": "Perangkat tidak dapat dipakai normal.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.android.settings",
+      "label": "Pengaturan",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Aplikasi Pengaturan sistem.",
+      "impact": "Pengaturan tidak dapat dibuka.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.android.providers.settings",
+      "label": "Settings Provider",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Penyimpan pengaturan sistem.",
+      "impact": "Sistem dapat gagal booting normal.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.android.packageinstaller",
+      "label": "Package Installer",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Pemasang paket Android.",
+      "impact": "Tidak dapat memasang aplikasi.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.google.android.packageinstaller",
+      "label": "Package Installer (Google)",
+      "vendor": "Google",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Pemasang paket perangkat Google/OEM.",
+      "impact": "Tidak dapat memasang aplikasi.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "google",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.android.permissioncontroller",
+      "label": "Permission Controller",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Pengelola izin runtime.",
+      "impact": "Dialog izin rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.google.android.gms",
+      "label": "Google Play Services",
+      "vendor": "Google",
+      "category": "Layanan inti",
+      "risk": "DILINDUNGI",
+      "reason": "Layanan inti untuk banyak aplikasi.",
+      "impact": "Banyak aplikasi berhenti bekerja.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "google",
+        "layanan-inti"
+      ]
+    },
+    {
+      "package": "com.google.android.gsf",
+      "label": "Google Services Framework",
+      "vendor": "Google",
+      "category": "Layanan inti",
+      "risk": "DILINDUNGI",
+      "reason": "Kerangka layanan Google.",
+      "impact": "Akun dan sinkronisasi Google rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "google",
+        "layanan-inti"
+      ]
+    },
+    {
+      "package": "com.android.vending",
+      "label": "Google Play Store",
+      "vendor": "Google",
+      "category": "Toko aplikasi",
+      "risk": "DILINDUNGI",
+      "reason": "Toko dan pembaruan aplikasi utama.",
+      "impact": "Tidak dapat memperbarui aplikasi dari Play.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "google",
+        "toko-aplikasi"
+      ]
+    },
+    {
+      "package": "com.android.phone",
+      "label": "Layanan Telepon",
+      "vendor": "Android",
+      "category": "Telepon",
+      "risk": "DILINDUNGI",
+      "reason": "Layanan telepon inti.",
+      "impact": "Panggilan dan jaringan seluler rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "telepon"
+      ]
+    },
+    {
+      "package": "com.android.server.telecom",
+      "label": "Telecom Server",
+      "vendor": "Android",
+      "category": "Telepon",
+      "risk": "DILINDUNGI",
+      "reason": "Server telekomunikasi Android.",
+      "impact": "Panggilan rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "telepon"
+      ]
+    },
+    {
+      "package": "com.android.providers.telephony",
+      "label": "Telephony Provider",
+      "vendor": "Android",
+      "category": "Telepon",
+      "risk": "DILINDUNGI",
+      "reason": "Data SMS/APN sistem.",
+      "impact": "SMS dan data seluler rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "telepon"
+      ]
+    },
+    {
+      "package": "com.android.providers.contacts",
+      "label": "Contacts Provider",
+      "vendor": "Android",
+      "category": "Kontak",
+      "risk": "DILINDUNGI",
+      "reason": "Basis data kontak sistem.",
+      "impact": "Kontak hilang dari aplikasi.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "kontak"
+      ]
+    },
+    {
+      "package": "com.android.providers.media.module",
+      "label": "Media Provider",
+      "vendor": "Android",
+      "category": "Media",
+      "risk": "DILINDUNGI",
+      "reason": "Indeks media sistem.",
+      "impact": "Galeri dan pemilih file rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "media"
+      ]
+    },
+    {
+      "package": "com.android.documentsui",
+      "label": "Files / DocumentsUI",
+      "vendor": "Android",
+      "category": "File",
+      "risk": "DILINDUNGI",
+      "reason": "Pemilih file sistem.",
+      "impact": "Pilih/unggah file rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "file"
+      ]
+    },
+    {
+      "package": "com.android.inputmethod.latin",
+      "label": "Keyboard AOSP",
+      "vendor": "Android",
+      "category": "Keyboard",
+      "risk": "DILINDUNGI",
+      "reason": "Keyboard bawaan AOSP.",
+      "impact": "Tidak ada keyboard bila ini satu-satunya.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "keyboard"
+      ]
+    },
+    {
+      "package": "com.google.android.inputmethod.latin",
+      "label": "Gboard",
+      "vendor": "Google",
+      "category": "Keyboard",
+      "risk": "HATI_HATI",
+      "reason": "Sering menjadi keyboard bawaan.",
+      "impact": "Tidak ada keyboard bila ini satu-satunya.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.google.android.inputmethod.latin",
+      "tags": [
+        "google",
+        "keyboard"
+      ]
+    },
+    {
+      "package": "com.android.launcher3",
+      "label": "Launcher3",
+      "vendor": "Android",
+      "category": "Launcher",
+      "risk": "HATI_HATI",
+      "reason": "Launcher bawaan AOSP.",
+      "impact": "Layar utama hilang bila tidak ada pengganti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.android.launcher3",
+      "tags": [
+        "android",
+        "launcher"
+      ]
+    },
+    {
+      "package": "com.android.shell",
+      "label": "Shell",
+      "vendor": "Android",
+      "category": "Inti sistem",
+      "risk": "DILINDUNGI",
+      "reason": "Identitas shell yang dipakai ADB/Shizuku.",
+      "impact": "ADB/Shizuku dapat berhenti.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "inti-sistem"
+      ]
+    },
+    {
+      "package": "com.android.bluetooth",
+      "label": "Bluetooth",
+      "vendor": "Android",
+      "category": "Konektivitas",
+      "risk": "DILINDUNGI",
+      "reason": "Layanan Bluetooth sistem.",
+      "impact": "Bluetooth rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "konektivitas"
+      ]
+    },
+    {
+      "package": "com.android.nfc",
+      "label": "NFC",
+      "vendor": "Android",
+      "category": "Konektivitas",
+      "risk": "HATI_HATI",
+      "reason": "Layanan NFC sistem.",
+      "impact": "Pembayaran/tag NFC berhenti.",
+      "recommendedAction": "REVIEW_THEN_FREEZE",
+      "reversible": true,
+      "restoreCommand": "cmd package install-existing com.android.nfc",
+      "tags": [
+        "android",
+        "konektivitas"
+      ]
+    },
+    {
+      "package": "com.android.wifi.resources",
+      "label": "Wi-Fi Resources",
+      "vendor": "Android",
+      "category": "Konektivitas",
+      "risk": "DILINDUNGI",
+      "reason": "Sumber daya modul Wi-Fi.",
+      "impact": "Wi-Fi dapat rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "android",
+        "konektivitas"
+      ]
+    },
+    {
+      "package": "com.samsung.android.knox.containercore",
+      "label": "Knox Container Core",
+      "vendor": "Samsung",
+      "category": "Keamanan",
+      "risk": "DILINDUNGI",
+      "reason": "Inti keamanan Knox.",
+      "impact": "Fitur keamanan/kerja Samsung rusak.",
+      "recommendedAction": "KEEP",
+      "reversible": false,
+      "restoreCommand": null,
+      "tags": [
+        "samsung",
+        "keamanan"
+      ]
+    }
+  ]
+}

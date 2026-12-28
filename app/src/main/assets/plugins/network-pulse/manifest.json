@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "network-pulse",
+  "name": "Network Pulse",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Baca status Wi-Fi, alamat IP, rute, dan Private DNS; kalkulator subnet lokal.",
+  "minOtozukuVersionCode": 5,
+  "category": "Jaringan",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SHELL"
+  ],
+  "actions": [
+    {
+      "id": "wifi-status",
+      "title": "Status Wi-Fi",
+      "description": "cmd wifi status (hanya membaca).",
+      "type": "SHELL",
+      "value": "cmd wifi status",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "ip-route",
+      "title": "Alamat dan rute IP",
+      "description": "ip addr; ip route (hanya membaca).",
+      "type": "SHELL",
+      "value": "ip addr; ip route",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "dns-read",
+      "title": "Baca Private DNS",
+      "description": "Membaca mode dan hostname Private DNS.",
+      "type": "SHELL",
+      "value": "settings get global private_dns_mode; settings get global private_dns_specifier",
+      "permissions": [
+        "SHELL"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Status jaringan",
+    "Ping",
+    "Private DNS"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

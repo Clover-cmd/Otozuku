@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation Recipes — Otozuku</title>
+<style>
+  :root { --accent: #A3E635; --accent2: #22D3EE; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #A3E63544, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>Automation Recipes</h1>
+<p class="sub">Resep Saat–Jika–Lakukan siap pakai dan pembuat resep JSON lokal.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Buka Otozuku</strong> — Membuka aplikasi Otozuku untuk membuat rangkaian.<br><code>io.github.clovercmd.otozuku</code></li><li><strong>Contoh pengingat baterai</strong> — Notifikasi contoh hasil resep.<br><code>Contoh resep: baterai rendah, jalankan profil Hemat Daya.</code></li></ul></section>
+
+      <section class="card"><h2>Pembuat resep</h2>
+      <label>Saat <select id="when"><option>baterai turun ke 20%</option><option>charger terhubung</option><option>Wi-Fi terputus</option><option>jam 22:00</option></select></label>
+      <label>Jika <select id="cond"><option>tidak charging</option><option>layar mati</option><option>selalu</option></select></label>
+      <label>Lakukan <select id="do"><option>jalankan profil Hemat Daya</option><option>aktifkan Private DNS Cloudflare</option><option>kirim notifikasi</option><option>bekukan aplikasi pilihan</option></select></label>
+      <button onclick="make()">Buat resep JSON</button><pre id="out"></pre>
+      <script>function make(){var r={when:document.getElementById('when').value,if:document.getElementById('cond').value,do:document.getElementById('do').value};
+      document.getElementById('out').textContent=JSON.stringify(r,null,2)+'\nBuat rangkaian ini di tab Otomasi Otozuku.';}</script></section>
+      <section class="card"><h2>Resep siap pakai</h2><ul><li>Baterai 20% + tidak charging → Hemat Daya + notifikasi.</li>
+      <li>Jam 22:00 → profil Tidur.</li><li>Charger terhubung → matikan hemat baterai.</li><li>Wi-Fi terputus → notifikasi periksa jaringan.</li></ul></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>NOTIFICATIONS</code></li><li><code>AUTOMATION</code></li><li><code>APPS</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('Automation Recipes: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>

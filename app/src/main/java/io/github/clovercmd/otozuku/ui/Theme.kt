@@ -13,6 +13,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,22 +45,44 @@ import androidx.compose.ui.unit.sp
  * ambient glow layer on Android 12+ and gracefully skipped below it.
  */
 object Brand {
-    val Graphite = Color(0xFF0C0F12)
-    val GraphiteDeep = Color(0xFF07090C)
-    /** Translucent glass fill for cards. */
-    val Surface = Color(0xB31C232B)
-    /** Stronger glass fill for navigation, selection bars, dropdowns. */
-    val SurfaceVariant = Color(0xD926303A)
-    /** Near-opaque glass for dialogs so text never sinks. */
-    val DialogSurface = Color(0xF21D242D)
-    val GlassBorder = Color(0x59FFFFFF)
-    val GlassHighlight = Color(0x2EFFFFFF)
-    val Lime = Color(0xFF8DFF2F)
-    val Cyan = Color(0xFF00CFFF)
-    val Amber = Color(0xFFFFB020)
-    val Coral = Color(0xFFFF5A5F)
-    val OnDark = Color(0xFFF2F5F7)
-    val Muted = Color(0xFFB4C0CC)
+    var Graphite by mutableStateOf(Color(0xFF0C0F12))
+    var GraphiteDeep by mutableStateOf(Color(0xFF07090C))
+    var Surface by mutableStateOf(Color(0xB31C232B))
+    var SurfaceVariant by mutableStateOf(Color(0xD926303A))
+    var DialogSurface by mutableStateOf(Color(0xF21D242D))
+    var GlassBorder by mutableStateOf(Color(0x59FFFFFF))
+    var GlassHighlight by mutableStateOf(Color(0x2EFFFFFF))
+    var Lime by mutableStateOf(Color(0xFF8DFF2F))
+    var Cyan by mutableStateOf(Color(0xFF00CFFF))
+    var Amber by mutableStateOf(Color(0xFFFFB020))
+    var Coral by mutableStateOf(Color(0xFFFF5A5F))
+    var OnDark by mutableStateOf(Color(0xFFF2F5F7))
+    var Muted by mutableStateOf(Color(0xFFB4C0CC))
+
+    fun apply(theme: String, dark: Boolean) {
+        val palette = when (theme.lowercase()) {
+            "mocha" -> Triple(0xFF17110E, 0xFFD8A47F, 0xFFF0C9A6)
+            "sakura" -> Triple(0xFF1B1118, 0xFFFF8FBC, 0xFFFFC2D9)
+            "lavender" -> Triple(0xFF14121F, 0xFFB7A6FF, 0xFF8FE3FF)
+            "zamrud" -> Triple(0xFF071713, 0xFF35E0A1, 0xFFB7F36D)
+            "ocean" -> Triple(0xFF07131D, 0xFF38BDF8, 0xFF2DD4BF)
+            "sunset" -> Triple(0xFF1D1014, 0xFFFF8A5B, 0xFFFFC65C)
+            "mono" -> Triple(0xFF101010, 0xFFF5F5F5, 0xFFBDBDBD)
+            else -> Triple(0xFF0C0F12, 0xFF8DFF2F, 0xFF00CFFF)
+        }
+        if (dark) {
+            Graphite = Color(palette.first); GraphiteDeep = Color(0xFF050708)
+            Surface = Color(0xB31C232B); SurfaceVariant = Color(0xD926303A)
+            DialogSurface = Color(0xF21D242D); GlassBorder = Color(0x59FFFFFF)
+            GlassHighlight = Color(0x2EFFFFFF); OnDark = Color(0xFFF2F5F7); Muted = Color(0xFFB4C0CC)
+        } else {
+            Graphite = Color(0xFFF3F6F4); GraphiteDeep = Color(0xFFE5ECE8)
+            Surface = Color(0xCFFFFFFF); SurfaceVariant = Color(0xE6FFFFFF)
+            DialogSurface = Color(0xFAFFFFFF); GlassBorder = Color(0x33000000)
+            GlassHighlight = Color(0x66FFFFFF); OnDark = Color(0xFF17211C); Muted = Color(0xFF52635A)
+        }
+        Lime = Color(palette.second); Cyan = Color(palette.third)
+    }
 }
 
 private val OtozukuColors = darkColorScheme(
@@ -107,9 +136,21 @@ private val OtozukuShapes = Shapes(
 )
 
 @Composable
-fun OtozukuTheme(content: @Composable () -> Unit) {
+fun OtozukuTheme(theme: String = "Graphite", dark: Boolean = true, content: @Composable () -> Unit) {
+    Brand.apply(theme, dark)
+    val context = LocalContext.current
+    val colors = when {
+        theme.equals("Dynamic", true) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        dark -> OtozukuColors.copy(primary = Brand.Lime, secondary = Brand.Cyan, background = Brand.Graphite,
+            surface = Brand.Surface, surfaceVariant = Brand.SurfaceVariant, onSurface = Brand.OnDark,
+            onBackground = Brand.OnDark, onSurfaceVariant = Brand.Muted)
+        else -> lightColorScheme(primary = Brand.Lime, secondary = Brand.Cyan, background = Brand.Graphite,
+            surface = Brand.Surface, surfaceVariant = Brand.SurfaceVariant, onSurface = Brand.OnDark,
+            onBackground = Brand.OnDark, onSurfaceVariant = Brand.Muted)
+    }
     MaterialTheme(
-        colorScheme = OtozukuColors,
+        colorScheme = colors,
         typography = OtozukuTypography,
         shapes = OtozukuShapes,
         content = content
@@ -127,7 +168,7 @@ fun LiquidGlassBackground(content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxSize().background(
             Brush.verticalGradient(
-                listOf(Color(0xFF141A20), Brand.Graphite, Brand.GraphiteDeep)
+                listOf(Brand.SurfaceVariant, Brand.Graphite, Brand.GraphiteDeep)
             )
         )
     ) {

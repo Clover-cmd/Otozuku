@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "app-freezer",
+  "name": "App Freezer Helper",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Lihat aplikasi nonaktif dan siapkan daftar bekukan dengan aman lewat App Manager.",
+  "minOtozukuVersionCode": 5,
+  "category": "Aplikasi",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SHELL",
+    "APPS",
+    "NOTIFICATIONS"
+  ],
+  "actions": [
+    {
+      "id": "list-disabled",
+      "title": "Daftar aplikasi nonaktif",
+      "description": "pm list packages -d (hanya membaca).",
+      "type": "SHELL",
+      "value": "pm list packages -d",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "open-settings",
+      "title": "Buka Pengaturan",
+      "description": "Membuka aplikasi Pengaturan sistem.",
+      "type": "OPEN_APP",
+      "value": "com.android.settings",
+      "permissions": [
+        "APPS"
+      ]
+    },
+    {
+      "id": "remind-observe",
+      "title": "Pengingat observasi",
+      "description": "Notifikasi agar mengamati hasil bekukan beberapa hari.",
+      "type": "NOTIFY",
+      "value": "Bekukan dulu, amati beberapa hari, baru uninstall bila perlu.",
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Daftar nonaktif",
+    "Pengingat observasi",
+    "Web UI"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

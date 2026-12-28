@@ -8,6 +8,7 @@ import android.os.IBinder
 import androidx.annotation.Keep
 import io.github.clovercmd.otozuku.BuildConfig
 import io.github.clovercmd.otozuku.IShizukuShell
+import io.github.clovercmd.otozuku.v2.AdbWirelessManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -103,7 +104,8 @@ object ShizukuManager {
     }
 
     fun isActive(): Boolean =
-        _state.value == ShizukuState.ACTIVE_ADB || _state.value == ShizukuState.ACTIVE_ROOT
+        _state.value == ShizukuState.ACTIVE_ADB || _state.value == ShizukuState.ACTIVE_ROOT ||
+            AdbWirelessManager.isConnected()
 
     /**
      * Executes one shell command through a short-lived UserService.
@@ -112,8 +114,9 @@ object ShizukuManager {
      */
     suspend fun execute(context: Context, command: String): ShellResult {
         refresh(context)
-        if (!isActive()) {
-            return ShellResult(-1, "Shizuku tidak aktif: ${_state.value.label}")
+        if (_state.value != ShizukuState.ACTIVE_ADB && _state.value != ShizukuState.ACTIVE_ROOT) {
+            if (AdbWirelessManager.isConnected()) return AdbWirelessManager.execute(command)
+            return ShellResult(-1, "Akses shell tidak aktif: ${_state.value.label}; ADB nirkabel juga belum terhubung")
         }
         val service = bindUserService() ?: return ShellResult(
             -1, "Gagal menghubungi layanan Shizuku. Coba mulai ulang Shizuku."

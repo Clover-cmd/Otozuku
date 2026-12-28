@@ -48,6 +48,13 @@ data class PluginManifest(
     val actions: List<PluginAction> = emptyList(),
     val webUi: String? = null,
     val updateUrl: String? = null,
+    val category: String = "Utilitas",
+    val features: List<String> = emptyList(),
+    val icon: String? = null,
+    val banner: String? = null,
+    val changelog: String = "",
+    val homepage: String? = null,
+    val signature: String? = null,
 ) {
     val risk: Risk get() = when {
         PluginPermission.SHELL in permissions -> Risk.AHLI
@@ -195,6 +202,16 @@ object PluginCodec {
             }
         }
         val updateUrl = str("updateUrl", 500, required = false).ifBlank { null }
+        val category = str("category", 60, required = false).ifBlank { "Utilitas" }
+        val features = ((root["features"] as? List<*>) ?: emptyList<Any>())
+            .mapNotNull { (it as? String)?.trim()?.take(120) }.filter { it.isNotEmpty() }.take(32)
+        val icon = str("icon", 200, required = false).ifBlank { null }
+        val banner = str("banner", 200, required = false).ifBlank { null }
+        listOf(icon, banner).filterNotNull().forEach { require(isSafeEntry(it)) { "Aset plugin tidak aman: $it" } }
+        val changelog = str("changelog", 2000, required = false)
+        val homepage = str("homepage", 500, required = false).ifBlank { null }
+        if (homepage != null) require(homepage.startsWith("https://")) { "homepage plugin harus HTTPS." }
+        val signature = str("signature", 4096, required = false).ifBlank { null }
         if (updateUrl != null) require(updateUrl.startsWith("https://")) {
             "updateUrl plugin harus HTTPS."
         }
@@ -211,6 +228,13 @@ object PluginCodec {
             actions = actions,
             webUi = webUi,
             updateUrl = updateUrl,
+            category = category,
+            features = features,
+            icon = icon,
+            banner = banner,
+            changelog = changelog,
+            homepage = homepage,
+            signature = signature,
         )
     }
 
@@ -452,6 +476,92 @@ object LabsCatalog {
             listOf(TweakOption("Periksa", "read", "id; getenforce; uname -a")),
             "true",
         ),
+        setting("density", "Tampilan", "Kepadatan layar (DPI)",
+            "Mengubah density tampilan. Nilai terlalu ekstrem dapat membuat UI sulit dipakai.",
+            "secure", "display_density_forced",
+            listOf("Kecil 320" to "320", "Standar 400" to "400", "Besar 480" to "480"),
+            Risk.HATI_HATI),
+        TweakDefinition("resolution", "Tampilan", "Resolusi layar",
+            "Override ukuran layar melalui wm. Reset mengembalikan resolusi fisik.",
+            Risk.HATI_HATI, "wm size",
+            listOf(
+                TweakOption("720p", "720x1280", "wm size 720x1280"),
+                TweakOption("1080p", "1080x1920", "wm size 1080x1920"),
+                TweakOption("Reset fisik", "reset", "wm size reset"),
+            ), "wm size reset", "Sebagian OEM membatasi override resolusi."),
+        setting("font_scale", "Tampilan", "Skala font", "Ukuran font sistem.",
+            "system", "font_scale",
+            listOf("Kecil" to "0.85", "Normal" to "1.0", "Besar" to "1.15", "Sangat besar" to "1.3"),
+            Risk.AMAN, "1.0"),
+        setting("night_display", "Tampilan", "Mode malam", "Night display Android bila didukung.",
+            "secure", "night_display_activated",
+            listOf("Nyala" to "1", "Mati" to "0"), Risk.AMAN, "0"),
+        setting("show_touches", "Sentuh", "Tampilkan sentuhan", "Indikator visual titik sentuh.",
+            "system", "show_touches", listOf("Nyala" to "1", "Mati" to "0"), Risk.AMAN, "0"),
+        setting("pointer_location", "Sentuh", "Lokasi pointer", "Overlay koordinat sentuh untuk diagnostik.",
+            "system", "pointer_location", listOf("Nyala" to "1", "Mati" to "0"), Risk.HATI_HATI, "0"),
+        setting("long_press_timeout", "Sentuh", "Timeout tekan lama", "Durasi sebelum tekan lama dikenali.",
+            "secure", "long_press_timeout",
+            listOf("Cepat 300ms" to "300", "Normal 500ms" to "500", "Lambat 800ms" to "800"),
+            Risk.AMAN, "500"),
+        setting("heads_up_notifications", "Notifikasi", "Notifikasi melayang", "Heads-up notification.",
+            "global", "heads_up_notifications_enabled",
+            listOf("Nyala" to "1", "Mati" to "0"), Risk.AMAN, "1"),
+        setting("zen_mode", "Notifikasi", "Mode Jangan Ganggu", "Zen mode Android.",
+            "global", "zen_mode",
+            listOf("Mati" to "0", "Prioritas" to "1", "Total" to "2", "Alarm saja" to "3"),
+            Risk.HATI_HATI, "0"),
+        setting("notification_badges", "Notifikasi", "Badge notifikasi", "Badge pada ikon aplikasi.",
+            "secure", "notification_badging",
+            listOf("Nyala" to "1", "Mati" to "0"), Risk.AMAN, "1"),
+        setting("install_unknown", "Keamanan", "Instal aplikasi tidak dikenal global",
+            "Status legacy install_non_market_apps. Android modern mengatur per aplikasi.",
+            "secure", "install_non_market_apps",
+            listOf("Izinkan" to "1", "Blokir" to "0"), Risk.AHLI, "0"),
+        setting("location_mode", "Keamanan", "Mode lokasi", "Mode lokasi sistem legacy.",
+            "secure", "location_mode",
+            listOf("Mati" to "0", "Hemat baterai" to "2", "Akurasi tinggi" to "3"),
+            Risk.HATI_HATI, "3"),
+        setting("wifi_scan_always", "Jaringan", "Pindai Wi-Fi selalu", "Pemindaian Wi-Fi untuk lokasi.",
+            "global", "wifi_scan_always_enabled",
+            listOf("Nyala" to "1", "Mati" to "0"), Risk.HATI_HATI, "1"),
+        setting("ble_scan_always", "Jaringan", "Pindai Bluetooth selalu", "Pemindaian BLE untuk lokasi.",
+            "global", "ble_scan_always_enabled",
+            listOf("Nyala" to "1", "Mati" to "0"), Risk.HATI_HATI, "1"),
+        setting("data_roaming", "Jaringan", "Roaming data", "Data seluler saat roaming.",
+            "global", "data_roaming", listOf("Nyala" to "1", "Mati" to "0"), Risk.HATI_HATI, "0"),
+        setting("airplane_mode", "Jaringan", "Mode pesawat", "Memutus radio nirkabel.",
+            "global", "airplane_mode_on", listOf("Nyala" to "1", "Mati" to "0"), Risk.HATI_HATI, "0"),
+        TweakDefinition("doze", "Baterai", "Doze / Device Idle",
+            "Memaksa atau keluar dari idle untuk pengujian. Android dapat menolak.",
+            Risk.HATI_HATI, "dumpsys deviceidle get deep",
+            listOf(
+                TweakOption("Masuk deep idle", "force-idle", "dumpsys deviceidle force-idle"),
+                TweakOption("Keluar idle", "unforce", "dumpsys deviceidle unforce"),
+                TweakOption("Aktifkan kembali", "enable", "dumpsys deviceidle enable"),
+            ), "dumpsys deviceidle unforce; dumpsys deviceidle enable"),
+        TweakDefinition("gpu_rendering", "Rendering", "Debug GPU rendering",
+            "Properti debug rendering. Sebagian memerlukan restart aplikasi/proses.",
+            Risk.HATI_HATI, "getprop debug.hwui.profile",
+            listOf(
+                TweakOption("Profil visual", "visual_bars", "setprop debug.hwui.profile visual_bars"),
+                TweakOption("Mati", "false", "setprop debug.hwui.profile false"),
+            ), "setprop debug.hwui.profile false"),
+        TweakDefinition("database_maintenance", "Database", "Pemeliharaan database Otozuku",
+            "VACUUM dan ANALYZE hanya database milik Otozuku, bukan data aplikasi lain.",
+            Risk.AMAN, "ls -lh /data/data/io.github.clovercmd.otozuku/databases 2>/dev/null || true",
+            listOf(TweakOption("Baca ukuran", "read", "du -ah /data/data/io.github.clovercmd.otozuku/databases 2>/dev/null || true")),
+            "true", "VACUUM dijalankan dari Alat agar memakai koneksi Room yang aman."),
+        TweakDefinition("thermal_snapshot", "Thermal", "Snapshot thermal lengkap",
+            "Membaca thermal service dan zona suhu yang dapat diakses shell.",
+            Risk.AMAN, "cmd thermalservice get-status",
+            listOf(TweakOption("Baca lengkap", "read", "cmd thermalservice get-status; dumpsys thermalservice | head -80")),
+            "true"),
+        TweakDefinition("performance_boost_hint", "Performa", "Prioritas proses foreground",
+            "Membaca top app dan oom score. Tidak memaksa governor CPU OEM.",
+            Risk.AMAN, "dumpsys activity top | head -40",
+            listOf(TweakOption("Baca top app", "read", "dumpsys activity top | head -60; cat /proc/loadavg")),
+            "true"),
     )
 
     fun byId(id: String): TweakDefinition? = tweaks.firstOrNull { it.id == id }
@@ -480,6 +590,11 @@ object LabsCatalog {
         "Belajar" to mapOf(
             "refresh_rate" to "60", "battery_saver" to "1",
             "screen_timeout" to "120000", "touch_sounds" to "0",
+        ),
+        "Kamera" to mapOf(
+            "refresh_rate" to "60", "battery_saver" to "0",
+            "screen_timeout" to "300000", "stay_awake" to "7",
+            "heads_up_notifications" to "0",
         ),
         "Tidur" to mapOf(
             "refresh_rate" to "60", "battery_saver" to "1",

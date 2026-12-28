@@ -1,0 +1,1757 @@
+{
+  "schema": 2,
+  "kind": "otozuku-tweak-presets",
+  "version": "2.0.0",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "note": "Semua perintah ditampilkan sebelum jalan. OEM dapat menolak/mengabaikan sebagian key; kegagalan harus ditampilkan apa adanya.",
+  "categories": [
+    "Aksesibilitas",
+    "Audio",
+    "Baterai",
+    "DNS",
+    "Developer",
+    "Jaringan",
+    "Performa",
+    "Privasi",
+    "Refresh",
+    "Rendering",
+    "Sentuh",
+    "Shell",
+    "Tampilan",
+    "Thermal"
+  ],
+  "definitions": [
+    {
+      "id": "refresh_rate",
+      "category": "Refresh",
+      "title": "Refresh rate target",
+      "description": "Mengatur target refresh rate layar. Panel dan OEM dapat membatasinya; nilai di atas kemampuan panel tidak menambah Hz nyata.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get system peak_refresh_rate; settings get system min_refresh_rate",
+      "options": [
+        {
+          "label": "60 Hz",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60"
+        },
+        {
+          "label": "90 Hz",
+          "value": "90",
+          "command": "settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90"
+        },
+        {
+          "label": "120 Hz",
+          "value": "120",
+          "command": "settings put system peak_refresh_rate 120; settings put system min_refresh_rate 120"
+        },
+        {
+          "label": "144 Hz",
+          "value": "144",
+          "command": "settings put system peak_refresh_rate 144; settings put system min_refresh_rate 144"
+        },
+        {
+          "label": "165 Hz",
+          "value": "165",
+          "command": "settings put system peak_refresh_rate 165; settings put system min_refresh_rate 165"
+        }
+      ],
+      "resetCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate",
+      "note": "Periksa refresh rate nyata di opsi pengembang/OEM; sebagian perangkat mengabaikan key ini.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "window_animation",
+      "category": "Rendering",
+      "title": "Animasi jendela",
+      "description": "Skala animasi transisi jendela.",
+      "risk": "AMAN",
+      "readCommand": "settings get global window_animation_scale",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global window_animation_scale 0"
+        },
+        {
+          "label": "0.5x",
+          "value": "0.5",
+          "command": "settings put global window_animation_scale 0.5"
+        },
+        {
+          "label": "Normal",
+          "value": "1",
+          "command": "settings put global window_animation_scale 1"
+        },
+        {
+          "label": "1.5x",
+          "value": "1.5",
+          "command": "settings put global window_animation_scale 1.5"
+        }
+      ],
+      "resetCommand": "settings put global window_animation_scale 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "transition_animation",
+      "category": "Rendering",
+      "title": "Animasi transisi",
+      "description": "Skala animasi perpindahan layar.",
+      "risk": "AMAN",
+      "readCommand": "settings get global transition_animation_scale",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global transition_animation_scale 0"
+        },
+        {
+          "label": "0.5x",
+          "value": "0.5",
+          "command": "settings put global transition_animation_scale 0.5"
+        },
+        {
+          "label": "Normal",
+          "value": "1",
+          "command": "settings put global transition_animation_scale 1"
+        },
+        {
+          "label": "1.5x",
+          "value": "1.5",
+          "command": "settings put global transition_animation_scale 1.5"
+        }
+      ],
+      "resetCommand": "settings put global transition_animation_scale 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "animator_duration",
+      "category": "Rendering",
+      "title": "Durasi animator",
+      "description": "Skala animasi di dalam aplikasi.",
+      "risk": "AMAN",
+      "readCommand": "settings get global animator_duration_scale",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global animator_duration_scale 0"
+        },
+        {
+          "label": "0.5x",
+          "value": "0.5",
+          "command": "settings put global animator_duration_scale 0.5"
+        },
+        {
+          "label": "Normal",
+          "value": "1",
+          "command": "settings put global animator_duration_scale 1"
+        },
+        {
+          "label": "1.5x",
+          "value": "1.5",
+          "command": "settings put global animator_duration_scale 1.5"
+        }
+      ],
+      "resetCommand": "settings put global animator_duration_scale 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "private_dns",
+      "category": "DNS",
+      "title": "Private DNS (DNS over TLS)",
+      "description": "DNS terenkripsi. Hostname harus mendukung DNS over TLS; hostname salah membuat jaringan tampak mati.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global private_dns_mode; settings get global private_dns_specifier",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "off",
+          "command": "settings put global private_dns_mode off"
+        },
+        {
+          "label": "Otomatis",
+          "value": "opportunistic",
+          "command": "settings put global private_dns_mode opportunistic"
+        },
+        {
+          "label": "Google",
+          "value": "dns.google",
+          "command": "settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.google"
+        },
+        {
+          "label": "Cloudflare",
+          "value": "one.one.one.one",
+          "command": "settings put global private_dns_mode hostname; settings put global private_dns_specifier one.one.one.one"
+        },
+        {
+          "label": "Quad9",
+          "value": "dns.quad9.net",
+          "command": "settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.quad9.net"
+        },
+        {
+          "label": "AdGuard",
+          "value": "dns.adguard-dns.com",
+          "command": "settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.adguard-dns.com"
+        }
+      ],
+      "resetCommand": "settings put global private_dns_mode opportunistic",
+      "note": "Bila Wi-Fi publik butuh captive portal, kembalikan ke Otomatis dulu.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "captive_portal",
+      "category": "Jaringan",
+      "title": "Captive portal",
+      "description": "Pemeriksaan koneksi internet Android.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global captive_portal_mode",
+      "options": [
+        {
+          "label": "Aktif",
+          "value": "1",
+          "command": "settings put global captive_portal_mode 1"
+        },
+        {
+          "label": "Nonaktif",
+          "value": "0",
+          "command": "settings put global captive_portal_mode 0"
+        }
+      ],
+      "resetCommand": "settings put global captive_portal_mode 1",
+      "note": "Menonaktifkan dapat membuat ikon 'tidak ada internet' tidak akurat.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "wifi_scan_always",
+      "category": "Jaringan",
+      "title": "Pindai Wi-Fi selalu",
+      "description": "Izinkan pemindaian Wi-Fi untuk lokasi walau Wi-Fi mati.",
+      "risk": "AMAN",
+      "readCommand": "settings get global wifi_scan_always_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global wifi_scan_always_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global wifi_scan_always_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global wifi_scan_always_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "ble_scan_always",
+      "category": "Jaringan",
+      "title": "Pindai Bluetooth selalu",
+      "description": "Izinkan pemindaian Bluetooth untuk lokasi walau Bluetooth mati.",
+      "risk": "AMAN",
+      "readCommand": "settings get global ble_scan_always_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global ble_scan_always_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global ble_scan_always_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global ble_scan_always_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "wifi",
+      "category": "Jaringan",
+      "title": "Wi-Fi",
+      "description": "Menyalakan atau mematikan Wi-Fi melalui shell.",
+      "risk": "HATI_HATI",
+      "readCommand": "cmd wifi status",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "on",
+          "command": "cmd wifi set-wifi-enabled enabled"
+        },
+        {
+          "label": "Mati",
+          "value": "off",
+          "command": "cmd wifi set-wifi-enabled disabled"
+        }
+      ],
+      "resetCommand": "cmd wifi set-wifi-enabled enabled",
+      "note": "Sebagian OEM membatasi perintah ini untuk shell.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "bluetooth",
+      "category": "Jaringan",
+      "title": "Bluetooth",
+      "description": "Menyalakan atau mematikan Bluetooth.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global bluetooth_on",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "on",
+          "command": "cmd bluetooth enable"
+        },
+        {
+          "label": "Mati",
+          "value": "off",
+          "command": "cmd bluetooth disable"
+        }
+      ],
+      "resetCommand": "cmd bluetooth enable",
+      "note": "Perintah bluetooth tidak tersedia di semua versi Android/OEM.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "mobile_data",
+      "category": "Jaringan",
+      "title": "Data seluler",
+      "description": "Mengatur data seluler melalui svc.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global mobile_data",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "on",
+          "command": "svc data enable"
+        },
+        {
+          "label": "Mati",
+          "value": "off",
+          "command": "svc data disable"
+        }
+      ],
+      "resetCommand": "svc data enable",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "data_roaming",
+      "category": "Jaringan",
+      "title": "Roaming data",
+      "description": "Data saat roaming. Perhatikan tarif operator.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global data_roaming",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global data_roaming 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global data_roaming 0"
+        }
+      ],
+      "resetCommand": "settings put global data_roaming 0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "battery_saver",
+      "category": "Baterai",
+      "title": "Hemat baterai",
+      "description": "Mode low power Android.",
+      "risk": "AMAN",
+      "readCommand": "settings get global low_power",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global low_power 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global low_power 0"
+        }
+      ],
+      "resetCommand": "settings put global low_power 0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "stay_awake",
+      "category": "Baterai",
+      "title": "Layar tetap menyala saat charging",
+      "description": "Mengatur stay-on-while-plugged-in.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global stay_on_while_plugged_in",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global stay_on_while_plugged_in 0"
+        },
+        {
+          "label": "AC",
+          "value": "1",
+          "command": "settings put global stay_on_while_plugged_in 1"
+        },
+        {
+          "label": "USB",
+          "value": "2",
+          "command": "settings put global stay_on_while_plugged_in 2"
+        },
+        {
+          "label": "Semua",
+          "value": "7",
+          "command": "settings put global stay_on_while_plugged_in 7"
+        }
+      ],
+      "resetCommand": "settings put global stay_on_while_plugged_in 0",
+      "note": "Layar menyala terus dapat membuat perangkat panas.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "charging_sounds",
+      "category": "Baterai",
+      "title": "Suara charging",
+      "description": "Suara saat charger terhubung.",
+      "risk": "AMAN",
+      "readCommand": "settings get global charging_sounds_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global charging_sounds_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global charging_sounds_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global charging_sounds_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "screen_timeout",
+      "category": "Tampilan",
+      "title": "Timeout layar",
+      "description": "Waktu sebelum layar mati.",
+      "risk": "AMAN",
+      "readCommand": "settings get system screen_off_timeout",
+      "options": [
+        {
+          "label": "30 detik",
+          "value": "30000",
+          "command": "settings put system screen_off_timeout 30000"
+        },
+        {
+          "label": "1 menit",
+          "value": "60000",
+          "command": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "label": "2 menit",
+          "value": "120000",
+          "command": "settings put system screen_off_timeout 120000"
+        },
+        {
+          "label": "5 menit",
+          "value": "300000",
+          "command": "settings put system screen_off_timeout 300000"
+        },
+        {
+          "label": "10 menit",
+          "value": "600000",
+          "command": "settings put system screen_off_timeout 600000"
+        }
+      ],
+      "resetCommand": "settings put system screen_off_timeout 60000",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "brightness_mode",
+      "category": "Tampilan",
+      "title": "Kecerahan otomatis",
+      "description": "Mode kecerahan layar.",
+      "risk": "AMAN",
+      "readCommand": "settings get system screen_brightness_mode",
+      "options": [
+        {
+          "label": "Otomatis",
+          "value": "1",
+          "command": "settings put system screen_brightness_mode 1"
+        },
+        {
+          "label": "Manual",
+          "value": "0",
+          "command": "settings put system screen_brightness_mode 0"
+        }
+      ],
+      "resetCommand": "settings put system screen_brightness_mode 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "font_scale",
+      "category": "Tampilan",
+      "title": "Skala font",
+      "description": "Ukuran font sistem. Nilai besar dapat memotong layout aplikasi.",
+      "risk": "AMAN",
+      "readCommand": "settings get system font_scale",
+      "options": [
+        {
+          "label": "Kecil",
+          "value": "0.85",
+          "command": "settings put system font_scale 0.85"
+        },
+        {
+          "label": "Normal",
+          "value": "1.0",
+          "command": "settings put system font_scale 1.0"
+        },
+        {
+          "label": "Besar",
+          "value": "1.15",
+          "command": "settings put system font_scale 1.15"
+        },
+        {
+          "label": "Sangat besar",
+          "value": "1.3",
+          "command": "settings put system font_scale 1.3"
+        }
+      ],
+      "resetCommand": "settings put system font_scale 1.0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "night_mode",
+      "category": "Tampilan",
+      "title": "Mode malam UI",
+      "description": "ui_night_mode: 1=terang, 2=gelap, 0=otomatis (tergantung OEM).",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get secure ui_night_mode",
+      "options": [
+        {
+          "label": "Otomatis",
+          "value": "0",
+          "command": "settings put secure ui_night_mode 0"
+        },
+        {
+          "label": "Terang",
+          "value": "1",
+          "command": "settings put secure ui_night_mode 1"
+        },
+        {
+          "label": "Gelap",
+          "value": "2",
+          "command": "settings put secure ui_night_mode 2"
+        }
+      ],
+      "resetCommand": "settings put secure ui_night_mode 0",
+      "note": "Sebagian OEM memakai key sendiri dan mengabaikan ini.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "heads_up_notifications",
+      "category": "Tampilan",
+      "title": "Notifikasi heads-up",
+      "description": "Banner notifikasi melayang di atas aplikasi.",
+      "risk": "AMAN",
+      "readCommand": "settings get global heads_up_notifications_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global heads_up_notifications_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global heads_up_notifications_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "haptic",
+      "category": "Sentuh",
+      "title": "Getaran sentuh",
+      "description": "Umpan balik getaran saat menyentuh UI.",
+      "risk": "AMAN",
+      "readCommand": "settings get system haptic_feedback_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system haptic_feedback_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system haptic_feedback_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put system haptic_feedback_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "vibrate_ringing",
+      "category": "Sentuh",
+      "title": "Getar saat berdering",
+      "description": "Getaran untuk panggilan masuk.",
+      "risk": "AMAN",
+      "readCommand": "settings get system vibrate_when_ringing",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system vibrate_when_ringing 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system vibrate_when_ringing 0"
+        }
+      ],
+      "resetCommand": "settings put system vibrate_when_ringing 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "long_press_timeout",
+      "category": "Sentuh",
+      "title": "Timeout tekan lama",
+      "description": "Waktu tekan sebelum dianggap long-press (ms).",
+      "risk": "AMAN",
+      "readCommand": "settings get secure long_press_timeout",
+      "options": [
+        {
+          "label": "Cepat 300ms",
+          "value": "300",
+          "command": "settings put secure long_press_timeout 300"
+        },
+        {
+          "label": "Normal 400ms",
+          "value": "400",
+          "command": "settings put secure long_press_timeout 400"
+        },
+        {
+          "label": "Lambat 600ms",
+          "value": "600",
+          "command": "settings put secure long_press_timeout 600"
+        }
+      ],
+      "resetCommand": "settings put secure long_press_timeout 400",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "touch_sounds",
+      "category": "Audio",
+      "title": "Suara sentuh",
+      "description": "Suara klik saat menyentuh UI.",
+      "risk": "AMAN",
+      "readCommand": "settings get system sound_effects_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put system sound_effects_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "dtmf_tone",
+      "category": "Audio",
+      "title": "Nada tombol telepon",
+      "description": "Nada DTMF pada dial pad.",
+      "risk": "AMAN",
+      "readCommand": "settings get system dtmf_tone",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system dtmf_tone 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system dtmf_tone 0"
+        }
+      ],
+      "resetCommand": "settings put system dtmf_tone 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "lock_sound",
+      "category": "Audio",
+      "title": "Suara kunci layar",
+      "description": "Suara saat mengunci dan membuka layar.",
+      "risk": "AMAN",
+      "readCommand": "settings get system lockscreen_sounds_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system lockscreen_sounds_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system lockscreen_sounds_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put system lockscreen_sounds_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "show_touches",
+      "category": "Developer",
+      "title": "Tampilkan sentuhan",
+      "description": "Indikator visual titik sentuh, berguna untuk rekaman layar.",
+      "risk": "AMAN",
+      "readCommand": "settings get system show_touches",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system show_touches 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system show_touches 0"
+        }
+      ],
+      "resetCommand": "settings put system show_touches 0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "pointer_location",
+      "category": "Developer",
+      "title": "Lokasi pointer",
+      "description": "Overlay koordinat sentuh untuk debugging.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get system pointer_location",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put system pointer_location 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put system pointer_location 0"
+        }
+      ],
+      "resetCommand": "settings put system pointer_location 0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "development_settings",
+      "category": "Developer",
+      "title": "Opsi pengembang",
+      "description": "Status menu Opsi Pengembang.",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get global development_settings_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global development_settings_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global development_settings_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global development_settings_enabled 1",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "adb_enabled",
+      "category": "Developer",
+      "title": "USB debugging",
+      "description": "Status ADB. Mematikan dapat memutus Shizuku mode ADB.",
+      "risk": "AHLI",
+      "readCommand": "settings get global adb_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put global adb_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put global adb_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put global adb_enabled 1",
+      "note": "Jangan matikan bila Shizuku berjalan lewat ADB dan kamu belum punya jalur pemulihan.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "location_mode",
+      "category": "Privasi",
+      "title": "Mode lokasi",
+      "description": "location_mode: 0=mati, 3=akurasi tinggi (key lama, OEM bervariasi).",
+      "risk": "HATI_HATI",
+      "readCommand": "settings get secure location_mode",
+      "options": [
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put secure location_mode 0"
+        },
+        {
+          "label": "Akurasi tinggi",
+          "value": "3",
+          "command": "settings put secure location_mode 3"
+        }
+      ],
+      "resetCommand": "settings put secure location_mode 3",
+      "note": "Android baru mengelola lokasi lewat toggle utama; key ini bisa diabaikan.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "accessibility_inversion",
+      "category": "Aksesibilitas",
+      "title": "Inversi warna",
+      "description": "Membalik warna layar untuk aksesibilitas.",
+      "risk": "AMAN",
+      "readCommand": "settings get secure accessibility_display_inversion_enabled",
+      "options": [
+        {
+          "label": "Nyala",
+          "value": "1",
+          "command": "settings put secure accessibility_display_inversion_enabled 1"
+        },
+        {
+          "label": "Mati",
+          "value": "0",
+          "command": "settings put secure accessibility_display_inversion_enabled 0"
+        }
+      ],
+      "resetCommand": "settings put secure accessibility_display_inversion_enabled 0",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "display_density",
+      "category": "Tampilan",
+      "title": "Kepadatan layar (wm density)",
+      "description": "Mengubah DPI tampilan. Nilai ekstrem membuat UI tidak terbaca; reset mengembalikan bawaan.",
+      "risk": "AHLI",
+      "readCommand": "wm density",
+      "options": [
+        {
+          "label": "Rapat 360",
+          "value": "360",
+          "command": "wm density 360"
+        },
+        {
+          "label": "Normal 420",
+          "value": "420",
+          "command": "wm density 420"
+        },
+        {
+          "label": "Besar 480",
+          "value": "480",
+          "command": "wm density 480"
+        }
+      ],
+      "resetCommand": "wm density reset",
+      "note": "Catat nilai bawaan dari perintah baca sebelum mengubah.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "thermal_status",
+      "category": "Thermal",
+      "title": "Status thermal",
+      "description": "Membaca status thermal Android. Otozuku tidak memaksa batas thermal OEM.",
+      "risk": "AMAN",
+      "readCommand": "cmd thermalservice get-status",
+      "options": [
+        {
+          "label": "Baca status",
+          "value": "read",
+          "command": "cmd thermalservice get-status"
+        }
+      ],
+      "resetCommand": "true",
+      "note": "Kontrol thermal langsung tidak didukung aman melalui shell biasa.",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "performance_snapshot",
+      "category": "Performa",
+      "title": "Snapshot performa",
+      "description": "Membaca CPU, memori, dan proses teratas dari shell.",
+      "risk": "AMAN",
+      "readCommand": "uptime; cat /proc/meminfo | head -5",
+      "options": [
+        {
+          "label": "Baca snapshot",
+          "value": "read",
+          "command": "uptime; dumpsys cpuinfo | head -40; cat /proc/meminfo | head -8"
+        }
+      ],
+      "resetCommand": "true",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    },
+    {
+      "id": "shell_identity",
+      "category": "Shell",
+      "title": "Identitas shell",
+      "description": "Memeriksa UID dan konteks proses Shizuku.",
+      "risk": "AMAN",
+      "readCommand": "id; getenforce",
+      "options": [
+        {
+          "label": "Periksa",
+          "value": "read",
+          "command": "id; getenforce; uname -a"
+        }
+      ],
+      "resetCommand": "true",
+      "note": "",
+      "requiresShizuku": true,
+      "minAndroid": 11,
+      "reversible": true
+    }
+  ],
+  "presets": [
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "description": "Refresh tinggi, animasi ringkas, layar tidak cepat mati.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "tinggi",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "120",
+          "command": "settings put system peak_refresh_rate 120; settings put system min_refresh_rate 120",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "window_animation",
+          "value": "0.5",
+          "command": "settings put global window_animation_scale 0.5",
+          "rollbackCommand": "settings put global window_animation_scale 1"
+        },
+        {
+          "tweakId": "transition_animation",
+          "value": "0.5",
+          "command": "settings put global transition_animation_scale 0.5",
+          "rollbackCommand": "settings put global transition_animation_scale 1"
+        },
+        {
+          "tweakId": "animator_duration",
+          "value": "0.5",
+          "command": "settings put global animator_duration_scale 0.5",
+          "rollbackCommand": "settings put global animator_duration_scale 1"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "0",
+          "command": "settings put global low_power 0",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "300000",
+          "command": "settings put system screen_off_timeout 300000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [
+        "Perangkat dapat lebih panas; turunkan refresh rate bila frame tidak stabil."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "harian",
+      "name": "Harian",
+      "description": "Seimbang untuk pemakaian sehari-hari.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "sedang",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "90",
+          "command": "settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "window_animation",
+          "value": "1",
+          "command": "settings put global window_animation_scale 1",
+          "rollbackCommand": "settings put global window_animation_scale 1"
+        },
+        {
+          "tweakId": "transition_animation",
+          "value": "1",
+          "command": "settings put global transition_animation_scale 1",
+          "rollbackCommand": "settings put global transition_animation_scale 1"
+        },
+        {
+          "tweakId": "animator_duration",
+          "value": "1",
+          "command": "settings put global animator_duration_scale 1",
+          "rollbackCommand": "settings put global animator_duration_scale 1"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "0",
+          "command": "settings put global low_power 0",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "60000",
+          "command": "settings put system screen_off_timeout 60000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "1",
+          "command": "settings put global heads_up_notifications_enabled 1",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "hemat-daya",
+      "name": "Hemat Daya",
+      "description": "Refresh rendah dan suara/getaran dikurangi.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "window_animation",
+          "value": "0.5",
+          "command": "settings put global window_animation_scale 0.5",
+          "rollbackCommand": "settings put global window_animation_scale 1"
+        },
+        {
+          "tweakId": "transition_animation",
+          "value": "0.5",
+          "command": "settings put global transition_animation_scale 0.5",
+          "rollbackCommand": "settings put global transition_animation_scale 1"
+        },
+        {
+          "tweakId": "animator_duration",
+          "value": "0.5",
+          "command": "settings put global animator_duration_scale 0.5",
+          "rollbackCommand": "settings put global animator_duration_scale 1"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "30000",
+          "command": "settings put system screen_off_timeout 30000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "haptic",
+          "value": "0",
+          "command": "settings put system haptic_feedback_enabled 0",
+          "rollbackCommand": "settings put system haptic_feedback_enabled 1"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "wifi_scan_always",
+          "value": "0",
+          "command": "settings put global wifi_scan_always_enabled 0",
+          "rollbackCommand": "settings put global wifi_scan_always_enabled 1"
+        },
+        {
+          "tweakId": "ble_scan_always",
+          "value": "0",
+          "command": "settings put global ble_scan_always_enabled 0",
+          "rollbackCommand": "settings put global ble_scan_always_enabled 1"
+        }
+      ],
+      "warnings": [],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "baterai-darurat",
+      "name": "Baterai Darurat",
+      "description": "Penghematan agresif saat baterai kritis.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "sangat rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "30000",
+          "command": "settings put system screen_off_timeout 30000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "brightness_mode",
+          "value": "0",
+          "command": "settings put system screen_brightness_mode 0",
+          "rollbackCommand": "settings put system screen_brightness_mode 1"
+        },
+        {
+          "tweakId": "haptic",
+          "value": "0",
+          "command": "settings put system haptic_feedback_enabled 0",
+          "rollbackCommand": "settings put system haptic_feedback_enabled 1"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        },
+        {
+          "tweakId": "wifi_scan_always",
+          "value": "0",
+          "command": "settings put global wifi_scan_always_enabled 0",
+          "rollbackCommand": "settings put global wifi_scan_always_enabled 1"
+        },
+        {
+          "tweakId": "ble_scan_always",
+          "value": "0",
+          "command": "settings put global ble_scan_always_enabled 0",
+          "rollbackCommand": "settings put global ble_scan_always_enabled 1"
+        },
+        {
+          "tweakId": "window_animation",
+          "value": "0",
+          "command": "settings put global window_animation_scale 0",
+          "rollbackCommand": "settings put global window_animation_scale 1"
+        },
+        {
+          "tweakId": "transition_animation",
+          "value": "0",
+          "command": "settings put global transition_animation_scale 0",
+          "rollbackCommand": "settings put global transition_animation_scale 1"
+        },
+        {
+          "tweakId": "animator_duration",
+          "value": "0",
+          "command": "settings put global animator_duration_scale 0",
+          "rollbackCommand": "settings put global animator_duration_scale 1"
+        }
+      ],
+      "warnings": [
+        "Kecerahan manual perlu diturunkan sendiri; animasi mati dapat terasa kaku."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "streaming",
+      "name": "Streaming",
+      "description": "Layar menyala lama untuk video dan siaran.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "tinggi",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "0",
+          "command": "settings put global low_power 0",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "600000",
+          "command": "settings put system screen_off_timeout 600000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "stay_awake",
+          "value": "7",
+          "command": "settings put global stay_on_while_plugged_in 7",
+          "rollbackCommand": "settings put global stay_on_while_plugged_in 0"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [
+        "Layar menyala terus saat charging dapat membuat perangkat panas."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "belajar",
+      "name": "Belajar",
+      "description": "Minim distraksi suara, timeout cukup untuk membaca.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "120000",
+          "command": "settings put system screen_off_timeout 120000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "tidur",
+      "name": "Tidur",
+      "description": "Suara dan getaran dikurangi untuk malam hari.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "30000",
+          "command": "settings put system screen_off_timeout 30000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "haptic",
+          "value": "0",
+          "command": "settings put system haptic_feedback_enabled 0",
+          "rollbackCommand": "settings put system haptic_feedback_enabled 1"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "lock_sound",
+          "value": "0",
+          "command": "settings put system lockscreen_sounds_enabled 0",
+          "rollbackCommand": "settings put system lockscreen_sounds_enabled 1"
+        },
+        {
+          "tweakId": "charging_sounds",
+          "value": "0",
+          "command": "settings put global charging_sounds_enabled 0",
+          "rollbackCommand": "settings put global charging_sounds_enabled 1"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "fokus-kerja",
+      "name": "Fokus Kerja",
+      "description": "Tanpa banner melayang, animasi normal, DNS terenkripsi.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "sedang",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "90",
+          "command": "settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "120000",
+          "command": "settings put system screen_off_timeout 120000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "private_dns",
+          "value": "one.one.one.one",
+          "command": "settings put global private_dns_mode hostname; settings put global private_dns_specifier one.one.one.one",
+          "rollbackCommand": "settings put global private_dns_mode opportunistic"
+        }
+      ],
+      "warnings": [
+        "Private DNS dapat mengganggu portal Wi-Fi kantor; kembalikan ke Otomatis bila perlu."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "perjalanan",
+      "name": "Perjalanan",
+      "description": "Hemat daya dengan lokasi dan jaringan tetap siap.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "60000",
+          "command": "settings put system screen_off_timeout 60000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "private_dns",
+          "value": "opportunistic",
+          "command": "settings put global private_dns_mode opportunistic",
+          "rollbackCommand": "settings put global private_dns_mode opportunistic"
+        },
+        {
+          "tweakId": "data_roaming",
+          "value": "0",
+          "command": "settings put global data_roaming 0",
+          "rollbackCommand": "settings put global data_roaming 0"
+        }
+      ],
+      "warnings": [
+        "Roaming dimatikan untuk menghindari biaya tak terduga."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "fotografi",
+      "name": "Fotografi",
+      "description": "Layar menyala lebih lama dan getaran tetap aktif sebagai umpan balik.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "sedang",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "90",
+          "command": "settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "0",
+          "command": "settings put global low_power 0",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "300000",
+          "command": "settings put system screen_off_timeout 300000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "haptic",
+          "value": "1",
+          "command": "settings put system haptic_feedback_enabled 1",
+          "rollbackCommand": "settings put system haptic_feedback_enabled 1"
+        },
+        {
+          "tweakId": "brightness_mode",
+          "value": "0",
+          "command": "settings put system screen_brightness_mode 0",
+          "rollbackCommand": "settings put system screen_brightness_mode 1"
+        }
+      ],
+      "warnings": [
+        "Kecerahan manual membantu menilai foto, tetapi boros di luar ruangan."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "developer-debug",
+      "name": "Developer Debug",
+      "description": "Indikator sentuh dan opsi pengembang untuk pengujian.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "sedang",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "show_touches",
+          "value": "1",
+          "command": "settings put system show_touches 1",
+          "rollbackCommand": "settings put system show_touches 0"
+        },
+        {
+          "tweakId": "development_settings",
+          "value": "1",
+          "command": "settings put global development_settings_enabled 1",
+          "rollbackCommand": "settings put global development_settings_enabled 1"
+        },
+        {
+          "tweakId": "stay_awake",
+          "value": "7",
+          "command": "settings put global stay_on_while_plugged_in 7",
+          "rollbackCommand": "settings put global stay_on_while_plugged_in 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "600000",
+          "command": "settings put system screen_off_timeout 600000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "window_animation",
+          "value": "1",
+          "command": "settings put global window_animation_scale 1",
+          "rollbackCommand": "settings put global window_animation_scale 1"
+        },
+        {
+          "tweakId": "transition_animation",
+          "value": "1",
+          "command": "settings put global transition_animation_scale 1",
+          "rollbackCommand": "settings put global transition_animation_scale 1"
+        },
+        {
+          "tweakId": "animator_duration",
+          "value": "1",
+          "command": "settings put global animator_duration_scale 1",
+          "rollbackCommand": "settings put global animator_duration_scale 1"
+        }
+      ],
+      "warnings": [
+        "Matikan indikator sentuh setelah selesai merekam/menguji."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "aksesibilitas-besar",
+      "name": "Aksesibilitas Besar",
+      "description": "Font besar dan tekan lama lebih lambat.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "sedang",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "font_scale",
+          "value": "1.3",
+          "command": "settings put system font_scale 1.3",
+          "rollbackCommand": "settings put system font_scale 1.0"
+        },
+        {
+          "tweakId": "long_press_timeout",
+          "value": "600",
+          "command": "settings put secure long_press_timeout 600",
+          "rollbackCommand": "settings put secure long_press_timeout 400"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "300000",
+          "command": "settings put system screen_off_timeout 300000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "haptic",
+          "value": "1",
+          "command": "settings put system haptic_feedback_enabled 1",
+          "rollbackCommand": "settings put system haptic_feedback_enabled 1"
+        }
+      ],
+      "warnings": [
+        "Sebagian aplikasi dapat memotong teks pada font sangat besar."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "presentasi",
+      "name": "Presentasi",
+      "description": "Tanpa banner notifikasi dan layar menyala lama.",
+      "risk": "HATI_HATI",
+      "estimatedBatteryImpact": "tinggi",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "screen_timeout",
+          "value": "600000",
+          "command": "settings put system screen_off_timeout 600000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "stay_awake",
+          "value": "7",
+          "command": "settings put global stay_on_while_plugged_in 7",
+          "rollbackCommand": "settings put global stay_on_while_plugged_in 0"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "0",
+          "command": "settings put global low_power 0",
+          "rollbackCommand": "settings put global low_power 0"
+        }
+      ],
+      "warnings": [
+        "Periksa mode Jangan Ganggu secara manual sebelum presentasi."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    },
+    {
+      "id": "anak-belajar",
+      "name": "Anak Belajar",
+      "description": "Sederhana dan minim suara; bukan pengganti kontrol orang tua.",
+      "risk": "AMAN",
+      "estimatedBatteryImpact": "rendah",
+      "requiresShizuku": true,
+      "steps": [
+        {
+          "tweakId": "refresh_rate",
+          "value": "60",
+          "command": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+          "rollbackCommand": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate"
+        },
+        {
+          "tweakId": "battery_saver",
+          "value": "1",
+          "command": "settings put global low_power 1",
+          "rollbackCommand": "settings put global low_power 0"
+        },
+        {
+          "tweakId": "screen_timeout",
+          "value": "120000",
+          "command": "settings put system screen_off_timeout 120000",
+          "rollbackCommand": "settings put system screen_off_timeout 60000"
+        },
+        {
+          "tweakId": "touch_sounds",
+          "value": "0",
+          "command": "settings put system sound_effects_enabled 0",
+          "rollbackCommand": "settings put system sound_effects_enabled 1"
+        },
+        {
+          "tweakId": "heads_up_notifications",
+          "value": "0",
+          "command": "settings put global heads_up_notifications_enabled 0",
+          "rollbackCommand": "settings put global heads_up_notifications_enabled 1"
+        }
+      ],
+      "warnings": [
+        "Preset ini tidak mengunci aplikasi; gunakan Family Link/kontrol OEM bila perlu."
+      ],
+      "rollback": "Jalankan rollbackCommand dalam urutan terbalik, atau pulihkan snapshot nilai sebelum preset diterapkan."
+    }
+  ]
+}

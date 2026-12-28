@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "automation-recipes",
+  "name": "Automation Recipes",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Resep Saat–Jika–Lakukan siap pakai dan pembuat resep JSON lokal.",
+  "minOtozukuVersionCode": 5,
+  "category": "Otomasi",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "NOTIFICATIONS",
+    "AUTOMATION",
+    "APPS"
+  ],
+  "actions": [
+    {
+      "id": "open-otozuku",
+      "title": "Buka Otozuku",
+      "description": "Membuka aplikasi Otozuku untuk membuat rangkaian.",
+      "type": "OPEN_APP",
+      "value": "io.github.clovercmd.otozuku",
+      "permissions": [
+        "APPS"
+      ]
+    },
+    {
+      "id": "notify-recipe",
+      "title": "Contoh pengingat baterai",
+      "description": "Notifikasi contoh hasil resep.",
+      "type": "NOTIFY",
+      "value": "Contoh resep: baterai rendah, jalankan profil Hemat Daya.",
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Resep otomasi",
+    "Pembuat JSON",
+    "Web UI"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

@@ -8,7 +8,7 @@ on:
       version:
         description: 'Versi rilis, contoh v1.0.0'
         required: true
-        default: 'v1.0.0'
+        default: 'v2.0.0'
 
 permissions:
   contents: write
@@ -37,6 +37,8 @@ jobs:
           TAG="${{ steps.version.outputs.tag }}"
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/otozuku-${TAG}.apk"
+          python3 tools/package-bundled-plugins.py "${TAG}" dist
+          cp dist/library-index.json library/index.json
           cd dist
           sha256sum "otozuku-${TAG}.apk" > "otozuku-${TAG}.apk.sha256"
           cat "otozuku-${TAG}.apk.sha256"
@@ -48,10 +50,24 @@ jobs:
           files: |
             dist/otozuku-${{ steps.version.outputs.tag }}.apk
             dist/otozuku-${{ steps.version.outputs.tag }}.apk.sha256
+            dist/*.zip
+            dist/library-index.json
           body: |
             ## Otozuku ${{ steps.version.outputs.tag }}
 
-            Android bergerak sendiri, lewat Shizuku.
+            Android bergerak sendiri, lewat Shizuku atau ADB nirkabel.
+
+            v2.0 — pembangunan ulang besar: onboarding dan pusat akses
+            Shizuku + pairing/connect ADB nirkabel Android 11+ dengan
+            mDNS dan input kode lewat notifikasi; dashboard banner,
+            grafik, info perangkat/aplikasi, kartu yang dapat diatur;
+            Labs dan profil yang lebih dalam; delapan plugin bawaan,
+            galeri plugin, swipe install/update, rollback, Plugin Studio;
+            Library resmi GitHub dan Developer Console lokal/Supabase-ready;
+            Apps Manager, otomasi, diagnostik, terminal, tema dan banner
+            original yang jauh lebih lengkap. Backend Supabase live,
+            rating/komentar, firewall penuh, kontrol GPU/thermal OEM,
+            dan FPS overlay tidak diklaim tanpa konfigurasi/dukungan nyata.
 
             Aplikasi otomasi Android open source berbasis Shizuku:
             rangkaian Saat–Jika–Lakukan, profil cepat, jejak eksekusi

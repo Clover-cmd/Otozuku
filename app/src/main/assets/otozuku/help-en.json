@@ -1,0 +1,433 @@
+{
+  "schema": 2,
+  "kind": "otozuku-help",
+  "version": "2.0.0",
+  "locale": "en",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "sections": [
+    {
+      "title": "Getting started",
+      "articleIds": [
+        "mulai-shizuku",
+        "mode-pengguna"
+      ]
+    },
+    {
+      "title": "Automation",
+      "articleIds": [
+        "otomasi-dasar"
+      ]
+    },
+    {
+      "title": "Labs",
+      "articleIds": [
+        "profil-labs",
+        "refresh-rate",
+        "private-dns"
+      ]
+    },
+    {
+      "title": "Apps",
+      "articleIds": [
+        "debloat-aman",
+        "pulihkan-aplikasi"
+      ]
+    },
+    {
+      "title": "Plugins",
+      "articleIds": [
+        "plugin-instal",
+        "plugin-izin",
+        "plugin-repository"
+      ]
+    },
+    {
+      "title": "Tools",
+      "articleIds": [
+        "terminal-aman",
+        "logcat",
+        "permission-appops"
+      ]
+    },
+    {
+      "title": "Data",
+      "articleIds": [
+        "backup-restore",
+        "privasi"
+      ]
+    },
+    {
+      "title": "Troubleshooting",
+      "articleIds": [
+        "troubleshoot-shizuku",
+        "troubleshoot-oem",
+        "troubleshoot-plugin",
+        "update-signing"
+      ]
+    },
+    {
+      "title": "Limits",
+      "articleIds": [
+        "batas-adb"
+      ]
+    },
+    {
+      "title": "Personalization",
+      "articleIds": [
+        "tema-banner"
+      ]
+    },
+    {
+      "title": "Community",
+      "articleIds": [
+        "supabase-status"
+      ]
+    },
+    {
+      "title": "About",
+      "articleIds": [
+        "kredit-lisensi"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "mulai-shizuku",
+      "section": "Mulai",
+      "title": "Setting up Shizuku",
+      "summary": "Otozuku needs Shizuku running with permission granted.",
+      "body": [
+        "Install Shizuku, start it via Wireless debugging/ADB/root, then grant Otozuku permission.",
+        "ADB mode is the shell identity (UID 2000), not full root; OEMs can still reject some actions.",
+        "After a reboot, non-root Shizuku usually must be started again manually."
+      ],
+      "tags": [
+        "mulai"
+      ]
+    },
+    {
+      "id": "mode-pengguna",
+      "section": "Mulai",
+      "title": "Beginner to Developer modes",
+      "summary": "Modes control how many risky tools are shown.",
+      "body": [
+        "Beginner: safe actions and simple explanations.",
+        "Advanced: tweaks and App Manager with confirmation.",
+        "Developer: terminal, logcat, and shell plugins.",
+        "Gaming: performance profiles within easy reach."
+      ],
+      "tags": [
+        "mulai"
+      ]
+    },
+    {
+      "id": "otomasi-dasar",
+      "section": "Otomasi",
+      "title": "When–If–Do automations",
+      "summary": "Automatic rules from triggers, conditions, and actions.",
+      "body": [
+        "Example: at 20% battery while not charging, run the Power Saver profile.",
+        "Variables {battery}, {charging}, {wifi}, and {time} can be used in action text.",
+        "Every run is recorded in History, including OEM failures as they are."
+      ],
+      "tags": [
+        "otomasi"
+      ]
+    },
+    {
+      "id": "profil-labs",
+      "section": "Labs",
+      "title": "Labs profiles and rollback",
+      "summary": "Profiles apply several tweaks at once with a preview.",
+      "body": [
+        "Review the command list before applying a profile.",
+        "Rollback runs reset commands in reverse order.",
+        "Values rejected by the OEM are shown as errors, not faked as success."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "refresh-rate",
+      "section": "Labs",
+      "title": "Refresh rate not changing?",
+      "summary": "The panel and OEM limit the real refresh rate.",
+      "body": [
+        "Values above the panel's capability do not add real Hz.",
+        "Some OEMs ignore peak_refresh_rate/min_refresh_rate.",
+        "Check the developer/OEM refresh-rate indicator for the real value."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "private-dns",
+      "section": "Labs",
+      "title": "Private DNS and public Wi-Fi",
+      "summary": "A wrong DNS-over-TLS hostname makes the network look dead.",
+      "body": [
+        "Use a hostname that supports DNS over TLS, such as one.one.one.one or dns.google.",
+        "On public Wi-Fi with a captive portal, switch back to Automatic first.",
+        "Private DNS encrypts DNS queries, not all traffic like a VPN."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "debloat-aman",
+      "section": "Aplikasi",
+      "title": "Debloating safely",
+      "summary": "Freeze first, observe, then uninstall only if needed.",
+      "body": [
+        "The Safe label is only for optional consumer/preload apps in the curated database.",
+        "Never remove the current default launcher/keyboard/phone/SMS/browser.",
+        "A restore point is created before batches; deleted data does not come back."
+      ],
+      "tags": [
+        "aplikasi"
+      ]
+    },
+    {
+      "id": "pulihkan-aplikasi",
+      "section": "Aplikasi",
+      "title": "Restoring apps",
+      "summary": "System apps uninstalled for this user can usually be restored.",
+      "body": [
+        "Use the restore point in the Apps tab.",
+        "Via ADB: adb shell cmd package install-existing <package>.",
+        "For frozen apps: adb shell pm enable <package>."
+      ],
+      "tags": [
+        "aplikasi"
+      ]
+    },
+    {
+      "id": "plugin-instal",
+      "section": "Plugin",
+      "title": "Installing ZIP plugins",
+      "summary": "Original plugins with a validated manifest and SHA-256 hash.",
+      "body": [
+        "Review metadata, permissions, risk, hash, and every Action before installing.",
+        "All permissions are denied by default; grant them one by one after installing.",
+        "A shell plugin is equivalent to commands you run yourself; audit its contents."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "plugin-izin",
+      "section": "Plugin",
+      "title": "Granular plugin permissions",
+      "summary": "SHELL, APPS, FILES, NETWORK, NOTIFICATIONS, SETTINGS, AUTOMATION.",
+      "body": [
+        "Action permissions must be a subset of the manifest permissions.",
+        "Web UI requires FILES and runs isolated with no direct shell access.",
+        "Revoke permissions or disable a plugin anytime; runs are recorded in History."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "plugin-repository",
+      "section": "Plugin",
+      "title": "JSON catalog repositories",
+      "summary": "Public HTTPS indexes with SHA-256 verification.",
+      "body": [
+        "Otozuku downloads the ZIP, verifies the hash, checks the manifest, then shows a preview.",
+        "JSON repositories need no account and can be community-hosted.",
+        "A centralized marketplace with accounts/ratings/comments is not live yet; see GAP_MATRIX."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "terminal-aman",
+      "section": "Alat",
+      "title": "Terminal and destructive commands",
+      "summary": "Certain dangerous commands are blocked; the rest are shown before running.",
+      "body": [
+        "rm -rf /, mkfs, dd to /dev, chmod -R 777 /, and setenforce 0 are blocked.",
+        "Commands like pm uninstall and settings put are labelled caution.",
+        "Do not paste commands from the internet that you do not understand."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "logcat",
+      "section": "Alat",
+      "title": "Reading logcat",
+      "summary": "Logs help find app crashes and errors.",
+      "body": [
+        "Start with recent error logs, then the crash buffer if available.",
+        "Logs can contain package names and sensitive data; filter before sharing.",
+        "The Logcat Lens plugin counts log levels and finds FATAL lines locally."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "permission-appops",
+      "section": "Alat",
+      "title": "Permissions and AppOps",
+      "summary": "Control runtime permissions and app operations.",
+      "body": [
+        "AppOps can limit background work, notifications, camera, and location.",
+        "Ignore/deny modes can make apps behave oddly; note your changes.",
+        "Return to default if an app misbehaves."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "section": "Data",
+      "title": "Backup and settings import",
+      "summary": "JSON export/import for settings and presets.",
+      "body": [
+        "Imports are validated and never execute anything immediately.",
+        "Preset risk labels are recomputed from the device state at preview time.",
+        "Store backups safely; files can contain app lists and commands."
+      ],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": "privasi",
+      "section": "Data",
+      "title": "Privacy and local data",
+      "summary": "Without an account, Otozuku data stays on the device.",
+      "body": [
+        "There is no service-role key or server credential in the app.",
+        "Plugin repositories are contacted only when you add/refresh their URL.",
+        "The Supabase backend is optional and not live until the project owner configures it."
+      ],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": "troubleshoot-shizuku",
+      "section": "Pemecahan masalah",
+      "title": "Shizuku suddenly stopped",
+      "summary": "Common causes: reboot, Wireless debugging off, or revoked permission.",
+      "body": [
+        "Restart Shizuku, then check the status on Home.",
+        "Make sure Wireless debugging stays enabled in developer options.",
+        "Boot triggers can be recorded as failed until Shizuku is active again."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "troubleshoot-oem",
+      "section": "Pemecahan masalah",
+      "title": "The OEM rejects a command",
+      "summary": "Android, SELinux, and OEM policy limit the ADB shell.",
+      "body": [
+        "Errors are shown as they are in History; that is not a display bug.",
+        "Try another value or the OEM settings path if available.",
+        "Root-mode Shizuku grants wider access, but also greater risk."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "troubleshoot-plugin",
+      "section": "Pemecahan masalah",
+      "title": "Plugin rejected on install",
+      "summary": "Manifest, ZIP paths, and permissions are strictly validated.",
+      "body": [
+        "manifest.json must be at the ZIP root; absolute paths and .. are rejected.",
+        "Action permissions must be a manifest subset matching the Action type.",
+        "Web UI must be a relative HTML file and the manifest must declare FILES."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "update-signing",
+      "section": "Pemecahan masalah",
+      "title": "Updates and APK signing",
+      "summary": "Current release APKs are debug-signed for sideload/testing.",
+      "body": [
+        "If the signing key changes, uninstalling the old version may be required before updating.",
+        "Back up settings before uninstalling so they can be imported again.",
+        "Download only from the project's official GitHub Releases."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "batas-adb",
+      "section": "Batasan",
+      "title": "ADB vs root limits",
+      "summary": "Some capabilities are not safely available through the regular shell.",
+      "body": [
+        "Full per-app firewall, OEM GPU/thermal control, and FPS overlay are not promised via ADB.",
+        "Features are added only when a safe, reversible path exists.",
+        "No fake buttons: unsupported things are shown as unsupported."
+      ],
+      "tags": [
+        "batasan"
+      ]
+    },
+    {
+      "id": "tema-banner",
+      "section": "Personalisasi",
+      "title": "Themes, banners, and wallpapers",
+      "summary": "Nine bundled themes with previews and original wallpapers.",
+      "body": [
+        "Themes include glass colors, gradients, radius, and a no-blur fallback for Android 11.",
+        "Wallpapers and banners are procedurally generated and GPL-3.0 with the project.",
+        "The light Arctic Frost theme suits daytime use."
+      ],
+      "tags": [
+        "personalisasi"
+      ]
+    },
+    {
+      "id": "supabase-status",
+      "section": "Komunitas",
+      "title": "Library and Supabase status",
+      "summary": "The backend schema exists, but the service is not live.",
+      "body": [
+        "HTTPS JSON repositories are the working no-account Library path.",
+        "The Supabase schema (profiles, plugins, posts, ratings, comments, releases) is in docs/supabase/schema.sql.",
+        "Developer accounts, uploads, ratings, and comments go live only after the owner deploys and tests RLS."
+      ],
+      "tags": [
+        "komunitas"
+      ]
+    },
+    {
+      "id": "kredit-lisensi",
+      "section": "Tentang",
+      "title": "Credits and license",
+      "summary": "Otozuku is made by Fikri and licensed GPL-3.0.",
+      "body": [
+        "Fikri · TikTok @gtfelaina · GitHub Clover-cmd.",
+        "Shizuku is a separate project by RikkaApps; Otozuku is not an official Shizuku app.",
+        "Bundled plugins and assets are original to this project."
+      ],
+      "tags": [
+        "tentang"
+      ]
+    }
+  ]
+}

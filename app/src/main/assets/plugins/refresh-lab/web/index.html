@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh Lab — Otozuku</title>
+<style>
+  :root { --accent: #FBBF24; --accent2: #FB923C; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #FBBF2444, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>Refresh Lab</h1>
+<p class="sub">Atur target refresh rate dan uji waktu frame secara visual di Web UI.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Target 60 Hz</strong> — Hemat baterai untuk panel apa pun.<br><code>settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60</code></li><li><strong>Target 90 Hz</strong> — Seimbang bila panel mendukung.<br><code>settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90</code></li><li><strong>Target 120 Hz</strong> — Mulus bila panel mendukung; lebih boros.<br><code>settings put system peak_refresh_rate 120; settings put system min_refresh_rate 120</code></li><li><strong>Reset refresh rate</strong> — Hapus key; kembali ke perilaku OEM.<br><code>settings delete system peak_refresh_rate; settings delete system min_refresh_rate</code></li></ul></section>
+
+      <section class="card"><h2>Waktu frame</h2>
+      <label>Refresh rate (Hz) <input id="hz" type="number" min="30" max="240" value="120"></label>
+      <button onclick="calc()">Hitung</button><p id="out" class="out"></p>
+      <div class="track"><div id="dot"></div></div>
+      <script>function calc(){var hz=+document.getElementById('hz').value;
+      document.getElementById('out').textContent=hz>0?('Satu frame = '+(1000/hz).toFixed(2)+' ms. Panel/OEM tetap membatasi Hz nyata.'):'Isi Hz.';
+      document.getElementById('dot').style.animationDuration=(240/Math.max(30,hz))+'s';}</script>
+      <style>.track{height:18px;background:#ffffff22;border-radius:999px;overflow:hidden;margin-top:14px}
+      #dot{width:18px;height:18px;border-radius:50%;background:var(--accent);animation:slide 2s linear infinite alternate}
+      @keyframes slide{from{transform:translateX(0)}to{transform:translateX(280px)}}</style></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>SETTINGS</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('Refresh Lab: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "battery-guardian",
+  "name": "Battery Guardian",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Pantau baterai, aktifkan hemat daya, dan hitung estimasi daya tahan secara lokal.",
+  "minOtozukuVersionCode": 5,
+  "category": "Baterai",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SHELL",
+    "SETTINGS",
+    "NOTIFICATIONS"
+  ],
+  "actions": [
+    {
+      "id": "read-battery",
+      "title": "Baca status baterai",
+      "description": "Menjalankan dumpsys battery (hanya membaca).",
+      "type": "SHELL",
+      "value": "dumpsys battery",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "saver-on",
+      "title": "Nyalakan hemat baterai",
+      "description": "Mengatur low_power=1.",
+      "type": "SETTINGS",
+      "value": "settings put global low_power 1",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "saver-off",
+      "title": "Matikan hemat baterai",
+      "description": "Mengatur low_power=0.",
+      "type": "SETTINGS",
+      "value": "settings put global low_power 0",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "remind",
+      "title": "Ingatkan cabut charger",
+      "description": "Notifikasi pengingat 80%.",
+      "type": "NOTIFY",
+      "value": "Baterai cukup: pertimbangkan cabut charger di sekitar 80% untuk pemakaian harian.",
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Snapshot baterai",
+    "Hemat daya",
+    "Estimasi lokal"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

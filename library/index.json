@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "name": "Library Resmi Otozuku",
+  "plugins": [
+    {
+      "id": "app-freezer",
+      "name": "App Freezer Helper",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Lihat aplikasi nonaktif dan siapkan daftar bekukan dengan aman lewat App Manager.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/app-freezer-1.0.0.zip",
+      "sha256": "becc8ba58b74fa7b67df6800e7e2241d7ac9e9be74e431d1301983fe8e660b46",
+      "permissions": [
+        "FILES",
+        "SHELL",
+        "APPS",
+        "NOTIFICATIONS"
+      ],
+      "category": "Aplikasi",
+      "features": [
+        "Daftar nonaktif",
+        "Pengingat observasi",
+        "Web UI"
+      ]
+    },
+    {
+      "id": "automation-recipes",
+      "name": "Automation Recipes",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Resep Saat–Jika–Lakukan siap pakai dan pembuat resep JSON lokal.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/automation-recipes-1.0.0.zip",
+      "sha256": "5dd16f8eabd90a666b461cc8d637627f6ca5c0537dfc137f5c5a375b3496b215",
+      "permissions": [
+        "FILES",
+        "NOTIFICATIONS",
+        "AUTOMATION",
+        "APPS"
+      ],
+      "category": "Otomasi",
+      "features": [
+        "Resep otomasi",
+        "Pembuat JSON",
+        "Web UI"
+      ]
+    },
+    {
+      "id": "battery-guardian",
+      "name": "Battery Guardian",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Pantau baterai, aktifkan hemat daya, dan hitung estimasi daya tahan secara lokal.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/battery-guardian-1.0.0.zip",
+      "sha256": "8dbca2b89c5499880d43d141f37ebbcc94172e20e356ce08f4861716674c0ca4",
+      "permissions": [
+        "FILES",
+        "SHELL",
+        "SETTINGS",
+        "NOTIFICATIONS"
+      ],
+      "category": "Baterai",
+      "features": [
+        "Snapshot baterai",
+        "Hemat daya",
+        "Estimasi lokal"
+      ]
+    },
+    {
+      "id": "dns-switcher",
+      "name": "DNS Switcher",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Ganti Private DNS (DNS over TLS) ke penyedia tepercaya atau kembali otomatis.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/dns-switcher-1.0.0.zip",
+      "sha256": "7725e62298db300a443b204bbbe12eac22d5bda97bee46f9af0021f809ff0076",
+      "permissions": [
+        "FILES",
+        "SETTINGS",
+        "NOTIFICATIONS"
+      ],
+      "category": "Jaringan",
+      "features": [
+        "Private DNS",
+        "Cloudflare",
+        "Google",
+        "Quad9"
+      ]
+    },
+    {
+      "id": "logcat-lens",
+      "name": "Logcat Lens",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Ambil log error/crash dan analisis teks log secara lokal di Web UI.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/logcat-lens-1.0.0.zip",
+      "sha256": "f6ce5ee65d4974c975f9eff3b17d6554d54c7d8473377a4c7d1979d0b465820b",
+      "permissions": [
+        "FILES",
+        "SHELL"
+      ],
+      "category": "Developer",
+      "features": [
+        "Filter log",
+        "Error saja",
+        "Web UI"
+      ]
+    },
+    {
+      "id": "network-pulse",
+      "name": "Network Pulse",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Baca status Wi-Fi, alamat IP, rute, dan Private DNS; kalkulator subnet lokal.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/network-pulse-1.0.0.zip",
+      "sha256": "b030b0f798a08b5d3012bb6bc5939e68053e20efdf29492129e7575202221381",
+      "permissions": [
+        "FILES",
+        "SHELL"
+      ],
+      "category": "Jaringan",
+      "features": [
+        "Status jaringan",
+        "Ping",
+        "Private DNS"
+      ]
+    },
+    {
+      "id": "refresh-lab",
+      "name": "Refresh Lab",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Atur target refresh rate dan uji waktu frame secara visual di Web UI.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/refresh-lab-1.0.0.zip",
+      "sha256": "69c0617b5f332005067381265ab95e9eb222157e2fd02d602cd11a39aad196db",
+      "permissions": [
+        "FILES",
+        "SETTINGS"
+      ],
+      "category": "Tampilan",
+      "features": [
+        "Refresh rate",
+        "Animasi",
+        "Profil layar"
+      ]
+    },
+    {
+      "id": "theme-studio",
+      "name": "Theme Studio",
+      "version": "1.0.0",
+      "author": "Fikri",
+      "description": "Buat palet warna, cek kontras WCAG, dan ekspor tema JSON secara lokal.",
+      "downloadUrl": "https://github.com/Clover-cmd/Otozuku/releases/download/v2.0.0/theme-studio-1.0.0.zip",
+      "sha256": "6dd569e2c4473dbefa4a4644ee3f54fc1d17d6b8362d38aeb68b88650f10663b",
+      "permissions": [
+        "FILES",
+        "NOTIFICATIONS",
+        "APPS"
+      ],
+      "category": "Personalisasi",
+      "features": [
+        "Tema Liquid Glass",
+        "Banner",
+        "Preview"
+      ]
+    }
+  ]
+}

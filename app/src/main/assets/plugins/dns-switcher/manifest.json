@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "dns-switcher",
+  "name": "DNS Switcher",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Ganti Private DNS (DNS over TLS) ke penyedia tepercaya atau kembali otomatis.",
+  "minOtozukuVersionCode": 5,
+  "category": "Jaringan",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SETTINGS",
+    "NOTIFICATIONS"
+  ],
+  "actions": [
+    {
+      "id": "dns-auto",
+      "title": "Private DNS otomatis",
+      "description": "Mode opportunistic bawaan Android.",
+      "type": "SETTINGS",
+      "value": "settings put global private_dns_mode opportunistic",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "dns-cloudflare",
+      "title": "Cloudflare 1.1.1.1",
+      "description": "Hostname one.one.one.one.",
+      "type": "SETTINGS",
+      "value": "settings put global private_dns_mode hostname; settings put global private_dns_specifier one.one.one.one",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "dns-google",
+      "title": "Google DNS",
+      "description": "Hostname dns.google.",
+      "type": "SETTINGS",
+      "value": "settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.google",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "dns-quad9",
+      "title": "Quad9",
+      "description": "Hostname dns.quad9.net.",
+      "type": "SETTINGS",
+      "value": "settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.quad9.net",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "dns-off",
+      "title": "Matikan Private DNS",
+      "description": "Mode off; DNS jaringan biasa.",
+      "type": "SETTINGS",
+      "value": "settings put global private_dns_mode off",
+      "permissions": [
+        "SETTINGS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Private DNS",
+    "Cloudflare",
+    "Google",
+    "Quad9"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

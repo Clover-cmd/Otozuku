@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.clovercmd.otozuku"
         minSdk = 30
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.0"
+        versionCode = 5
+        versionName = "2.0.0"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -61,6 +61,11 @@ dependencies {
     // Official Shizuku API (RikkaApps), latest on Maven Central.
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
+    // Kadb (Apache-2.0): Android 11+ wireless ADB pairing/connect/shell.
+    implementation("com.flyfishxu:kadb:2.2.0")
+    implementation("com.flyfishxu:kadb-mdns:2.2.0")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
     testImplementation("junit:junit:4.13.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

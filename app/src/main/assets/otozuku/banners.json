@@ -1,0 +1,590 @@
+{
+  "schema": 2,
+  "kind": "otozuku-banners",
+  "version": "2.0.0",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "note": "Semua gambar digenerate prosedural dan original untuk Otozuku; ukuran/hash adalah nilai file nyata, bukan padding.",
+  "banners": [
+    {
+      "id": "wallpaper-graphite-circuit",
+      "title": "Graphite Circuit Wallpaper",
+      "subtitle": "Identitas bawaan Otozuku: grafit gelap, jalur sirkuit, dan pendaran lime/cyan.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-graphite-circuit.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 48216,
+      "sha256": "06b834379408bf4983489562195034f092859f2ef0646f4cabd1b4074a2018df",
+      "themeId": "graphite-circuit",
+      "dominantColors": [
+        "#0B0F0E",
+        "#12332B",
+        "#1D4A35",
+        "#B7F34A"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-graphite-circuit",
+      "title": "Preview Graphite Circuit",
+      "subtitle": "Identitas bawaan Otozuku: grafit gelap, jalur sirkuit, dan pendaran lime/cyan.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-graphite-circuit.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 19694,
+      "sha256": "9da06a42c29b815b0d4927cac59331b649f8cdcfb3ed8c7bfd9f1b8ffec8df36",
+      "themeId": "graphite-circuit",
+      "dominantColors": [
+        "#0B0F0E",
+        "#12332B",
+        "#1D4A35",
+        "#B7F34A"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-aurora-glass",
+      "title": "Aurora Glass Wallpaper",
+      "subtitle": "Kaca biru malam dengan aurora teal, indigo, dan magenta lembut.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-aurora-glass.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 44630,
+      "sha256": "d50b266efe111bb8104fa3ec773c480271072d45b1f9ecfa38da697f37b0ca39",
+      "themeId": "aurora-glass",
+      "dominantColors": [
+        "#07131F",
+        "#0B2A4A",
+        "#123B5C",
+        "#5EEAD4"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-aurora-glass",
+      "title": "Preview Aurora Glass",
+      "subtitle": "Kaca biru malam dengan aurora teal, indigo, dan magenta lembut.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-aurora-glass.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 18716,
+      "sha256": "783896cbf985def75c094826373c37f4ac00f6f1003715d46a2476b40b92d591",
+      "themeId": "aurora-glass",
+      "dominantColors": [
+        "#07131F",
+        "#0B2A4A",
+        "#123B5C",
+        "#5EEAD4"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-midnight-violet",
+      "title": "Midnight Violet Wallpaper",
+      "subtitle": "Ungu tengah malam untuk fokus malam dan tampilan premium.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-midnight-violet.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 40954,
+      "sha256": "c3838cc4b4191d62aa37354a8c24099489c26095468692e02b810d82371147c5",
+      "themeId": "midnight-violet",
+      "dominantColors": [
+        "#120A24",
+        "#2A1650",
+        "#3B1D5E",
+        "#A78BFA"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-midnight-violet",
+      "title": "Preview Midnight Violet",
+      "subtitle": "Ungu tengah malam untuk fokus malam dan tampilan premium.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-midnight-violet.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 17972,
+      "sha256": "9e652f29fefe0d748ce4769c38cd796caa8704d9a02b2cc8671fc07f94002b27",
+      "themeId": "midnight-violet",
+      "dominantColors": [
+        "#120A24",
+        "#2A1650",
+        "#3B1D5E",
+        "#A78BFA"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-solar-amber",
+      "title": "Solar Amber Wallpaper",
+      "subtitle": "Amber hangat seperti cahaya senja di atas permukaan gelap.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-solar-amber.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 48704,
+      "sha256": "473a37b2279c9fa8b0a145cff1d2375600cd96b8840e7dc4ed994394ee8a7b80",
+      "themeId": "solar-amber",
+      "dominantColors": [
+        "#1A1206",
+        "#3A2408",
+        "#5C3608",
+        "#FBBF24"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-solar-amber",
+      "title": "Preview Solar Amber",
+      "subtitle": "Amber hangat seperti cahaya senja di atas permukaan gelap.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-solar-amber.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 20118,
+      "sha256": "c43ccd0aec59ccb2302aae8c0fabe867b05967ee1dc7813ec04d75d9d1193d34",
+      "themeId": "solar-amber",
+      "dominantColors": [
+        "#1A1206",
+        "#3A2408",
+        "#5C3608",
+        "#FBBF24"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-ocean-depth",
+      "title": "Ocean Depth Wallpaper",
+      "subtitle": "Biru laut dalam yang tenang dengan aksen cyan terang.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-ocean-depth.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 44116,
+      "sha256": "467075be5c727791372cb50343e03c85a58559dc21bc67f25c2083d663696b49",
+      "themeId": "ocean-depth",
+      "dominantColors": [
+        "#04141D",
+        "#07304A",
+        "#0A4A5E",
+        "#22D3EE"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-ocean-depth",
+      "title": "Preview Ocean Depth",
+      "subtitle": "Biru laut dalam yang tenang dengan aksen cyan terang.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-ocean-depth.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 19588,
+      "sha256": "511e05285039f562a370a8ff6af86698a77d226cc85fa798eddc581c53bf0e36",
+      "themeId": "ocean-depth",
+      "dominantColors": [
+        "#04141D",
+        "#07304A",
+        "#0A4A5E",
+        "#22D3EE"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-sakura-dusk",
+      "title": "Sakura Dusk Wallpaper",
+      "subtitle": "Pink senja yang lembut tanpa mengorbankan kontras teks.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-sakura-dusk.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 40554,
+      "sha256": "326a3470aa34d1bc3db307fdb36a3005bdaae59ac6c2471ef18bf26d8597e651",
+      "themeId": "sakura-dusk",
+      "dominantColors": [
+        "#1D0E18",
+        "#3D1830",
+        "#552040",
+        "#F9A8D4"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-sakura-dusk",
+      "title": "Preview Sakura Dusk",
+      "subtitle": "Pink senja yang lembut tanpa mengorbankan kontras teks.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-sakura-dusk.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 17390,
+      "sha256": "0e3a09da1cbd00b4063f29036e6109854e8fc0300da70b7f7cc4d265e5979366",
+      "themeId": "sakura-dusk",
+      "dominantColors": [
+        "#1D0E18",
+        "#3D1830",
+        "#552040",
+        "#F9A8D4"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-forest-signal",
+      "title": "Forest Signal Wallpaper",
+      "subtitle": "Hijau hutan dan sinyal terang untuk kesan segar dan teknis.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-forest-signal.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 44250,
+      "sha256": "8614b970504fe2b9db8d9ef4f53189976f419e40e67b4f0c6ba67bf74efd8dca",
+      "themeId": "forest-signal",
+      "dominantColors": [
+        "#08150D",
+        "#123524",
+        "#1A4A30",
+        "#4ADE80"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-forest-signal",
+      "title": "Preview Forest Signal",
+      "subtitle": "Hijau hutan dan sinyal terang untuk kesan segar dan teknis.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-forest-signal.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 18802,
+      "sha256": "90ccf9d33ec967f3cd159a10f80d9d545ec418d59db7ad2c9e4f13e1d26cd94e",
+      "themeId": "forest-signal",
+      "dominantColors": [
+        "#08150D",
+        "#123524",
+        "#1A4A30",
+        "#4ADE80"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-crimson-pulse",
+      "title": "Crimson Pulse Wallpaper",
+      "subtitle": "Merah pulse berenergi tinggi untuk mode gaming.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-crimson-pulse.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 42938,
+      "sha256": "030fb843232abf72da2ec3ccdbe96d460c926d885563ab2ac3b390099f8abdf8",
+      "themeId": "crimson-pulse",
+      "dominantColors": [
+        "#1C070B",
+        "#3D0E1C",
+        "#5C1226",
+        "#FB7185"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-crimson-pulse",
+      "title": "Preview Crimson Pulse",
+      "subtitle": "Merah pulse berenergi tinggi untuk mode gaming.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-crimson-pulse.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 18276,
+      "sha256": "442b45d03ff293fe5cef8d889514ffc1e4a1277b8324f993c364a46cd1ebe87f",
+      "themeId": "crimson-pulse",
+      "dominantColors": [
+        "#1C070B",
+        "#3D0E1C",
+        "#5C1226",
+        "#FB7185"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "wallpaper-arctic-frost",
+      "title": "Arctic Frost Wallpaper",
+      "subtitle": "Tema terang bersih dengan kaca es dan aksen biru/teal.",
+      "kind": "wallpaper",
+      "asset": "banners/wallpaper-arctic-frost.webp",
+      "width": 1080,
+      "height": 1920,
+      "format": "webp",
+      "bytes": 43578,
+      "sha256": "5b5488131868a7f035d14d66feeab183fd8770c1b9bc7a03c932ebd9a9711bed",
+      "themeId": "arctic-frost",
+      "dominantColors": [
+        "#EEF4F7",
+        "#DCEBF3",
+        "#C7E3EE",
+        "#0369A1"
+      ],
+      "textSafeArea": "upper-third",
+      "recommendedUse": [
+        "wallpaper",
+        "banner beranda"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "theme-preview-arctic-frost",
+      "title": "Preview Arctic Frost",
+      "subtitle": "Tema terang bersih dengan kaca es dan aksen biru/teal.",
+      "kind": "theme-preview",
+      "asset": "otozuku/previews/theme-arctic-frost.webp",
+      "width": 540,
+      "height": 960,
+      "format": "webp",
+      "bytes": 19684,
+      "sha256": "b83154522dea6a919bf7ca9bca7778170821e5c325e49e69bba9f714267ccfba",
+      "themeId": "arctic-frost",
+      "dominantColors": [
+        "#EEF4F7",
+        "#DCEBF3",
+        "#C7E3EE",
+        "#0369A1"
+      ],
+      "textSafeArea": "none",
+      "recommendedUse": [
+        "preview tema"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "hero-ultimate",
+      "title": "Otozuku Ultimate",
+      "subtitle": "Pusat kontrol Android non-root lewat Shizuku",
+      "kind": "banner",
+      "asset": "banners/hero-ultimate.webp",
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "bytes": 44022,
+      "sha256": "3af789707f2b1776bf1f86587f35556e07c34ab55a8c8dbbf2d2d9201b64ea9d",
+      "themeId": "graphite-circuit",
+      "dominantColors": [
+        "#0B0F0E",
+        "#12332B",
+        "#1D4A35",
+        "#B7F34A"
+      ],
+      "textSafeArea": "left",
+      "recommendedUse": [
+        "banner beranda",
+        "header library"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "plugin-library",
+      "title": "Plugin Library",
+      "subtitle": "Plugin original, izin granular, Web UI terisolasi",
+      "kind": "banner",
+      "asset": "banners/plugin-library.webp",
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "bytes": 41510,
+      "sha256": "49a041afce4e146f37ee06df5c166860ca52fa52d72706f293d7abe73bad4d25",
+      "themeId": "aurora-glass",
+      "dominantColors": [
+        "#07131F",
+        "#0B2A4A",
+        "#123B5C",
+        "#5EEAD4"
+      ],
+      "textSafeArea": "left",
+      "recommendedUse": [
+        "banner beranda",
+        "header library"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    },
+    {
+      "id": "labs-control",
+      "title": "Labs Control",
+      "subtitle": "Tweak transparan dengan preview dan rollback",
+      "kind": "banner",
+      "asset": "banners/labs-control.webp",
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "bytes": 41932,
+      "sha256": "87c5df15fa157c6b411d23aed458e5dccf8921b5a6c8272eb80ccb43b6f62b7b",
+      "themeId": "forest-signal",
+      "dominantColors": [
+        "#08150D",
+        "#123524",
+        "#1A4A30",
+        "#4ADE80"
+      ],
+      "textSafeArea": "left",
+      "recommendedUse": [
+        "banner beranda",
+        "header library"
+      ],
+      "author": "Fikri",
+      "license": "GPL-3.0",
+      "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+      "source": "procedural-original"
+    }
+  ]
+}

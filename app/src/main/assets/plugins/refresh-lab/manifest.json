@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "refresh-lab",
+  "name": "Refresh Lab",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Atur target refresh rate dan uji waktu frame secara visual di Web UI.",
+  "minOtozukuVersionCode": 5,
+  "category": "Tampilan",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SETTINGS"
+  ],
+  "actions": [
+    {
+      "id": "hz-60",
+      "title": "Target 60 Hz",
+      "description": "Hemat baterai untuk panel apa pun.",
+      "type": "SETTINGS",
+      "value": "settings put system peak_refresh_rate 60; settings put system min_refresh_rate 60",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "hz-90",
+      "title": "Target 90 Hz",
+      "description": "Seimbang bila panel mendukung.",
+      "type": "SETTINGS",
+      "value": "settings put system peak_refresh_rate 90; settings put system min_refresh_rate 90",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "hz-120",
+      "title": "Target 120 Hz",
+      "description": "Mulus bila panel mendukung; lebih boros.",
+      "type": "SETTINGS",
+      "value": "settings put system peak_refresh_rate 120; settings put system min_refresh_rate 120",
+      "permissions": [
+        "SETTINGS"
+      ]
+    },
+    {
+      "id": "hz-reset",
+      "title": "Reset refresh rate",
+      "description": "Hapus key; kembali ke perilaku OEM.",
+      "type": "SETTINGS",
+      "value": "settings delete system peak_refresh_rate; settings delete system min_refresh_rate",
+      "permissions": [
+        "SETTINGS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Refresh rate",
+    "Animasi",
+    "Profil layar"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

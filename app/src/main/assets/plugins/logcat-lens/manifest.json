@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "logcat-lens",
+  "name": "Logcat Lens",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Ambil log error/crash dan analisis teks log secara lokal di Web UI.",
+  "minOtozukuVersionCode": 5,
+  "category": "Developer",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "SHELL"
+  ],
+  "actions": [
+    {
+      "id": "log-errors",
+      "title": "Log error terakhir",
+      "description": "logcat -d -t 200 *:E (hanya membaca).",
+      "type": "SHELL",
+      "value": "logcat -d -t 200 *:E",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "log-crash",
+      "title": "Buffer crash",
+      "description": "logcat -d -b crash -t 200 (hanya membaca).",
+      "type": "SHELL",
+      "value": "logcat -d -b crash -t 200",
+      "permissions": [
+        "SHELL"
+      ]
+    },
+    {
+      "id": "log-recent",
+      "title": "Log terbaru",
+      "description": "logcat -d -t 100 (hanya membaca).",
+      "type": "SHELL",
+      "value": "logcat -d -t 100",
+      "permissions": [
+        "SHELL"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Filter log",
+    "Error saja",
+    "Web UI"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

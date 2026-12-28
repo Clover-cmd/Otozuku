@@ -1,0 +1,443 @@
+{
+  "schema": 2,
+  "kind": "otozuku-themes",
+  "version": "2.0.0",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "defaultThemeId": "graphite-circuit",
+  "themes": [
+    {
+      "id": "graphite-circuit",
+      "name": "Graphite Circuit",
+      "mode": "dark",
+      "description": {
+        "id": "Identitas bawaan Otozuku: grafit gelap, jalur sirkuit, dan pendaran lime/cyan.",
+        "en": "Otozuku's default identity: dark graphite, circuit traces, and a lime/cyan glow."
+      },
+      "colors": {
+        "background": "#0B0F0E",
+        "surface": "#151C1A",
+        "surfaceVariant": "#12332B",
+        "primary": "#B7F34A",
+        "onPrimary": "#0B1208",
+        "secondary": "#39D5C0",
+        "tertiary": "#7DD3FC",
+        "error": "#F87171",
+        "textPrimary": "#F2F7F2",
+        "textSecondary": "#9DB0A8",
+        "outline": "#39D5C0",
+        "glass": "#151C1A",
+        "glassBorder": "#B7F34A",
+        "glow": "#B7F34A"
+      },
+      "gradient": [
+        "#0B0F0E",
+        "#12332B",
+        "#1D4A35"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-graphite-circuit.webp",
+      "previewAsset": "otozuku/previews/theme-graphite-circuit.webp",
+      "tags": [
+        "default",
+        "glass",
+        "gaming"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#151C1A",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "aurora-glass",
+      "name": "Aurora Glass",
+      "mode": "dark",
+      "description": {
+        "id": "Kaca biru malam dengan aurora teal, indigo, dan magenta lembut.",
+        "en": "Night-blue glass with teal, indigo, and soft magenta aurora light."
+      },
+      "colors": {
+        "background": "#07131F",
+        "surface": "#0E2233",
+        "surfaceVariant": "#0B2A4A",
+        "primary": "#5EEAD4",
+        "onPrimary": "#0B1208",
+        "secondary": "#818CF8",
+        "tertiary": "#F0ABFC",
+        "error": "#F87171",
+        "textPrimary": "#EFFBFF",
+        "textSecondary": "#9AB6C9",
+        "outline": "#818CF8",
+        "glass": "#0E2233",
+        "glassBorder": "#5EEAD4",
+        "glow": "#5EEAD4"
+      },
+      "gradient": [
+        "#07131F",
+        "#0B2A4A",
+        "#123B5C"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-aurora-glass.webp",
+      "previewAsset": "otozuku/previews/theme-aurora-glass.webp",
+      "tags": [
+        "glass",
+        "calm",
+        "night"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#0E2233",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "midnight-violet",
+      "name": "Midnight Violet",
+      "mode": "dark",
+      "description": {
+        "id": "Ungu tengah malam untuk fokus malam dan tampilan premium.",
+        "en": "Midnight violet for late-night focus and a premium look."
+      },
+      "colors": {
+        "background": "#120A24",
+        "surface": "#1E1438",
+        "surfaceVariant": "#2A1650",
+        "primary": "#A78BFA",
+        "onPrimary": "#0B1208",
+        "secondary": "#F472B6",
+        "tertiary": "#38BDF8",
+        "error": "#F87171",
+        "textPrimary": "#F5F0FF",
+        "textSecondary": "#B4A8D6",
+        "outline": "#F472B6",
+        "glass": "#1E1438",
+        "glassBorder": "#A78BFA",
+        "glow": "#A78BFA"
+      },
+      "gradient": [
+        "#120A24",
+        "#2A1650",
+        "#3B1D5E"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-midnight-violet.webp",
+      "previewAsset": "otozuku/previews/theme-midnight-violet.webp",
+      "tags": [
+        "night",
+        "focus",
+        "premium"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#1E1438",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "solar-amber",
+      "name": "Solar Amber",
+      "mode": "dark",
+      "description": {
+        "id": "Amber hangat seperti cahaya senja di atas permukaan gelap.",
+        "en": "Warm amber like sunset light over a dark surface."
+      },
+      "colors": {
+        "background": "#1A1206",
+        "surface": "#2A1D0B",
+        "surfaceVariant": "#3A2408",
+        "primary": "#FBBF24",
+        "onPrimary": "#0B1208",
+        "secondary": "#FB923C",
+        "tertiary": "#FDE68A",
+        "error": "#F87171",
+        "textPrimary": "#FFF7E6",
+        "textSecondary": "#C9B18C",
+        "outline": "#FB923C",
+        "glass": "#2A1D0B",
+        "glassBorder": "#FBBF24",
+        "glow": "#FBBF24"
+      },
+      "gradient": [
+        "#1A1206",
+        "#3A2408",
+        "#5C3608"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-solar-amber.webp",
+      "previewAsset": "otozuku/previews/theme-solar-amber.webp",
+      "tags": [
+        "warm",
+        "sunset",
+        "contrast"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#2A1D0B",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "ocean-depth",
+      "name": "Ocean Depth",
+      "mode": "dark",
+      "description": {
+        "id": "Biru laut dalam yang tenang dengan aksen cyan terang.",
+        "en": "Calm deep-ocean blue with bright cyan accents."
+      },
+      "colors": {
+        "background": "#04141D",
+        "surface": "#0A2433",
+        "surfaceVariant": "#07304A",
+        "primary": "#22D3EE",
+        "onPrimary": "#0B1208",
+        "secondary": "#2DD4BF",
+        "tertiary": "#60A5FA",
+        "error": "#F87171",
+        "textPrimary": "#ECFEFF",
+        "textSecondary": "#93B8C9",
+        "outline": "#2DD4BF",
+        "glass": "#0A2433",
+        "glassBorder": "#22D3EE",
+        "glow": "#22D3EE"
+      },
+      "gradient": [
+        "#04141D",
+        "#07304A",
+        "#0A4A5E"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-ocean-depth.webp",
+      "previewAsset": "otozuku/previews/theme-ocean-depth.webp",
+      "tags": [
+        "calm",
+        "blue",
+        "glass"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#0A2433",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "sakura-dusk",
+      "name": "Sakura Dusk",
+      "mode": "dark",
+      "description": {
+        "id": "Pink senja yang lembut tanpa mengorbankan kontras teks.",
+        "en": "Soft dusk pink that keeps text contrast readable."
+      },
+      "colors": {
+        "background": "#1D0E18",
+        "surface": "#2E1828",
+        "surfaceVariant": "#3D1830",
+        "primary": "#F9A8D4",
+        "onPrimary": "#0B1208",
+        "secondary": "#FDA4AF",
+        "tertiary": "#C4B5FD",
+        "error": "#F87171",
+        "textPrimary": "#FFF1F7",
+        "textSecondary": "#CBA9BC",
+        "outline": "#FDA4AF",
+        "glass": "#2E1828",
+        "glassBorder": "#F9A8D4",
+        "glow": "#F9A8D4"
+      },
+      "gradient": [
+        "#1D0E18",
+        "#3D1830",
+        "#552040"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-sakura-dusk.webp",
+      "previewAsset": "otozuku/previews/theme-sakura-dusk.webp",
+      "tags": [
+        "soft",
+        "pink",
+        "evening"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#2E1828",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "forest-signal",
+      "name": "Forest Signal",
+      "mode": "dark",
+      "description": {
+        "id": "Hijau hutan dan sinyal terang untuk kesan segar dan teknis.",
+        "en": "Forest green with a bright signal accent, fresh and technical."
+      },
+      "colors": {
+        "background": "#08150D",
+        "surface": "#10241A",
+        "surfaceVariant": "#123524",
+        "primary": "#4ADE80",
+        "onPrimary": "#0B1208",
+        "secondary": "#A3E635",
+        "tertiary": "#5EEAD4",
+        "error": "#F87171",
+        "textPrimary": "#F0FDF4",
+        "textSecondary": "#9CC3A8",
+        "outline": "#A3E635",
+        "glass": "#10241A",
+        "glassBorder": "#4ADE80",
+        "glow": "#4ADE80"
+      },
+      "gradient": [
+        "#08150D",
+        "#123524",
+        "#1A4A30"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-forest-signal.webp",
+      "previewAsset": "otozuku/previews/theme-forest-signal.webp",
+      "tags": [
+        "green",
+        "fresh",
+        "technical"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#10241A",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "crimson-pulse",
+      "name": "Crimson Pulse",
+      "mode": "dark",
+      "description": {
+        "id": "Merah pulse berenergi tinggi untuk mode gaming.",
+        "en": "High-energy crimson pulse for gaming mode."
+      },
+      "colors": {
+        "background": "#1C070B",
+        "surface": "#2E0F16",
+        "surfaceVariant": "#3D0E1C",
+        "primary": "#FB7185",
+        "onPrimary": "#0B1208",
+        "secondary": "#F43F5E",
+        "tertiary": "#FBBF24",
+        "error": "#F87171",
+        "textPrimary": "#FFF1F2",
+        "textSecondary": "#D3A3AD",
+        "outline": "#F43F5E",
+        "glass": "#2E0F16",
+        "glassBorder": "#FB7185",
+        "glow": "#FB7185"
+      },
+      "gradient": [
+        "#1C070B",
+        "#3D0E1C",
+        "#5C1226"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 18,
+      "glassAlpha": 0.82,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-crimson-pulse.webp",
+      "previewAsset": "otozuku/previews/theme-crimson-pulse.webp",
+      "tags": [
+        "gaming",
+        "red",
+        "energy"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#2E0F16",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "arctic-frost",
+      "name": "Arctic Frost",
+      "mode": "light",
+      "description": {
+        "id": "Tema terang bersih dengan kaca es dan aksen biru/teal.",
+        "en": "A clean light theme with frosted glass and blue/teal accents."
+      },
+      "colors": {
+        "background": "#EEF4F7",
+        "surface": "#FFFFFF",
+        "surfaceVariant": "#DCEBF3",
+        "primary": "#0369A1",
+        "onPrimary": "#FFFFFF",
+        "secondary": "#0D9488",
+        "tertiary": "#7C3AED",
+        "error": "#B91C1C",
+        "textPrimary": "#10222E",
+        "textSecondary": "#526B7A",
+        "outline": "#0D9488",
+        "glass": "#FFFFFF",
+        "glassBorder": "#0369A1",
+        "glow": "#0369A1"
+      },
+      "gradient": [
+        "#EEF4F7",
+        "#DCEBF3",
+        "#C7E3EE"
+      ],
+      "cornerRadiusDp": 24,
+      "glassBlurDp": 14,
+      "glassAlpha": 0.9,
+      "density": "comfortable",
+      "bannerAsset": "banners/wallpaper-arctic-frost.webp",
+      "previewAsset": "otozuku/previews/theme-arctic-frost.webp",
+      "tags": [
+        "light",
+        "clean",
+        "day"
+      ],
+      "accessibility": {
+        "textOnBackground": "high-contrast pair chosen for body text",
+        "reducedTransparencyFallback": "#FFFFFF",
+        "note": "Bila blur tidak tersedia (Android 11), permukaan memakai alpha tinggi agar teks tetap terbaca."
+      },
+      "author": "Fikri",
+      "license": "GPL-3.0"
+    }
+  ]
+}

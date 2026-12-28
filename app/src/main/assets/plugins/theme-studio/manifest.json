@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "theme-studio",
+  "name": "Theme Studio",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "Fikri",
+  "description": "Buat palet warna, cek kontras WCAG, dan ekspor tema JSON secara lokal.",
+  "minOtozukuVersionCode": 5,
+  "category": "Personalisasi",
+  "license": "GPL-3.0",
+  "icon": "icon.svg",
+  "banner": "banner.svg",
+  "homepage": "https://github.com/Clover-cmd/Otozuku",
+  "permissions": [
+    "FILES",
+    "NOTIFICATIONS",
+    "APPS"
+  ],
+  "actions": [
+    {
+      "id": "open-settings",
+      "title": "Buka Pengaturan tampilan",
+      "description": "Membuka aplikasi Pengaturan sistem.",
+      "type": "OPEN_APP",
+      "value": "com.android.settings",
+      "permissions": [
+        "APPS"
+      ]
+    },
+    {
+      "id": "notify-saved",
+      "title": "Tandai tema siap",
+      "description": "Notifikasi bahwa palet siap diterapkan manual.",
+      "type": "NOTIFY",
+      "value": "Palet tema siap. Terapkan dari menu Personalisasi Otozuku.",
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    }
+  ],
+  "webUi": "web/index.html",
+  "features": [
+    "Tema Liquid Glass",
+    "Banner",
+    "Preview"
+  ],
+  "changelog": "Rilis bawaan Otozuku v2.0.0."
+}

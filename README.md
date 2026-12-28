@@ -1,11 +1,13 @@
 # Otozuku
 
-**Android bergerak sendiri, lewat Shizuku.**
+**Android bergerak sendiri, lewat Shizuku atau ADB nirkabel.**
 
-Otozuku adalah aplikasi otomasi Android open source berbasis
-[Shizuku](https://shizuku.rikka.app/). Buat rangkaian **Saat–Jika–Lakukan**
-untuk mengubah pengaturan sistem, membekukan aplikasi, mengaktifkan profil,
-dan menjalankan aksi perangkat tanpa root.
+![Otozuku v2.0](docs/assets/otozuku-v2-preview.png)
+
+Otozuku adalah pusat kendali Android open source berbasis
+[Shizuku](https://shizuku.rikka.app/) dan ADB nirkabel mandiri. Kelola
+plugin, tweak Labs, aplikasi, otomasi **Saat–Jika–Lakukan**, diagnostik,
+terminal, Library, dan tema tanpa root.
 
 Dibuat oleh **Fikri** — TikTok [@gtfelaina](https://www.tiktok.com/@gtfelaina) ·
 GitHub [Clover-cmd](https://github.com/Clover-cmd)
@@ -23,9 +25,57 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 ## Syarat
 
 - Android 11 atau lebih baru.
-- [Shizuku](https://shizuku.rikka.app/download/) terpasang dan layanannya
-  berjalan (Wireless debugging, ADB, atau root).
-- Izin Shizuku diberikan ke Otozuku.
+- Salah satu jalur akses: [Shizuku](https://shizuku.rikka.app/download/)
+  berjalan dan memberi izin, atau Wireless Debugging aktif untuk pairing
+  ADB nirkabel langsung dari Otozuku.
+
+## v2.0 — pembangunan ulang besar
+
+v1.0 terasa terlalu dangkal untuk label Ultimate. v2.0 memperdalam produk
+secara nyata, bukan menggelembungkan APK dengan padding:
+
+- **Onboarding + Pusat Akses** — kompatibilitas, izin, pilihan Shizuku atau
+  ADB nirkabel, diagnosis Shizuku, deteksi Wireless Debugging, penemuan
+  endpoint mDNS, pairing kode 6 digit, input kode lewat notifikasi,
+  koneksi TLS, UID/uptime, putus/mulai ulang/hapus identitas, deteksi root
+  baca-saja, dan audit log yang dapat dicari.
+- **ADB nirkabel nyata** — memakai [Kadb](https://github.com/flyfishxu/Kadb)
+  (Apache-2.0) untuk pairing SPAKE2/TLS dan shell Android 11+. Identitas
+  host disimpan privat. Semua alat shell Otozuku dapat berjalan lewat
+  Shizuku atau koneksi ADB nirkabel aktif.
+- **Beranda dan Labs lebih dalam** — dashboard kesehatan, banner preset,
+  profil Gaming/Harian/Hemat Daya/Streaming/Kamera/Belajar/Tidur, 14
+  kategori Labs, tweak reversibel dengan nilai terbaca/risiko/perintah/
+  reset/rollback, katalog preset dan database tweak dalam APK.
+- **Plugin Manager + Studio** — galeri banner, pencarian/filter/sortir,
+  preview fitur/izin/risiko/hash, swipe install/update, log instalasi,
+  Action/Web UI/Update/Hapus, izin granular default-deny, urutan, data/log
+  plugin, jadwal, backup/ekspor, rollback versi sebelumnya, template,
+  validator, dan packager ZIP.
+- **8 plugin bawaan** — Battery Guardian, DNS Switcher, Refresh Lab,
+  App Freezer Helper, Logcat Lens, Network Pulse, Theme Studio, dan
+  Automation Recipes. Masing-masing memiliki manifest, ikon/banner, Action,
+  Web UI, dan README.
+- **Library + Developer Console** — katalog plugin/preset/tema, favorit,
+  repository resmi GitHub dengan ZIP plugin dan SHA-256, repository kustom,
+  cache/fondasi offline, konsol developer lokal, draf metadata, dan klien
+  Supabase-ready untuk akun/profil/plugin/postingan. Backend live memerlukan
+  project Supabase pemilik; schema/RLS/storage ada di
+  [`docs/SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md).
+- **Apps, otomasi, alat** — App Manager multi-select/batch, detail,
+  Permission/AppOps, analisis tracker/izin/storage, debloat/restore,
+  ekstraksi APK/split; otomasi plugin/profil/tweak/script; diagnostik,
+  grafik, logcat, terminal, script, file editor, benchmark, screenshot/
+  screen record, input Developer, widget, dan Quick Settings tile.
+- **Tema dan aset original** — Graphite, Mocha, Sakura, Lavender, Zamrud,
+  Ocean, Sunset, Mono, Dynamic, mode terang/gelap, blur, kelengkungan,
+  navigasi samping, banner/wallpaper dan preview tema dalam APK, bantuan
+  Indonesia/Inggris, katalog offline, database debloat, dan contoh script.
+
+Matriks gap terhadap aplikasi referensi ada di
+[`docs/GAP_MATRIX.md`](docs/GAP_MATRIX.md). Supabase live, rating/komentar,
+firewall penuh, kontrol GPU/thermal OEM, dan FPS overlay tidak diklaim
+tanpa backend/dukungan nyata.
 
 ## v1.0 Ultimate
 
@@ -181,7 +231,7 @@ APK debug ada di `app/build/outputs/apk/debug/`.
 
 ## Teknologi
 
-Kotlin, Jetpack Compose, Material 3, Room, Shizuku API resmi
+Kotlin, Jetpack Compose, Material 3, Room, Kadb, Shizuku API resmi
 (`dev.rikka.shizuku` 13.1.5) dengan UserService untuk eksekusi shell
 terprivilege. Package ID: `io.github.clovercmd.otozuku`.
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Switcher — Otozuku</title>
+<style>
+  :root { --accent: #22D3EE; --accent2: #818CF8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #22D3EE44, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>DNS Switcher</h1>
+<p class="sub">Ganti Private DNS (DNS over TLS) ke penyedia tepercaya atau kembali otomatis.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Private DNS otomatis</strong> — Mode opportunistic bawaan Android.<br><code>settings put global private_dns_mode opportunistic</code></li><li><strong>Cloudflare 1.1.1.1</strong> — Hostname one.one.one.one.<br><code>settings put global private_dns_mode hostname; settings put global private_dns_specifier one.one.one.one</code></li><li><strong>Google DNS</strong> — Hostname dns.google.<br><code>settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.google</code></li><li><strong>Quad9</strong> — Hostname dns.quad9.net.<br><code>settings put global private_dns_mode hostname; settings put global private_dns_specifier dns.quad9.net</code></li><li><strong>Matikan Private DNS</strong> — Mode off; DNS jaringan biasa.<br><code>settings put global private_dns_mode off</code></li></ul></section>
+
+      <section class="card"><h2>Periksa hostname</h2>
+      <label>Hostname DNS over TLS <input id="host" type="text" value="one.one.one.one"></label>
+      <button onclick="check()">Periksa format</button><p id="out" class="out"></p>
+      <script>function check(){var h=document.getElementById('host').value.trim();
+      var ok=/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i.test(h);
+      document.getElementById('out').textContent=ok?('Format valid. Perintah: settings put global private_dns_mode hostname; settings put global private_dns_specifier '+h):'Format hostname tidak valid.';}</script></section>
+      <section class="card"><h2>Catatan jujur</h2><p>Web UI terisolasi tidak dapat menguji latensi DNS. Private DNS mengenkripsi query DNS, bukan seluruh lalu lintas seperti VPN. Di Wi-Fi publik, kembali ke Otomatis bila portal login tidak muncul.</p></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>SETTINGS</code></li><li><code>NOTIFICATIONS</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('DNS Switcher: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>

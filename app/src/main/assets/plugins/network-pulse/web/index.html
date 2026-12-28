@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Pulse — Otozuku</title>
+<style>
+  :root { --accent: #2DD4BF; --accent2: #60A5FA; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #2DD4BF44, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>Network Pulse</h1>
+<p class="sub">Baca status Wi-Fi, alamat IP, rute, dan Private DNS; kalkulator subnet lokal.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Status Wi-Fi</strong> — cmd wifi status (hanya membaca).<br><code>cmd wifi status</code></li><li><strong>Alamat dan rute IP</strong> — ip addr; ip route (hanya membaca).<br><code>ip addr; ip route</code></li><li><strong>Baca Private DNS</strong> — Membaca mode dan hostname Private DNS.<br><code>settings get global private_dns_mode; settings get global private_dns_specifier</code></li></ul></section>
+
+      <section class="card"><h2>Kalkulator subnet IPv4</h2>
+      <label>Alamat IP <input id="ip" type="text" value="192.168.1.10"></label>
+      <label>Prefix / <input id="prefix" type="number" min="0" max="32" value="24"></label>
+      <button onclick="calc()">Hitung</button><p id="out" class="out"></p>
+      <script>function calc(){var p=document.getElementById('ip').value.trim().split('.').map(Number),n=+document.getElementById('prefix').value;
+      if(p.length!==4||p.some(function(x){return isNaN(x)||x<0||x>255;})||n<0||n>32){document.getElementById('out').textContent='IP/prefix tidak valid.';return;}
+      var ip=((p[0]<<24)|(p[1]<<16)|(p[2]<<8)|p[3])>>>0,mask=n===0?0:(0xffffffff<<(32-n))>>>0,net=(ip&mask)>>>0,bc=(net|(~mask>>>0))>>>0;
+      function f(x){return [(x>>>24)&255,(x>>>16)&255,(x>>>8)&255,x&255].join('.');}
+      document.getElementById('out').textContent='Network '+f(net)+'/'+n+' · Broadcast '+f(bc)+' · Host: '+(n>=31?Math.pow(2,32-n):Math.pow(2,32-n)-2);}</script></section>
+      <section class="card"><h2>Catatan</h2><p>Web UI terisolasi tidak melakukan ping. Gunakan Action baca status untuk data jaringan nyata dari shell.</p></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>SHELL</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('Network Pulse: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>

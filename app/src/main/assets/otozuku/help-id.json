@@ -1,0 +1,433 @@
+{
+  "schema": 2,
+  "kind": "otozuku-help",
+  "version": "2.0.0",
+  "locale": "id",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "sections": [
+    {
+      "title": "Mulai",
+      "articleIds": [
+        "mulai-shizuku",
+        "mode-pengguna"
+      ]
+    },
+    {
+      "title": "Otomasi",
+      "articleIds": [
+        "otomasi-dasar"
+      ]
+    },
+    {
+      "title": "Labs",
+      "articleIds": [
+        "profil-labs",
+        "refresh-rate",
+        "private-dns"
+      ]
+    },
+    {
+      "title": "Aplikasi",
+      "articleIds": [
+        "debloat-aman",
+        "pulihkan-aplikasi"
+      ]
+    },
+    {
+      "title": "Plugin",
+      "articleIds": [
+        "plugin-instal",
+        "plugin-izin",
+        "plugin-repository"
+      ]
+    },
+    {
+      "title": "Alat",
+      "articleIds": [
+        "terminal-aman",
+        "logcat",
+        "permission-appops"
+      ]
+    },
+    {
+      "title": "Data",
+      "articleIds": [
+        "backup-restore",
+        "privasi"
+      ]
+    },
+    {
+      "title": "Pemecahan masalah",
+      "articleIds": [
+        "troubleshoot-shizuku",
+        "troubleshoot-oem",
+        "troubleshoot-plugin",
+        "update-signing"
+      ]
+    },
+    {
+      "title": "Batasan",
+      "articleIds": [
+        "batas-adb"
+      ]
+    },
+    {
+      "title": "Personalisasi",
+      "articleIds": [
+        "tema-banner"
+      ]
+    },
+    {
+      "title": "Komunitas",
+      "articleIds": [
+        "supabase-status"
+      ]
+    },
+    {
+      "title": "Tentang",
+      "articleIds": [
+        "kredit-lisensi"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "mulai-shizuku",
+      "section": "Mulai",
+      "title": "Menyiapkan Shizuku",
+      "summary": "Otozuku butuh Shizuku berjalan dan izin diberikan.",
+      "body": [
+        "Pasang Shizuku, jalankan lewat Wireless debugging/ADB/root, lalu berikan izin ke Otozuku.",
+        "Mode ADB adalah identitas shell (UID 2000), bukan root penuh; OEM tetap dapat menolak sebagian aksi.",
+        "Setelah reboot, Shizuku non-root biasanya harus dimulai ulang manual."
+      ],
+      "tags": [
+        "mulai"
+      ]
+    },
+    {
+      "id": "mode-pengguna",
+      "section": "Mulai",
+      "title": "Mode Pemula sampai Developer",
+      "summary": "Mode mengatur seberapa banyak alat berisiko ditampilkan.",
+      "body": [
+        "Pemula: aksi aman dan penjelasan sederhana.",
+        "Lanjutan: tweak dan App Manager dengan konfirmasi.",
+        "Developer: terminal, logcat, dan plugin shell.",
+        "Gaming: profil performa mudah dijangkau."
+      ],
+      "tags": [
+        "mulai"
+      ]
+    },
+    {
+      "id": "otomasi-dasar",
+      "section": "Otomasi",
+      "title": "Rangkaian Saat–Jika–Lakukan",
+      "summary": "Aturan otomatis dari pemicu, kondisi, dan aksi.",
+      "body": [
+        "Contoh: saat baterai 20% dan tidak charging, jalankan profil Hemat Daya.",
+        "Variabel {battery}, {charging}, {wifi}, dan {time} dapat dipakai di teks aksi.",
+        "Setiap eksekusi tercatat di Jejak, termasuk kegagalan OEM apa adanya."
+      ],
+      "tags": [
+        "otomasi"
+      ]
+    },
+    {
+      "id": "profil-labs",
+      "section": "Labs",
+      "title": "Profil Labs dan rollback",
+      "summary": "Profil menerapkan beberapa tweak sekaligus dengan pratinjau.",
+      "body": [
+        "Periksa daftar perintah sebelum menerapkan profil.",
+        "Rollback menjalankan perintah reset dalam urutan terbalik.",
+        "Nilai yang ditolak OEM ditampilkan sebagai error, bukan dianggap berhasil."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "refresh-rate",
+      "section": "Labs",
+      "title": "Refresh rate tidak berubah?",
+      "summary": "Panel dan OEM membatasi refresh rate nyata.",
+      "body": [
+        "Nilai di atas kemampuan panel tidak menambah Hz nyata.",
+        "Sebagian OEM mengabaikan peak_refresh_rate/min_refresh_rate.",
+        "Periksa indikator refresh rate di opsi pengembang/OEM untuk nilai nyata."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "private-dns",
+      "section": "Labs",
+      "title": "Private DNS dan Wi-Fi publik",
+      "summary": "Hostname DNS over TLS yang salah membuat jaringan tampak mati.",
+      "body": [
+        "Gunakan hostname yang mendukung DNS over TLS, misalnya one.one.one.one atau dns.google.",
+        "Di Wi-Fi publik dengan captive portal, kembalikan ke Otomatis dulu.",
+        "Private DNS mengenkripsi query DNS, bukan seluruh lalu lintas seperti VPN."
+      ],
+      "tags": [
+        "labs"
+      ]
+    },
+    {
+      "id": "debloat-aman",
+      "section": "Aplikasi",
+      "title": "Debloat dengan aman",
+      "summary": "Bekukan dulu, amati, baru uninstall bila perlu.",
+      "body": [
+        "Label Aman hanya untuk aplikasi konsumen/preload opsional dari database kurasi.",
+        "Jangan hapus launcher/keyboard/telepon/SMS/browser yang sedang menjadi bawaan.",
+        "Restore point dibuat sebelum batch; data yang sudah terhapus tidak kembali."
+      ],
+      "tags": [
+        "aplikasi"
+      ]
+    },
+    {
+      "id": "pulihkan-aplikasi",
+      "section": "Aplikasi",
+      "title": "Memulihkan aplikasi",
+      "summary": "Aplikasi sistem yang ter-uninstall untuk user ini umumnya dapat dipulihkan.",
+      "body": [
+        "Gunakan restore point di tab Aplikasi.",
+        "Lewat ADB: adb shell cmd package install-existing <package>.",
+        "Untuk aplikasi yang dibekukan: adb shell pm enable <package>."
+      ],
+      "tags": [
+        "aplikasi"
+      ]
+    },
+    {
+      "id": "plugin-instal",
+      "section": "Plugin",
+      "title": "Memasang plugin ZIP",
+      "summary": "Plugin original dengan manifest tervalidasi dan hash SHA-256.",
+      "body": [
+        "Periksa metadata, izin, risiko, hash, dan setiap Action sebelum instalasi.",
+        "Semua izin default ditolak; berikan satu per satu setelah plugin terpasang.",
+        "Plugin shell setara perintah yang kamu jalankan sendiri; audit isinya."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "plugin-izin",
+      "section": "Plugin",
+      "title": "Izin plugin granular",
+      "summary": "SHELL, APPS, FILES, NETWORK, NOTIFICATIONS, SETTINGS, AUTOMATION.",
+      "body": [
+        "Izin Action harus merupakan subset izin manifest.",
+        "Web UI wajib FILES dan berjalan terisolasi tanpa akses shell langsung.",
+        "Cabut izin atau nonaktifkan plugin kapan saja; eksekusi tercatat di Jejak."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "plugin-repository",
+      "section": "Plugin",
+      "title": "Repository katalog JSON",
+      "summary": "Indeks publik HTTPS dengan verifikasi SHA-256.",
+      "body": [
+        "Otozuku mengunduh ZIP, memverifikasi hash, memeriksa manifest, lalu menampilkan pratinjau.",
+        "Repository JSON tidak membutuhkan akun dan dapat dihosting komunitas.",
+        "Marketplace terpusat dengan akun/rating/komentar belum live; lihat status di GAP_MATRIX."
+      ],
+      "tags": [
+        "plugin"
+      ]
+    },
+    {
+      "id": "terminal-aman",
+      "section": "Alat",
+      "title": "Terminal dan perintah destruktif",
+      "summary": "Perintah berbahaya tertentu diblokir; sisanya ditampilkan sebelum jalan.",
+      "body": [
+        "rm -rf /, mkfs, dd ke /dev, chmod -R 777 /, dan setenforce 0 diblokir.",
+        "Perintah seperti pm uninstall dan settings put berlabel hati-hati.",
+        "Jangan tempel perintah dari internet yang tidak kamu pahami."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "logcat",
+      "section": "Alat",
+      "title": "Membaca logcat",
+      "summary": "Log membantu menemukan crash dan error aplikasi.",
+      "body": [
+        "Mulai dari log error terakhir, lalu buffer crash bila tersedia.",
+        "Log dapat berisi nama package dan data sensitif; saring sebelum membagikan.",
+        "Plugin Logcat Lens membantu menghitung level log dan menemukan FATAL secara lokal."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "permission-appops",
+      "section": "Alat",
+      "title": "Permission dan AppOps",
+      "summary": "Kontrol izin runtime dan operasi aplikasi.",
+      "body": [
+        "AppOps dapat membatasi latar belakang, notifikasi, kamera, dan lokasi.",
+        "Mode ignore/deny dapat membuat aplikasi berperilaku aneh; catat perubahanmu.",
+        "Kembalikan ke default bila aplikasi bermasalah."
+      ],
+      "tags": [
+        "alat"
+      ]
+    },
+    {
+      "id": "backup-restore",
+      "section": "Data",
+      "title": "Backup dan impor pengaturan",
+      "summary": "Ekspor/impor JSON untuk pengaturan dan preset.",
+      "body": [
+        "Impor divalidasi dan tidak langsung mengeksekusi apa pun.",
+        "Label risiko preset dihitung ulang dari kondisi perangkat saat pratinjau.",
+        "Simpan backup di tempat aman; file dapat berisi daftar aplikasi dan perintah."
+      ],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": "privasi",
+      "section": "Data",
+      "title": "Privasi dan data lokal",
+      "summary": "Tanpa akun, data Otozuku tersimpan lokal di perangkat.",
+      "body": [
+        "Tidak ada service-role key atau kredensial server di aplikasi.",
+        "Repository plugin hanya dihubungi saat kamu menambahkan/menyegarkan URL-nya.",
+        "Backend Supabase bersifat opsional dan belum live sampai dikonfigurasi pemilik proyek."
+      ],
+      "tags": [
+        "data"
+      ]
+    },
+    {
+      "id": "troubleshoot-shizuku",
+      "section": "Pemecahan masalah",
+      "title": "Shizuku tiba-tiba mati",
+      "summary": "Penyebab umum: reboot, Wireless debugging mati, atau izin dicabut.",
+      "body": [
+        "Jalankan ulang Shizuku, lalu periksa status di Beranda.",
+        "Pastikan Wireless debugging tetap aktif di opsi pengembang.",
+        "Pemicu booting dapat tercatat gagal sampai Shizuku aktif lagi."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "troubleshoot-oem",
+      "section": "Pemecahan masalah",
+      "title": "OEM menolak perintah",
+      "summary": "Android, SELinux, dan kebijakan OEM membatasi shell ADB.",
+      "body": [
+        "Error ditampilkan apa adanya di Jejak; itu bukan bug tampilan.",
+        "Coba nilai lain atau jalur pengaturan OEM bila tersedia.",
+        "Mode root Shizuku memberi akses lebih luas, tetapi risikonya juga lebih besar."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "troubleshoot-plugin",
+      "section": "Pemecahan masalah",
+      "title": "Plugin ditolak saat instalasi",
+      "summary": "Manifest, path ZIP, dan izin divalidasi ketat.",
+      "body": [
+        "manifest.json harus di akar ZIP; path absolut dan .. ditolak.",
+        "Izin Action harus subset izin manifest dan sesuai tipe Action.",
+        "Web UI harus file HTML relatif dan manifest wajib izin FILES."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "update-signing",
+      "section": "Pemecahan masalah",
+      "title": "Update dan signing APK",
+      "summary": "APK rilis saat ini debug-signed untuk sideload/testing.",
+      "body": [
+        "Bila signing key berubah, uninstall versi lama mungkin diperlukan sebelum update.",
+        "Cadangkan pengaturan sebelum uninstall agar dapat diimpor kembali.",
+        "Unduh hanya dari GitHub Releases resmi proyek."
+      ],
+      "tags": [
+        "pemecahan-masalah"
+      ]
+    },
+    {
+      "id": "batas-adb",
+      "section": "Batasan",
+      "title": "Batas ADB vs root",
+      "summary": "Sebagian kemampuan tidak tersedia aman lewat shell biasa.",
+      "body": [
+        "Firewall penuh per aplikasi, kontrol GPU/thermal OEM, dan FPS overlay tidak dijanjikan lewat ADB.",
+        "Fitur hanya ditambahkan bila ada jalur aman dan reversibel.",
+        "Tidak ada tombol palsu: yang tidak didukung ditampilkan sebagai tidak didukung."
+      ],
+      "tags": [
+        "batasan"
+      ]
+    },
+    {
+      "id": "tema-banner",
+      "section": "Personalisasi",
+      "title": "Tema, banner, dan wallpaper",
+      "summary": "Sembilan tema bawaan dengan preview dan wallpaper original.",
+      "body": [
+        "Tema mencakup warna kaca, gradasi, radius, dan fallback tanpa blur untuk Android 11.",
+        "Wallpaper dan banner digenerate prosedural dan berlisensi GPL-3.0 bersama proyek.",
+        "Tema terang Arctic Frost cocok untuk pemakaian siang."
+      ],
+      "tags": [
+        "personalisasi"
+      ]
+    },
+    {
+      "id": "supabase-status",
+      "section": "Komunitas",
+      "title": "Status Library dan Supabase",
+      "summary": "Skema backend tersedia, tetapi layanan belum live.",
+      "body": [
+        "Repository JSON HTTPS adalah jalur Library yang berfungsi tanpa akun.",
+        "Skema Supabase (profil, plugin, posting, rating, komentar, rilis) ada di docs/supabase/schema.sql.",
+        "Akun developer, upload, rating, dan komentar baru live setelah pemilik proyek men-deploy dan menguji RLS."
+      ],
+      "tags": [
+        "komunitas"
+      ]
+    },
+    {
+      "id": "kredit-lisensi",
+      "section": "Tentang",
+      "title": "Kredit dan lisensi",
+      "summary": "Otozuku dibuat oleh Fikri dan berlisensi GPL-3.0.",
+      "body": [
+        "Fikri · TikTok @gtfelaina · GitHub Clover-cmd.",
+        "Shizuku adalah proyek terpisah oleh RikkaApps; Otozuku bukan aplikasi resmi Shizuku.",
+        "Plugin dan aset bawaan original untuk proyek ini."
+      ],
+      "tags": [
+        "tentang"
+      ]
+    }
+  ]
+}

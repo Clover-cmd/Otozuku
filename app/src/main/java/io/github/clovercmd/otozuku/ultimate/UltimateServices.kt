@@ -72,6 +72,32 @@ object UltimatePrefs {
         prefs(context).edit().putStringSet("repositories", next).apply()
     }
 
+    fun theme(context: Context): String = prefs(context).getString("theme_v2", "Graphite") ?: "Graphite"
+    fun setTheme(context: Context, value: String) = prefs(context).edit().putString("theme_v2", value).apply()
+    fun darkTheme(context: Context): Boolean = prefs(context).getBoolean("dark_theme", true)
+    fun setDarkTheme(context: Context, value: Boolean) = prefs(context).edit().putBoolean("dark_theme", value).apply()
+    fun blur(context: Context): Float = prefs(context).getFloat("nav_blur", 0.72f)
+    fun setBlur(context: Context, value: Float) = prefs(context).edit().putFloat("nav_blur", value.coerceIn(0f,1f)).apply()
+    fun corner(context: Context): Float = prefs(context).getFloat("nav_corner", 24f)
+    fun setCorner(context: Context, value: Float) = prefs(context).edit().putFloat("nav_corner", value.coerceIn(0f,40f)).apply()
+    fun sideTrigger(context: Context): Float = prefs(context).getFloat("side_trigger", 18f)
+    fun setSideTrigger(context: Context, value: Float) = prefs(context).edit().putFloat("side_trigger", value.coerceIn(8f,48f)).apply()
+    fun onboardingDone(context: Context): Boolean = prefs(context).getBoolean("onboarding_done_v2", false)
+    fun setOnboardingDone(context: Context, value: Boolean) = prefs(context).edit().putBoolean("onboarding_done_v2", value).apply()
+    fun accessMethod(context: Context): String = prefs(context).getString("access_method", "SHIZUKU") ?: "SHIZUKU"
+    fun setAccessMethod(context: Context, value: String) = prefs(context).edit().putString("access_method", value).apply()
+    fun bannerPreset(context: Context): String = prefs(context).getString("banner_preset", "graphite-circuit") ?: "graphite-circuit"
+    fun setBannerPreset(context: Context, value: String) = prefs(context).edit().putString("banner_preset", value).apply()
+    fun pluginCardStyle(context: Context): String = prefs(context).getString("plugin_card_style", "full") ?: "full"
+    fun setPluginCardStyle(context: Context, value: String) = prefs(context).edit().putString("plugin_card_style", value).apply()
+    fun dashboardCards(context: Context): List<String> =
+        (prefs(context).getString("dashboard_cards", "status,health,metrics,profiles,plugins,recommendations,activity") ?: "")
+            .split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    fun setDashboardCards(context: Context, value: List<String>) =
+        prefs(context).edit().putString("dashboard_cards", value.joinToString(",")).apply()
+    fun activeProfile(context: Context): String = prefs(context).getString("active_profile", "Belum ada profil") ?: "Belum ada profil"
+    fun setActiveProfile(context: Context, value: String) = prefs(context).edit().putString("active_profile", value).apply()
+
     fun scripts(context: Context): Map<String, String> {
         val raw = prefs(context).getString("scripts", "{}") ?: "{}"
         val parsed = runCatching { MiniJson.parse(raw) as? Map<*, *> }.getOrNull()
@@ -110,12 +136,18 @@ object UltimatePrefs {
             {
               "app": "Otozuku",
               "kind": "ultimate-settings",
-              "version": 1,
+              "version": 2,
               "mode": ${UltimateJson.quote(mode(context).name)},
               "accent": ${UltimateJson.quote(accent(context))},
               "sideNavigation": ${sideNavigation(context)},
               "compact": ${compact(context)},
               "language": ${UltimateJson.quote(language(context))},
+              "theme": ${UltimateJson.quote(theme(context))},
+              "darkTheme": ${darkTheme(context)},
+              "blur": ${blur(context)},
+              "corner": ${corner(context)},
+              "bannerPreset": ${UltimateJson.quote(bannerPreset(context))},
+              "dashboardCards": ${dashboardCards(context).joinToString(",", "[", "]") { UltimateJson.quote(it) }},
               "repositories": $repos,
               "scripts": $scriptsJson
             }
@@ -128,7 +160,7 @@ object UltimatePrefs {
         require(root["app"] == "Otozuku" && root["kind"] == "ultimate-settings") {
             "File ini bukan backup Ultimate Otozuku."
         }
-        require((root["version"] as? Number)?.toInt() == 1) {
+        require((root["version"] as? Number)?.toInt() in 1..2) {
             "Versi backup Ultimate tidak didukung."
         }
         (root["mode"] as? String)?.let {
@@ -140,6 +172,12 @@ object UltimatePrefs {
         (root["sideNavigation"] as? Boolean)?.let { setSideNavigation(context, it) }
         (root["compact"] as? Boolean)?.let { setCompact(context, it) }
         (root["language"] as? String)?.take(8)?.let { setLanguage(context, it) }
+        (root["theme"] as? String)?.take(40)?.let { setTheme(context, it) }
+        (root["darkTheme"] as? Boolean)?.let { setDarkTheme(context, it) }
+        (root["blur"] as? Number)?.let { setBlur(context, it.toFloat()) }
+        (root["corner"] as? Number)?.let { setCorner(context, it.toFloat()) }
+        (root["bannerPreset"] as? String)?.take(80)?.let { setBannerPreset(context, it) }
+        (root["dashboardCards"] as? List<*>)?.mapNotNull { it as? String }?.take(20)?.let { setDashboardCards(context, it) }
         val repos = (root["repositories"] as? List<*>).orEmpty()
             .mapNotNull { it as? String }
             .filter { it.startsWith("https://") }
@@ -235,6 +273,18 @@ object PluginStore {
                 if (backup.exists()) backup.renameTo(target)
                 error("Gagal memasang plugin.")
             }
+            // Keep the previous package for one-tap rollback after an update.
+            val rollbackDir = File(context.filesDir, "plugin-rollbacks").apply { mkdirs() }
+            if (existing != null && backup.exists()) {
+                val rollbackZip = File(rollbackDir, "${inspected.manifest.id}-previous.zip")
+                java.util.zip.ZipOutputStream(rollbackZip.outputStream()).use { zip ->
+                    backup.walkTopDown().filter { it.isFile }.forEach { file ->
+                        zip.putNextEntry(java.util.zip.ZipEntry(file.relativeTo(backup).path.replace(File.separatorChar, '/')))
+                        file.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+                }
+            }
             backup.deleteRecursively()
         } finally {
             staging.deleteRecursively()
@@ -286,6 +336,82 @@ object PluginStore {
             .remove("grant_${plugin.manifest.id}")
             .remove("order_${plugin.manifest.id}")
             .apply()
+    }
+
+    fun rollbackAvailable(context: Context, id: String): Boolean =
+        File(File(context.filesDir, "plugin-rollbacks"), "$id-previous.zip").isFile
+
+    fun rollback(context: Context, id: String): InstalledPlugin {
+        val file = File(File(context.filesDir, "plugin-rollbacks"), "$id-previous.zip")
+        require(file.isFile) { "Paket rollback tidak tersedia." }
+        val bytes = file.readBytes()
+        // Temporarily remove current so older versionCode is accepted, then reinstall.
+        list(context).firstOrNull { it.manifest.id == id }?.directory?.deleteRecursively()
+        return install(context, bytes)
+    }
+
+    fun bundledPluginIds(context: Context): List<String> =
+        runCatching { context.assets.list("plugins")?.sorted().orEmpty() }.getOrDefault(emptyList())
+
+    fun installBundled(context: Context, id: String): InstalledPlugin {
+        val base = "plugins/$id"
+        val names = mutableListOf<String>()
+        fun walk(path: String) {
+            val children = context.assets.list(path).orEmpty()
+            if (children.isEmpty()) names += path else children.forEach { walk("$path/$it") }
+        }
+        walk(base)
+        val output = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(output).use { zip ->
+            names.forEach { path ->
+                val relative = path.removePrefix("$base/")
+                zip.putNextEntry(java.util.zip.ZipEntry(relative))
+                context.assets.open(path).use { it.copyTo(zip) }
+                zip.closeEntry()
+            }
+        }
+        return install(context, output.toByteArray())
+    }
+
+    fun installAllBundled(context: Context): List<InstalledPlugin> =
+        bundledPluginIds(context).mapNotNull { id ->
+            runCatching { installBundled(context, id) }.getOrNull()
+        }
+
+    fun pluginDataDir(context: Context, id: String): File =
+        File(File(context.filesDir, "plugin-data"), id).apply { mkdirs() }
+
+    fun appendPluginLog(context: Context, id: String, message: String) {
+        File(pluginDataDir(context, id), "plugin.log").appendText(
+            "${System.currentTimeMillis()} $message\n"
+        )
+    }
+
+    fun pluginLog(context: Context, id: String): String =
+        File(pluginDataDir(context, id), "plugin.log").takeIf { it.isFile }
+            ?.readText()?.takeLast(20_000).orEmpty()
+
+    fun clearPluginData(context: Context, id: String) {
+        pluginDataDir(context, id).deleteRecursively()
+        pluginDataDir(context, id)
+    }
+
+    fun setSchedule(context: Context, id: String, value: String) =
+        prefs(context).edit().putString("schedule_$id", value.take(120)).apply()
+    fun schedule(context: Context, id: String): String =
+        prefs(context).getString("schedule_$id", "Manual") ?: "Manual"
+
+    fun exportPlugin(context: Context, plugin: InstalledPlugin): ByteArray {
+        val output = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(output).use { zip ->
+            plugin.directory.walkTopDown().filter { it.isFile }.forEach { file ->
+                zip.putNextEntry(java.util.zip.ZipEntry(
+                    file.relativeTo(plugin.directory).path.replace(File.separatorChar, '/')))
+                file.inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
+            }
+        }
+        return output.toByteArray()
     }
 
     fun samplePluginZip(): ByteArray {

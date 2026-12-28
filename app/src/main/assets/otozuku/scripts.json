@@ -1,0 +1,476 @@
+{
+  "schema": 2,
+  "kind": "otozuku-script-library",
+  "version": "2.0.0",
+  "credit": "Fikri · TikTok @gtfelaina · GitHub Clover-cmd",
+  "license": "GPL-3.0",
+  "minAndroid": 11,
+  "note": "Semua skrip bawaan bersifat read-only. Perintah tetap ditampilkan persis sebelum jalan dan dicatat di Jejak.",
+  "blockedPatterns": [
+    "rm -rf /",
+    "mkfs",
+    "dd of=/dev/",
+    "chmod -R 777 /",
+    "setenforce 0",
+    "reboot bootloader",
+    "reboot recovery"
+  ],
+  "scripts": [
+    {
+      "id": "shell-identity",
+      "title": "Identitas shell",
+      "category": "Diagnostik",
+      "risk": "AMAN",
+      "description": "UID shell/root dan status SELinux.",
+      "command": "id; getenforce; uname -a",
+      "expectedOutput": "UID shell/root dan status SELinux.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "diagnostik"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "device-info",
+      "title": "Info perangkat",
+      "category": "Diagnostik",
+      "risk": "AMAN",
+      "description": "Produsen, model, dan versi Android.",
+      "command": "getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk",
+      "expectedOutput": "Produsen, model, dan versi Android.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "diagnostik"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "battery-dump",
+      "title": "Status baterai",
+      "category": "Baterai",
+      "risk": "AMAN",
+      "description": "Level, suhu, tegangan, dan status charging.",
+      "command": "dumpsys battery",
+      "expectedOutput": "Level, suhu, tegangan, dan status charging.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "baterai"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "battery-stats-summary",
+      "title": "Ringkasan baterai",
+      "category": "Baterai",
+      "risk": "AMAN",
+      "description": "Statistik pemakaian baterai (potongan awal).",
+      "command": "dumpsys batterystats | head -80",
+      "expectedOutput": "Statistik pemakaian baterai (potongan awal).",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "baterai"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "meminfo",
+      "title": "Memori sistem",
+      "category": "Performa",
+      "risk": "AMAN",
+      "description": "RAM total/tersedia dan swap.",
+      "command": "cat /proc/meminfo | head -12",
+      "expectedOutput": "RAM total/tersedia dan swap.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "performa"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "cpu-top",
+      "title": "Proses teratas",
+      "category": "Performa",
+      "risk": "AMAN",
+      "description": "Proses dengan CPU tertinggi saat ini.",
+      "command": "top -n 1 -b | head -30",
+      "expectedOutput": "Proses dengan CPU tertinggi saat ini.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "performa"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "cpuinfo-dump",
+      "title": "CPU per aplikasi",
+      "category": "Performa",
+      "risk": "AMAN",
+      "description": "Pemakaian CPU per proses.",
+      "command": "dumpsys cpuinfo | head -40",
+      "expectedOutput": "Pemakaian CPU per proses.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "performa"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "storage-df",
+      "title": "Penyimpanan",
+      "category": "Penyimpanan",
+      "risk": "AMAN",
+      "description": "Ruang bebas partisi data dan penyimpanan bersama.",
+      "command": "df -h /data /sdcard",
+      "expectedOutput": "Ruang bebas partisi data dan penyimpanan bersama.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "penyimpanan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "thermal-status",
+      "title": "Status thermal",
+      "category": "Thermal",
+      "risk": "AMAN",
+      "description": "Level thermal Android saat ini.",
+      "command": "cmd thermalservice get-status",
+      "expectedOutput": "Level thermal Android saat ini.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "thermal"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "display-info",
+      "title": "Info layar",
+      "category": "Tampilan",
+      "risk": "AMAN",
+      "description": "Resolusi, kepadatan, dan mode layar.",
+      "command": "wm size; wm density; dumpsys display | head -60",
+      "expectedOutput": "Resolusi, kepadatan, dan mode layar.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "tampilan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "refresh-settings",
+      "title": "Pengaturan refresh rate",
+      "category": "Tampilan",
+      "risk": "AMAN",
+      "description": "Nilai refresh rate yang tersimpan.",
+      "command": "settings get system peak_refresh_rate; settings get system min_refresh_rate",
+      "expectedOutput": "Nilai refresh rate yang tersimpan.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "tampilan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "network-addresses",
+      "title": "Alamat jaringan",
+      "category": "Jaringan",
+      "risk": "AMAN",
+      "description": "Antarmuka, alamat IP, dan rute.",
+      "command": "ip addr; ip route",
+      "expectedOutput": "Antarmuka, alamat IP, dan rute.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "jaringan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "wifi-status",
+      "title": "Status Wi-Fi",
+      "category": "Jaringan",
+      "risk": "AMAN",
+      "description": "Status Wi-Fi dan jaringan terhubung.",
+      "command": "cmd wifi status",
+      "expectedOutput": "Status Wi-Fi dan jaringan terhubung.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "jaringan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "dns-settings",
+      "title": "Pengaturan Private DNS",
+      "category": "Jaringan",
+      "risk": "AMAN",
+      "description": "Mode dan hostname Private DNS.",
+      "command": "settings get global private_dns_mode; settings get global private_dns_specifier",
+      "expectedOutput": "Mode dan hostname Private DNS.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "jaringan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "connectivity-dump",
+      "title": "Konektivitas",
+      "category": "Jaringan",
+      "risk": "AMAN",
+      "description": "Jaringan aktif dan kemampuan transport.",
+      "command": "dumpsys connectivity | head -80",
+      "expectedOutput": "Jaringan aktif dan kemampuan transport.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "jaringan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "disabled-packages",
+      "title": "Aplikasi nonaktif",
+      "category": "Aplikasi",
+      "risk": "AMAN",
+      "description": "Package yang sedang dinonaktifkan/dibekukan.",
+      "command": "pm list packages -d",
+      "expectedOutput": "Package yang sedang dinonaktifkan/dibekukan.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "aplikasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "uninstalled-user-packages",
+      "title": "Ter-uninstall untuk user ini",
+      "category": "Aplikasi",
+      "risk": "AMAN",
+      "description": "Package termasuk yang ter-uninstall untuk user ini.",
+      "command": "pm list packages -u | head -100",
+      "expectedOutput": "Package termasuk yang ter-uninstall untuk user ini.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "aplikasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "package-info",
+      "title": "Info package",
+      "category": "Aplikasi",
+      "risk": "AMAN",
+      "description": "Versi, izin, dan status package tertentu.",
+      "command": "dumpsys package {package} | head -80",
+      "expectedOutput": "Versi, izin, dan status package tertentu.",
+      "variables": [
+        {
+          "name": "package",
+          "label": "Nama package",
+          "example": "com.example.app",
+          "validation": "package Android valid: huruf, angka, titik, garis bawah"
+        }
+      ],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "aplikasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "appops-package",
+      "title": "AppOps package",
+      "category": "Privasi",
+      "risk": "AMAN",
+      "description": "Mode AppOps untuk package tertentu.",
+      "command": "appops get {package}",
+      "expectedOutput": "Mode AppOps untuk package tertentu.",
+      "variables": [
+        {
+          "name": "package",
+          "label": "Nama package",
+          "example": "com.example.app",
+          "validation": "package Android valid: huruf, angka, titik, garis bawah"
+        }
+      ],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "privasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "logcat-errors",
+      "title": "Log error terakhir",
+      "category": "Log",
+      "risk": "AMAN",
+      "description": "200 baris log level error terakhir.",
+      "command": "logcat -d -t 200 *:E",
+      "expectedOutput": "200 baris log level error terakhir.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "log"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "logcat-crash",
+      "title": "Log crash",
+      "category": "Log",
+      "risk": "AMAN",
+      "description": "Buffer crash terakhir (bila tersedia).",
+      "command": "logcat -d -b crash -t 200",
+      "expectedOutput": "Buffer crash terakhir (bila tersedia).",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "log"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "settings-global-sample",
+      "title": "Contoh pengaturan global",
+      "category": "Pengaturan",
+      "risk": "AMAN",
+      "description": "Beberapa nilai pengaturan global yang sering diubah Labs.",
+      "command": "settings get global low_power; settings get global heads_up_notifications_enabled; settings get global wifi_scan_always_enabled",
+      "expectedOutput": "Beberapa nilai pengaturan global yang sering diubah Labs.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "pengaturan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "uptime-load",
+      "title": "Uptime dan beban",
+      "category": "Performa",
+      "risk": "AMAN",
+      "description": "Lama menyala dan rata-rata beban.",
+      "command": "uptime; cat /proc/loadavg",
+      "expectedOutput": "Lama menyala dan rata-rata beban.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "performa"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "notification-listeners",
+      "title": "Pendengar notifikasi",
+      "category": "Privasi",
+      "risk": "HATI_HATI",
+      "description": "Aplikasi dengan akses notifikasi. Jangan bagikan hasilnya sembarangan.",
+      "command": "settings get secure enabled_notification_listeners",
+      "expectedOutput": "Aplikasi dengan akses notifikasi. Jangan bagikan hasilnya sembarangan.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "privasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "accessibility-services",
+      "title": "Layanan aksesibilitas aktif",
+      "category": "Privasi",
+      "risk": "HATI_HATI",
+      "description": "Layanan aksesibilitas aktif. Periksa yang tidak dikenal.",
+      "command": "settings get secure enabled_accessibility_services",
+      "expectedOutput": "Layanan aksesibilitas aktif. Periksa yang tidak dikenal.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "privasi"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    },
+    {
+      "id": "device-admins",
+      "title": "Admin perangkat",
+      "category": "Keamanan",
+      "risk": "AMAN",
+      "description": "Kebijakan dan admin perangkat.",
+      "command": "dumpsys device_policy | head -60",
+      "expectedOutput": "Kebijakan dan admin perangkat.",
+      "variables": [],
+      "requiresShizuku": true,
+      "readOnly": true,
+      "timeoutSec": 30,
+      "tags": [
+        "keamanan"
+      ],
+      "note": "Perintah hanya membaca status; hasil dapat berbeda antar OEM."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logcat Lens — Otozuku</title>
+<style>
+  :root { --accent: #F472B6; --accent2: #FBBF24; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; color:#f2f7f5;
+    background: radial-gradient(700px 420px at 90% -10%, #F472B644, transparent),
+                linear-gradient(160deg, #0b1114, #12262b 60%, #17352f); padding:22px; }
+  h1 { margin:0 0 6px; font-size:30px; } h2 { font-size:19px; margin:0 0 12px; }
+  .sub { color:#b9cbc6; margin:0 0 18px; line-height:1.5; }
+  .card { background:#ffffff14; border:1px solid #ffffff2a; border-radius:22px;
+    padding:18px; margin:0 0 16px; backdrop-filter: blur(10px); }
+  label { display:block; margin:0 0 12px; color:#d7e5e0; }
+  input, select, textarea { width:100%; margin-top:6px; padding:12px; border-radius:14px;
+    border:1px solid #ffffff33; background:#0b1114cc; color:#f2f7f5; font:inherit; }
+  button { border:0; border-radius:999px; padding:12px 20px; background:var(--accent);
+    color:#0b1208; font-weight:800; font:inherit; }
+  code { color:var(--accent); word-break:break-all; }
+  li { margin:0 0 10px; line-height:1.45; }
+  .out { color:#e8f5ef; line-height:1.55; }
+  pre { white-space:pre-wrap; background:#0b1114cc; border-radius:14px; padding:14px; overflow:auto; }
+  footer { color:#8fa8a1; font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<h1>Logcat Lens</h1>
+<p class="sub">Ambil log error/crash dan analisis teks log secara lokal di Web UI.</p>
+<section class="card"><h2>Action plugin</h2>
+<p class="sub">Action dijalankan dari Plugin Manager setelah izin diberikan. Perintah ditampilkan persis sebelum jalan; Web UI ini tidak punya akses shell langsung.</p>
+<ul><li><strong>Log error terakhir</strong> — logcat -d -t 200 *:E (hanya membaca).<br><code>logcat -d -t 200 *:E</code></li><li><strong>Buffer crash</strong> — logcat -d -b crash -t 200 (hanya membaca).<br><code>logcat -d -b crash -t 200</code></li><li><strong>Log terbaru</strong> — logcat -d -t 100 (hanya membaca).<br><code>logcat -d -t 100</code></li></ul></section>
+
+      <section class="card"><h2>Analisis log lokal</h2>
+      <label>Tempel potongan logcat <textarea id="log" rows="8" placeholder="01-01 10:00:00.000  123  123 E AndroidRuntime: FATAL EXCEPTION"></textarea></label>
+      <button onclick="analyze()">Analisis</button><p id="out" class="out"></p>
+      <script>function analyze(){var t=document.getElementById('log').value,lines=t.split(/\n/).filter(Boolean);
+      var e=(t.match(/\sE\s/g)||[]).length,w=(t.match(/\sW\s/g)||[]).length,f=(t.match(/FATAL EXCEPTION/g)||[]).length;
+      document.getElementById('out').textContent=lines.length+' baris · perkiraan E: '+e+' · W: '+w+' · FATAL EXCEPTION: '+f+'. Analisis lokal; saring data sensitif sebelum membagikan log.';}</script></section>
+<section class="card"><h2>Izin yang diminta</h2><ul><li><code>FILES</code></li><li><code>SHELL</code></li></ul>
+<button onclick="window.Otozuku && Otozuku.notify('Logcat Lens: Web UI aktif.')">Kirim notifikasi uji</button>
+<p class="out">Tombol hanya bekerja bila plugin aktif dan izin NOTIFICATIONS diberikan (bila plugin ini memintanya).</p></section>
+<footer>Fikri · TikTok @gtfelaina · GitHub Clover-cmd<br>Lisensi GPL-3.0 · Plugin original bawaan Otozuku · Android 11+</footer>
+</body>
+</html>
