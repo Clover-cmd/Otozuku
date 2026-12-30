@@ -51,6 +51,18 @@ data class SmartBillingPc(
     val amount: Long = 0L,
 )
 
+data class SmartBillingHealth(
+    val pcId: String,
+    val name: String,
+    val online: Boolean,
+    val temperatureC: Double = -1.0,
+    val ramPercent: Int = -1,
+    val storageFreeGb: Double = -1.0,
+    val deviceNote: String = "",
+    val uptimeHours: Double = -1.0,
+    val lastSeen: String = "",
+)
+
 data class SmartBillingSnapshot(
     val bridgeVersion: String,
     val bridgeId: String,
@@ -67,6 +79,8 @@ data class SmartBillingSnapshot(
     val timestamp: String,
     val readOnly: Boolean,
     val transport: String = "LAN",
+    val commandsEnabled: Boolean = false,
+    val health: List<SmartBillingHealth> = emptyList(),
 ) {
     val isSimulation: Boolean get() = source == "simulation"
     val isLive: Boolean get() = source == "smart_billing"
@@ -143,6 +157,22 @@ object SmartBillingLogic {
             timestamp = root.optString("timestamp"),
             readOnly = root.optBoolean("readOnly", true),
             transport = transport,
+            commandsEnabled = root.optBoolean("commandsEnabled"),
+            health = root.optJSONArray("health")?.let { array ->
+                List(array.length()) { i ->
+                    val h = array.optJSONObject(i) ?: JSONObject()
+                    SmartBillingHealth(
+                        pcId = h.optString("pcId"), name = h.optString("name"),
+                        online = h.optBoolean("online"),
+                        temperatureC = h.optDouble("temperatureC", -1.0),
+                        ramPercent = h.optInt("ramPercent", -1),
+                        storageFreeGb = h.optDouble("storageFreeGb", -1.0),
+                        deviceNote = h.optString("deviceNote"),
+                        uptimeHours = h.optDouble("uptimeHours", -1.0),
+                        lastSeen = h.optString("lastSeen"),
+                    )
+                }
+            }.orEmpty(),
         )
     }
 
@@ -328,6 +358,30 @@ object SmartBillingClient {
         val snapshot = root.optJSONObject("snapshot")
             ?: error("Bridge offline: relay belum menerima snapshot dari PC counter.")
         return SmartBillingLogic.parseSnapshot(snapshot.toString(), transport = "internet/relay")
+    }
+
+    /**
+     * Perintah kontrol PC. Bridge menolak (423) bila koneksi/skema live belum
+     * terverifikasi; mode simulasi menerapkan ke data simulasi saja.
+     */
+    fun command(
+        connection: SmartBillingConnection,
+        command: PcCommand,
+        pcName: String,
+        minutes: Int = 0,
+        targetPc: String = "",
+        customer: String = "",
+    ): String {
+        val body = JSONObject()
+            .put("command", command.name.lowercase())
+            .put("pc", pcName).put("minutes", minutes)
+            .put("targetPc", targetPc).put("customer", customer)
+            .toString()
+        val response = request(
+            "http://${connection.host}:${connection.port}/api/command",
+            method = "POST", body = body, token = connection.token,
+        )
+        return JSONObject(response).optString("message", "Perintah diterima Bridge.")
     }
 
     fun discover(expectedBridgeId: String): Pair<String, Int>? {

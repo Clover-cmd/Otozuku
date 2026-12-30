@@ -2,7 +2,7 @@ package bridge
 
 import "time"
 
-const Version = "2.1.1"
+const Version = "2.2.0"
 
 type Options struct {
 	Port        int
@@ -55,6 +55,9 @@ type Config struct {
 	RelayURL          string   `json:"relayUrl,omitempty"`
 	RelayAnonKey      string   `json:"relayAnonKey,omitempty"`
 	RelaySecretEnc    string   `json:"relaySecretEnc,omitempty"`
+	// CommandsVerified hanya boleh true setelah koneksi dan skema Smart
+	// Billing diverifikasi manual di PC kasir. Default false = terkunci.
+	CommandsVerified bool `json:"commandsVerified,omitempty"`
 }
 
 type PCStatus struct {
@@ -84,6 +87,28 @@ type Snapshot struct {
 	RevenueToday      int64      `json:"revenueToday"`
 	Timestamp         string     `json:"timestamp"`
 	ReadOnly          bool       `json:"readOnly"`
+	CommandsEnabled   bool       `json:"commandsEnabled"`
+	Health            []PCHealth `json:"health,omitempty"`
+}
+
+type PCHealth struct {
+	PCID          string  `json:"pcId"`
+	Name          string  `json:"name"`
+	Online        bool    `json:"online"`
+	TemperatureC  float64 `json:"temperatureC"`
+	RAMPercent    int     `json:"ramPercent"`
+	StorageFreeGB float64 `json:"storageFreeGb"`
+	DeviceNote    string  `json:"deviceNote,omitempty"`
+	UptimeHours   float64 `json:"uptimeHours"`
+	LastSeen      string  `json:"lastSeen,omitempty"`
+}
+
+type CommandRequest struct {
+	Command  string `json:"command"` // start, extend, stop, move, lock
+	PC       string `json:"pc"`
+	Minutes  int    `json:"minutes,omitempty"`
+	TargetPC string `json:"targetPc,omitempty"`
+	Customer string `json:"customer,omitempty"`
 }
 
 type TableSchema struct {

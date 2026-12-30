@@ -41,6 +41,7 @@ type App struct {
 	sqlAttempts       []string
 	relayStatus       string
 	mapping           Mapping
+	simPCs            []PCStatus
 	server            *http.Server
 	udpConn           *net.UDPConn
 }
@@ -74,6 +75,7 @@ func (a *App) Run() error {
 	mux.HandleFunc("/api/health", a.handleHealth)
 	mux.HandleFunc("/api/pair", a.handlePair)
 	mux.HandleFunc("/api/snapshot", a.requireDevice(a.handleSnapshot))
+	mux.HandleFunc("/api/command", a.requireDevice(a.handleCommand))
 	mux.HandleFunc("/api/events", a.requireDevice(a.handleEvents))
 	mux.HandleFunc("/api/diagnostics", a.requireDevice(a.handleDiagnostics))
 	mux.HandleFunc("/api/admin/status", a.requireLoopback(a.handleAdminStatus))
@@ -313,9 +315,13 @@ func (a *App) snapshot(ctx context.Context) Snapshot {
 	simulate := a.simulate
 	a.mu.Unlock()
 	if simulate {
-		return simulationSnapshot(a.config)
+		return a.simulationSnapshotLocked()
 	}
 	snap, _ := a.sqlSnapshot(ctx)
+	snap.Health = healthFromPCs(snap.PCs)
+	snap.CommandsEnabled = snap.Source == "smart_billing" &&
+		snap.SchemaRecognized && a.config.CommandsVerified
+	snap.ReadOnly = !snap.CommandsEnabled
 	return snap
 }
 

@@ -80,6 +80,7 @@ fun WarnetKuTab() {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     var state by remember { mutableStateOf(WarnetKuStore.load(context)) }
+    var ops by remember { mutableStateOf(WarnetOpsStore.load(context)) }
     var section by remember { mutableStateOf("Dashboard") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var rentalDraft by remember { mutableStateOf<RentalDraft?>(null) }
@@ -91,6 +92,21 @@ fun WarnetKuTab() {
     fun update(next: WarnetState) {
         state = next
         WarnetKuStore.save(context, next)
+        WarnetOpsNotifications.scheduleThresholds(context, next, ops)
+        val low = WarnetOpsLogic.lowStockVouchers(next, ops.settings.lowStockThreshold)
+        if (low.isNotEmpty()) {
+            WarnetOpsNotifications.show(
+                context, "Stok voucher hampir habis",
+                low.joinToString { "${WarnetKuLogic.voucherLabel(it.first)} sisa ${it.second}" },
+                991001,
+            )
+        }
+    }
+
+    fun updateOps(next: WarnetOpsState) {
+        ops = next
+        WarnetOpsStore.save(context, next)
+        WarnetOpsNotifications.scheduleThresholds(context, state, next)
     }
 
     LaunchedEffect(Unit) {
@@ -137,7 +153,11 @@ fun WarnetKuTab() {
             Modifier.padding(horizontal = 16.dp, vertical = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf("Dashboard", "Smart Billing", "PC", "HP", "Voucher", "Riwayat", "Atur").forEach { item ->
+            listOf(
+                "Dashboard", "Peta PC", "Kasir", "Antrean", "Shift",
+                "Kesehatan", "Pelanggan", "Smart Billing", "PC", "HP",
+                "Voucher", "Riwayat", "Atur",
+            ).forEach { item ->
                 FilterChip(
                     selected = section == item,
                     onClick = { section = item },
@@ -147,6 +167,12 @@ fun WarnetKuTab() {
         }
         when (section) {
             "Dashboard" -> WarnetDashboard(state, now)
+            "Peta PC" -> PcMapSection(state, now) { update(it) }
+            "Kasir" -> CashierSection(state, ops) { update(it) }
+            "Antrean" -> BookingSection(state, ops) { updateOps(it) }
+            "Shift" -> ShiftSection(state, ops) { updateOps(it) }
+            "Kesehatan" -> HealthSection(state, ops) { updateOps(it) }
+            "Pelanggan" -> CustomerSection(state, ops, now) { updateOps(it) }
             "Smart Billing" -> SmartBillingSection()
             "PC" -> RentalSection(
                 state = state, now = now, kind = WarnetUnitKind.PC,
@@ -180,7 +206,7 @@ fun WarnetKuTab() {
             )
             "Riwayat" -> HistorySection(state)
             else -> SettingsSection(
-                state = state,
+                state = state, ops = ops, onOps = { updateOps(it) },
                 onUpdate = { update(it) },
                 onExportFile = { exportLauncher.launch("warnetku-backup.json") },
                 onImportFile = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
@@ -269,6 +295,13 @@ fun WarnetKuTab() {
                     sessions = state.sessions.map { if (it.id == updated.id) updated else it },
                     transactions = transaction + state.transactions,
                 ))
+                if (ops.settings.notifyExtend) {
+                    WarnetOpsNotifications.show(
+                        context, "Tambah waktu ${draft.session.unitName}",
+                        "${draft.session.customer} +$minutes menit",
+                        draft.session.id.hashCode(),
+                    )
+                }
                 extendDraft = null
             },
         )
@@ -934,6 +967,8 @@ private fun HistorySection(state: WarnetState) {
 @Composable
 private fun SettingsSection(
     state: WarnetState,
+    ops: WarnetOpsState,
+    onOps: (WarnetOpsState) -> Unit,
     onUpdate: (WarnetState) -> Unit,
     onExportFile: () -> Unit,
     onImportFile: () -> Unit,
@@ -998,6 +1033,7 @@ private fun SettingsSection(
                 }
             }
         }
+        item { OpsSettingsCard(ops, onOps) }
         item {
             GlassCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

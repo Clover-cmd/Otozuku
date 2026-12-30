@@ -22,6 +22,19 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 > berubah di versi berikutnya, kamu mungkin perlu uninstall versi lama
 > sebelum update.
 
+## v2.2 — Operasi warnet 1-9
+
+Peta PC langsung 7 PC, notifikasi pintar 10/5 menit/habis/tambah dengan jam
+tenang, kontrol PC mulai/tambah/stop/pindah/kunci dengan gerbang keamanan
+(live terkunci sampai skema Smart Billing terverifikasi di PC kasir; manual
+dan simulasi tetap jalan dan ditandai jujur), antrean/booking PC favorit +
+panggil WhatsApp, kasir satu layar PC/sewa HP/voucher/makanan/minuman/print
+dengan struk WhatsApp/bagikan/cetak, peringatan stok voucher, shift operator
+dengan serah terima dan selisih kas, kesehatan PC dari Bridge (suhu/RAM/
+storage ditandai belum terbaca, bukan karangan), dan mode pelanggan lewat
+kode QR per PC. Preset tetap: 7 PC dan sewa HP Rp3.000/jam, Rp5.000/2 jam;
+voucher Rp2.000/4 jam, Rp5.000/hari, Rp10.000/3 hari, Rp18.000/minggu.
+
 ## v2.1 — WarnetKu Bridge Smart Billing
 
 WarnetKu Bridge menghubungkan Smart Billing di PC counter Windows ke Otozuku

@@ -127,3 +127,31 @@ perangkat atau menghapus aplikasi.
 - GitHub: Clover-cmd (https://github.com/Clover-cmd)
 - Lisensi: GPL-3.0, sama dengan lisensi Otozuku. Lihat file `LICENSE` di root
   repositori.
+
+## Fitur operasi warnet (v2.2)
+
+1. **Peta PC langsung** — denah 7 PC hijau kosong, merah dipakai, kuning sisa
+   di bawah 10 menit, lengkap paket, sisa waktu, dan total bayar. Sumber data
+   ditandai jujur: manual lokal, simulasi Bridge, atau live Smart Billing.
+2. **Notifikasi pintar** — sisa 10 menit, 5 menit, billing habis, dan tambah
+   waktu, dengan jam tenang (quiet hours) yang dapat diatur.
+3. **Kontrol PC dari HP** — mulai, tambah, stop, pindah, kunci. Mode manual
+   mengubah data lokal; mode simulasi mengubah data simulasi Bridge; kontrol
+   live **terkunci** sampai koneksi dan skema Smart Billing terverifikasi di
+   PC kasir (`commandsVerified` di konfigurasi Bridge). Bridge menolak
+   perintah live belum terverifikasi dengan HTTP 423 dan tidak menulis ke
+   database Smart Billing.
+4. **Antrean dan booking** — PC favorit, penanda PC kosong, panggil pelanggan
+   lewat WhatsApp.
+5. **Kasir satu layar** — PC, sewa HP, voucher, makanan, minuman, print dalam
+   satu transaksi; struk dapat dikirim WhatsApp, dibagikan, atau dicetak.
+6. **Stok voucher otomatis** — preset Warnet Jemi dengan peringatan dan
+   notifikasi bila stok per durasi mencapai ambang.
+7. **Shift operator** — login operator, uang awal, rekap pendapatan, serah
+   terima kas, dan selisih kas.
+8. **Kesehatan PC** — status online dari Bridge; suhu, RAM, storage, dan
+   uptime PC pelanggan ditandai "belum terbaca" sampai ada agent per PC,
+   bukan diarang. Catatan mouse/keyboard/perangkat disimpan manual.
+9. **Mode pelanggan** — kode QR per PC (`warnetku://customer?pc=PC%201`)
+   untuk melihat sisa waktu, minta tambah, pesan makanan/minuman, dan
+   memanggil operator; permintaan masuk ke daftar operator dan notifikasi.

@@ -111,6 +111,10 @@
                 android:resource="@xml/otozuku_widget_info" />
         </receiver>
         <receiver
+            android:name=".warnetku.WarnetOpsReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
             android:name=".warnetku.WarnetKuBillingReceiver"
             android:enabled="true"
             android:exported="false" />
