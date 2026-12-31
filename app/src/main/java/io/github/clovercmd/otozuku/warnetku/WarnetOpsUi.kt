@@ -427,7 +427,10 @@ fun CashierSection(
     var receipt by remember { mutableStateOf<String?>(null) }
     var customName by remember { mutableStateOf("") }
     var customPrice by remember { mutableStateOf("") }
+    var paidText by remember { mutableStateOf("") }
     val total = cart.sumOf { it.second }
+    val paid = paidText.toIntOrNull() ?: 0
+    val change = ChangeLogic.change(total, paid)
     val catalog = buildList {
         add("PC 1 jam" to state.settings.pcPrice1Hour)
         add("PC 2 jam" to state.settings.pcPrice2Hours)
@@ -527,8 +530,58 @@ fun CashierSection(
                         }
                     }
                     Text("Total ${WarnetKuLogic.rupiah(total)}", color = Brand.Lime, fontWeight = FontWeight.Bold)
+                    // Kalkulator kembalian
+                    OutlinedTextField(
+                        value = paidText,
+                        onValueChange = { paidText = it.filter(Char::isDigit) },
+                        label = { Text("Uang diterima (kosong = pas)") }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ChangeLogic.quickAmounts(total).take(3).forEach { amount ->
+                            FilterChip(
+                                selected = paid == amount,
+                                onClick = { paidText = amount.toString() },
+                                label = { Text(WarnetKuLogic.rupiah(amount)) },
+                            )
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ChangeLogic.quickAmounts(total).drop(3).forEach { amount ->
+                            FilterChip(
+                                selected = paid == amount,
+                                onClick = { paidText = amount.toString() },
+                                label = { Text(WarnetKuLogic.rupiah(amount)) },
+                            )
+                        }
+                        TextButton(onClick = { paidText = "" }) { Text("Pas") }
+                    }
+                    if (paidText.isNotBlank()) {
+                        if (change < 0) {
+                            Text(
+                                "Kurang ${WarnetKuLogic.rupiah(-change)}",
+                                color = Brand.Coral, fontWeight = FontWeight.Bold,
+                            )
+                        } else {
+                            Text(
+                                "Kembalian ${WarnetKuLogic.rupiah(change)}",
+                                color = Brand.Lime, fontWeight = FontWeight.Bold,
+                            )
+                            if (change > 0) {
+                                Text(
+                                    "Saran pecahan: " + ChangeLogic.breakdown(change)
+                                        .joinToString(" + ") {
+                                            "${it.second} x ${WarnetKuLogic.rupiah(it.first)}"
+                                        },
+                                    color = Brand.Muted,
+                                )
+                            }
+                        }
+                    }
                     Button(
-                        enabled = cart.isNotEmpty(),
+                        enabled = cart.isNotEmpty() &&
+                            (method != "Tunai" || paidText.isBlank() || change >= 0),
                         onClick = {
                             var next = state
                             val notes = mutableListOf<String>()
@@ -568,7 +621,11 @@ fun CashierSection(
                                 "Kasir Warnet Jemi",
                                 notes.mapIndexed { i, note ->
                                     "$note · ${WarnetKuLogic.rupiah(cart[i].second)}"
-                                } + "Pelanggan: ${customer.ifBlank { "Pelanggan" }}",
+                                } + "Pelanggan: ${customer.ifBlank { "Pelanggan" }}" +
+                                    if (paidText.isNotBlank()) listOf(
+                                        "Diterima: ${WarnetKuLogic.rupiah(paid)}",
+                                        "Kembalian: ${WarnetKuLogic.rupiah(change.coerceAtLeast(0))}",
+                                    ) else emptyList(),
                                 total, method,
                             )
                             if (phone.isNotBlank()) {
@@ -578,7 +635,7 @@ fun CashierSection(
                                     )
                                 }
                             }
-                            cart = emptyList()
+                            cart = emptyList(); paidText = ""
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Bayar dan buat struk") }

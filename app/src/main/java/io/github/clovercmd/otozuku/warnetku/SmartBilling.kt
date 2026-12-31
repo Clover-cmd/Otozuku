@@ -81,6 +81,7 @@ data class SmartBillingSnapshot(
     val transport: String = "LAN",
     val commandsEnabled: Boolean = false,
     val health: List<SmartBillingHealth> = emptyList(),
+    val internet: InternetStatus? = null,
 ) {
     val isSimulation: Boolean get() = source == "simulation"
     val isLive: Boolean get() = source == "smart_billing"
@@ -173,6 +174,29 @@ object SmartBillingLogic {
                     )
                 }
             }.orEmpty(),
+            internet = root.optJSONObject("internet")?.let { net ->
+                InternetStatus(
+                    status = net.optString("status", "unknown"),
+                    pingMs = net.optDouble("pingMs"),
+                    jitterMs = net.optDouble("jitterMs"),
+                    dnsOk = net.optBoolean("dnsOk"),
+                    downloadMbps = net.optDouble("downloadMbps"),
+                    uploadMbps = net.optDouble("uploadMbps"),
+                    checkedAt = net.optString("checkedAt"),
+                    detail = net.optString("detail"),
+                    method = net.optString("method"),
+                    history = net.optJSONArray("history")?.let { array ->
+                        List(array.length()) { i ->
+                            val h = array.optJSONObject(i) ?: JSONObject()
+                            InternetProbe(
+                                h.optString("at"), h.optString("status"),
+                                h.optDouble("pingMs"), h.optDouble("downloadMbps"),
+                                h.optDouble("uploadMbps"),
+                            )
+                        }
+                    }.orEmpty(),
+                )
+            },
         )
     }
 

@@ -42,6 +42,8 @@ type App struct {
 	relayStatus       string
 	mapping           Mapping
 	simPCs            []PCStatus
+	internet          InternetStatus
+	internetHistory   []InternetProbe
 	server            *http.Server
 	udpConn           *net.UDPConn
 }
@@ -95,6 +97,8 @@ func (a *App) Run() error {
 		return fmt.Errorf("port %d tidak dapat dipakai: %w", a.config.Port, err)
 	}
 	a.server = &http.Server{Handler: securityHeaders(mux), ReadHeaderTimeout: 5 * time.Second}
+	a.loadInternetHistory()
+	go a.internetLoop()
 	go a.runUDPDiscovery()
 	go a.relayLoop()
 	localURL := fmt.Sprintf("http://127.0.0.1:%d/", a.config.Port)
@@ -315,10 +319,15 @@ func (a *App) snapshot(ctx context.Context) Snapshot {
 	simulate := a.simulate
 	a.mu.Unlock()
 	if simulate {
-		return a.simulationSnapshotLocked()
+		snap := a.simulationSnapshotLocked()
+		internet := a.internetSnapshot()
+		snap.Internet = &internet
+		return snap
 	}
 	snap, _ := a.sqlSnapshot(ctx)
 	snap.Health = healthFromPCs(snap.PCs)
+	internet := a.internetSnapshot()
+	snap.Internet = &internet
 	snap.CommandsEnabled = snap.Source == "smart_billing" &&
 		snap.SchemaRecognized && a.config.CommandsVerified
 	snap.ReadOnly = !snap.CommandsEnabled

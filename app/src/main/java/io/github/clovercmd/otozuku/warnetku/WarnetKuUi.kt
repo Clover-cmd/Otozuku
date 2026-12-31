@@ -107,6 +107,7 @@ fun WarnetKuTab() {
         ops = next
         WarnetOpsStore.save(context, next)
         WarnetOpsNotifications.scheduleThresholds(context, state, next)
+        AssistantLogic.scheduleMorning(context, next)
     }
 
     LaunchedEffect(Unit) {
@@ -154,7 +155,7 @@ fun WarnetKuTab() {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             listOf(
-                "Dashboard", "Peta PC", "Kasir", "Antrean", "Shift",
+                "Dashboard", "Asisten", "Peta PC", "Kasir", "Laporan", "Internet", "Antrean", "Shift",
                 "Kesehatan", "Pelanggan", "Smart Billing", "PC", "HP",
                 "Voucher", "Riwayat", "Atur",
             ).forEach { item ->
@@ -167,6 +168,9 @@ fun WarnetKuTab() {
         }
         when (section) {
             "Dashboard" -> WarnetDashboard(state, now)
+            "Asisten" -> AssistantSection(state, ops, now) { updateOps(it) }
+            "Laporan" -> FinanceSection(state, ops, now)
+            "Internet" -> InternetSection()
             "Peta PC" -> PcMapSection(state, now) { update(it) }
             "Kasir" -> CashierSection(state, ops) { update(it) }
             "Antrean" -> BookingSection(state, ops) { updateOps(it) }

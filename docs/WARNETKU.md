@@ -155,3 +155,27 @@ perangkat atau menghapus aplikasi.
 9. **Mode pelanggan** — kode QR per PC (`warnetku://customer?pc=PC%201`)
    untuk melihat sisa waktu, minta tambah, pesan makanan/minuman, dan
    memanggil operator; permintaan masuk ke daftar operator dan notifikasi.
+
+## Laporan, internet, asisten, kembalian (v2.3)
+
+- **Laporan keuangan** — tab Laporan: grafik pendapatan harian/mingguan/
+  bulanan, PC terlaris, histogram jam ramai, voucher terlaris, operator
+  terbaik (pendapatan selama jendela shift, atribusi berbasis waktu),
+  ekspor CSV (Excel/Sheets) dan cetak/PDF lewat dialog print Android.
+  Sumber data lokal/manual WarnetKu; ditandai jujur di layar dan file ekspor.
+- **Pantau internet** — Bridge mengukur dari PC kasir tiap menit: ping waktu
+  sambung TCP ke resolver publik, cek DNS, dan speed test HTTP kecil
+  (unduh/unggah sekitar 100-200 KB ke endpoint Cloudflare) tiap 10 menit.
+  Status online/lemot/putus masuk snapshot, HP menyimpan riwayat 50
+  pengukuran dan memberi notifikasi saat status memburuk. Hasil perkiraan,
+  bukan jaminan kecepatan paket ISP. Bridge lama tanpa field internet
+  ditampilkan sebagai belum ada data.
+- **Asisten operator** — tab Asisten: pendapatan kemarin dan hari ini, PC
+  bermasalah (catatan perangkat, offline, billing hampir habis), stok
+  voucher menipis, perkiraan jam ramai hari ini dari pola hari yang sama,
+  status internet, dan saran promo. Notifikasi ringkasan pagi dapat diatur
+  jam 06.00/07.00/08.00 atau dimatikan.
+- **Kalkulator kembalian** — di kasir satu layar: total, uang diterima,
+  tombol nominal cepat (pas dan pembulatan ke atas), kembalian, saran
+  pecahan uang, peringatan kurang bayar untuk tunai, dan diterima/kembalian
+  ikut tercetak di struk.

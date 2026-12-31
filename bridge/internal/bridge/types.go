@@ -2,7 +2,7 @@ package bridge
 
 import "time"
 
-const Version = "2.2.0"
+const Version = "2.3.0"
 
 type Options struct {
 	Port        int
@@ -88,7 +88,8 @@ type Snapshot struct {
 	Timestamp         string     `json:"timestamp"`
 	ReadOnly          bool       `json:"readOnly"`
 	CommandsEnabled   bool       `json:"commandsEnabled"`
-	Health            []PCHealth `json:"health,omitempty"`
+	Health            []PCHealth      `json:"health,omitempty"`
+	Internet          *InternetStatus `json:"internet,omitempty"`
 }
 
 type PCHealth struct {

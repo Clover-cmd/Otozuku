@@ -22,6 +22,19 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 > berubah di versi berikutnya, kamu mungkin perlu uninstall versi lama
 > sebelum update.
 
+## v2.3 — Laporan, internet, asisten, kembalian
+
+Laporan keuangan lengkap (grafik harian 7 hari, mingguan 8 minggu, bulanan
+6 bulan, PC terlaris, jam ramai, voucher terlaris, operator terbaik selama
+shift, ekspor CSV untuk Excel dan cetak/PDF), pantau internet warnet dari
+Bridge (ping TCP, DNS, unduh/unggah HTTP kecil tiap 10 menit, deteksi
+putus/lemot, notifikasi HP, riwayat 50 pengukuran), asisten operator dengan
+ringkasan pagi otomatis (pendapatan kemarin, PC bermasalah, stok voucher,
+perkiraan jam ramai, saran promo), dan kalkulator kembalian di kasir satu
+layar (uang diterima, nominal cepat, kembalian, saran pecahan). Pengukuran
+internet adalah perkiraan dari PC kasir, bukan jaminan kecepatan paket ISP;
+laporan memakai data lokal/manual sampai Smart Billing live terverifikasi.
+
 ## v2.2 — Operasi warnet 1-9
 
 Peta PC langsung 7 PC, notifikasi pintar 10/5 menit/habis/tambah dengan jam

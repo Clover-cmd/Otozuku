@@ -58,6 +58,8 @@ data class OpsSettings(
     val quietStartHour: Int = 23,
     val quietEndHour: Int = 6,
     val lowStockThreshold: Int = 5,
+    val assistantEnabled: Boolean = true,
+    val assistantHour: Int = 7,
 )
 
 data class WarnetOpsState(
@@ -257,7 +259,9 @@ object WarnetOpsLogic {
                 .put("quietEnabled", ops.settings.quietEnabled)
                 .put("quietStartHour", ops.settings.quietStartHour)
                 .put("quietEndHour", ops.settings.quietEndHour)
-                .put("lowStockThreshold", ops.settings.lowStockThreshold))
+                .put("lowStockThreshold", ops.settings.lowStockThreshold)
+                .put("assistantEnabled", ops.settings.assistantEnabled)
+                .put("assistantHour", ops.settings.assistantHour))
             .toString()
     }
 
@@ -312,6 +316,8 @@ object WarnetOpsLogic {
                 quietStartHour = s.optInt("quietStartHour", 23),
                 quietEndHour = s.optInt("quietEndHour", 6),
                 lowStockThreshold = s.optInt("lowStockThreshold", 5),
+                assistantEnabled = s.optBoolean("assistantEnabled", true),
+                assistantHour = s.optInt("assistantHour", 7),
             ),
             issues,
         )
