@@ -76,7 +76,7 @@ class WarnetFinanceTest {
     fun changeCalculator() {
         assertEquals(7000, ChangeLogic.change(13000, 20000))
         assertEquals(listOf(5000 to 1, 2000 to 1), ChangeLogic.breakdown(7000))
-        assertEquals(listOf(50000 to 1, 20000 to 1, 5000 to 1, 2000 to 1, 1000 to 1, 500 to 1, 200 to 2, 100 to 1),
+        assertEquals(listOf(50000 to 1, 20000 to 1, 5000 to 1, 2000 to 1, 1000 to 1, 500 to 1, 200 to 2),
             ChangeLogic.breakdown(78900))
         assertTrue(ChangeLogic.breakdown(0).isEmpty())
         val quick = ChangeLogic.quickAmounts(13000)
