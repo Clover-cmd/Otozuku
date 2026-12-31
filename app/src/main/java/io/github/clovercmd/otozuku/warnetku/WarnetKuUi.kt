@@ -67,6 +67,16 @@ fun WarnetKuSummaryCard(onOpen: () -> Unit) {
                 "Pemasukan hari ini ${WarnetKuLogic.rupiah(CashBookLogic.totalToday(state, System.currentTimeMillis()))}",
                 color = Brand.Lime, fontWeight = FontWeight.Bold,
             )
+            // Item transaksi terakhir ikut tampil, bukan hanya totalnya.
+            CashBookLogic.recentToday(state, System.currentTimeMillis(), limit = 1)
+                .firstOrNull()?.let { tx ->
+                    Text(
+                        "Terakhir: " + CashBookLogic.displayItems(tx).joinToString(" · ") {
+                            "${it.first} ${WarnetKuLogic.rupiah(it.second)}"
+                        },
+                        color = Brand.Muted,
+                    )
+                }
             Button(onClick = onOpen) { Text("Buka WarnetKu") }
         }
     }
@@ -102,7 +112,9 @@ fun WarnetKuTab() {
             val tx = added.first()
             WarnetOpsNotifications.show(
                 context, "Pemasukan ${WarnetKuLogic.rupiah(tx.amount)}",
-                "${tx.category} · ${tx.method} · total hari ini " +
+                CashBookLogic.displayItems(tx).joinToString(" · ") {
+                    "${it.first} ${WarnetKuLogic.rupiah(it.second)}"
+                } + " · ${tx.method} · total hari ini " +
                     WarnetKuLogic.rupiah(CashBookLogic.totalToday(next, System.currentTimeMillis())),
                 991005,
             )
@@ -609,6 +621,39 @@ private fun WarnetDashboard(state: WarnetState, now: Long) {
             }
         }
         item {
+            Text(
+                "Item terjual hari ini",
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "Dari kasir: nama item dan harga tiap item, termasuk item lain/custom.",
+                color = Brand.Muted,
+            )
+        }
+        val recent = CashBookLogic.recentToday(state, now)
+        if (recent.isEmpty()) {
+            item { Text("Belum ada transaksi kasir hari ini.", color = Brand.Muted) }
+        } else {
+            items(recent, key = { it.id }) { tx ->
+                GlassCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        CashBookLogic.displayItems(tx).forEach { (name, price) ->
+                            Row {
+                                Text(name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                                Text(WarnetKuLogic.rupiah(price), color = Brand.Lime, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Text(
+                            "Total ${WarnetKuLogic.rupiah(tx.amount)} · ${tx.method}" +
+                                (if (tx.customer.isNotBlank()) " · ${tx.customer}" else "") +
+                                " · ${formatDateTime(tx.at)}",
+                            color = Brand.Muted,
+                        )
+                    }
+                }
+            }
+        }
+        item {
             GlassCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Harga preset", fontWeight = FontWeight.Bold)
@@ -964,11 +1009,17 @@ private fun HistorySection(state: WarnetState) {
             items(state.transactions.take(100), key = { it.id }) { transaction ->
                 GlassCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        CashBookLogic.displayItems(transaction).forEach { (name, price) ->
+                            Row {
+                                Text(name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                                Text(WarnetKuLogic.rupiah(price), color = Brand.Lime, fontWeight = FontWeight.Bold)
+                            }
+                        }
                         Text(
-                            "${transaction.category} · ${WarnetKuLogic.rupiah(transaction.amount)}",
-                            fontWeight = FontWeight.Bold,
+                            "Total ${WarnetKuLogic.rupiah(transaction.amount)} · ${transaction.category}",
+                            color = Brand.Muted,
                         )
-                        Text(transaction.note, color = Brand.Muted)
+                        if (transaction.note.isNotBlank()) Text(transaction.note, color = Brand.Muted)
                         Text(
                             "${formatDateTime(transaction.at)} · ${transaction.method}",
                             color = Brand.Muted, style = MaterialTheme.typography.labelMedium,

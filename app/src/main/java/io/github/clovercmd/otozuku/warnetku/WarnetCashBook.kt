@@ -16,18 +16,42 @@ data class ProductRank(val name: String, val count: Int, val revenue: Int)
 
 object CashBookLogic {
 
+    /** Nama item aman disimpan terstruktur dan tampil sama di kasir/struk/dashboard. */
+    fun normalizeItemName(name: String): String =
+        name.trim().replace(Regex("[|;\\r\\n]+"), " ").replace(Regex("\\s+"), " ")
+
     fun encodeItems(cart: List<Pair<String, Int>>): String =
-        cart.joinToString(";") { (name, price) ->
-            name.replace("|", "/").replace(";", ",") + "|" + price
-        }
+        cart.mapNotNull { (name, price) ->
+            val clean = normalizeItemName(name)
+            if (clean.isBlank() || price <= 0) null else clean + "|" + price
+        }.joinToString(";")
 
     fun decodeItems(items: String): List<Pair<String, Int>> =
         items.split(";").mapNotNull { part ->
             val cut = part.lastIndexOf('|')
             if (cut <= 0) return@mapNotNull null
-            val price = part.substring(cut + 1).toIntOrNull() ?: return@mapNotNull null
-            part.substring(0, cut) to price
+            val price = part.substring(cut + 1).trim().toIntOrNull() ?: return@mapNotNull null
+            val name = normalizeItemName(part.substring(0, cut))
+            if (name.isBlank() || price <= 0) null else name to price
         }
+
+    /**
+     * Item yang ditampilkan di Dashboard/Pemasukan/Riwayat: nama + harga tiap item.
+     * Transaksi lama tanpa item terstruktur jatuh ke kategori + totalnya,
+     * supaya tidak ada pemasukan yang tampil hanya sebagai angka tanpa nama.
+     */
+    fun displayItems(tx: WarnetTransaction): List<Pair<String, Int>> {
+        val items = decodeItems(tx.items)
+        if (items.isNotEmpty()) return items
+        if (tx.amount <= 0) return emptyList()
+        val name = tx.category.ifBlank { "Lainnya" }
+        return listOf(name to tx.amount)
+    }
+
+    /** Transaksi pemasukan hari ini, terbaru dulu, untuk Dashboard. */
+    fun recentToday(state: WarnetState, now: Long, limit: Int = 10): List<WarnetTransaction> =
+        range(CashPeriod.HARI_INI, now).let { (from, until) -> incomeIn(state, from, until) }
+            .sortedByDescending { it.at }.take(limit)
 
     private fun startOfDay(now: Long): Long = Calendar.getInstance().apply {
         timeInMillis = now
@@ -85,7 +109,9 @@ object CashBookLogic {
         name.startsWith("Voucher") -> "Voucher Wi-Fi"
         name.startsWith("Makanan") || name.startsWith("Minuman") -> "Makanan/minuman"
         name.startsWith("Print") -> "Print"
-        else -> "Lainnya"
+        // Item lain/custom tampil dengan namanya sendiri di rincian sumber,
+        // bukan hilang jadi "Lainnya".
+        else -> name
     }
 
     private fun sourceOfCategory(category: String, note: String = ""): String = when {
@@ -153,7 +179,8 @@ object CashBookLogic {
             .filter { tx ->
                 q.isEmpty() || listOf(
                     tx.category, tx.note, tx.customer, tx.operator, tx.method,
-                    receiptNo(tx), decodeItems(tx.items).joinToString(" ") { it.first },
+                    receiptNo(tx),
+                    decodeItems(tx.items).joinToString(" ") { "${it.first} ${it.second}" },
                     tx.amount.toString(),
                 ).any { it.lowercase().contains(q) }
             }

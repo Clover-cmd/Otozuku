@@ -217,7 +217,7 @@ private fun OtozukuAppUi(initialTab: String? = null, onThemeChanged: () -> Unit 
                 ),
                 title = {
                     Column {
-                        Text("Otozuku v2.0", fontWeight = FontWeight.Bold)
+                        Text("Otozuku v${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.Bold)
                         Text(
                             "Shizuku + ADB nirkabel · WarnetKu · Plugin · Labs",
                             style = MaterialTheme.typography.labelMedium,

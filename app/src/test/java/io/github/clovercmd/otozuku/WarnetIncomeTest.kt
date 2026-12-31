@@ -74,6 +74,45 @@ class WarnetIncomeTest {
     }
 
     @Test
+    fun cashierItemsAndCustomItemShowNameAndPriceEverywhere() {
+        val cart = listOf(
+            "Voucher 1 hari" to 5000,
+            "Sewa HP 1 jam" to 3000,
+            "Kopi susu | es; manis" to 7000,
+        )
+        val checkout = WarnetTransaction(
+            "custom", now, "Kasir", cart.sumOf { it.second }, "Tunai",
+            "Voucher 1 hari, Sewa HP 1 jam, Kopi susu es manis",
+            customer = "Citra",
+            items = CashBookLogic.encodeItems(cart),
+        )
+        val s = WarnetState(transactions = listOf(checkout))
+        // Dashboard: transaksi terakhir hari ini membawa nama + harga tiap item.
+        val recent = CashBookLogic.recentToday(s, now)
+        assertEquals(1, recent.size)
+        assertEquals(
+            listOf("Voucher 1 hari" to 5000, "Sewa HP 1 jam" to 3000, "Kopi susu es manis" to 7000),
+            CashBookLogic.displayItems(recent.first()),
+        )
+        // Rincian sumber: item custom tampil dengan namanya sendiri, bukan "Lainnya".
+        val sources = CashBookLogic.bySource(s, CashPeriod.HARI_INI, now).toMap()
+        assertEquals(5000, sources["Voucher Wi-Fi"])
+        assertEquals(3000, sources["Sewa HP"])
+        assertEquals(7000, sources["Kopi susu es manis"])
+        // Produk terlaris + history bisa dicari dari nama item custom.
+        assertTrue(CashBookLogic.productRanks(s, CashPeriod.HARI_INI, now)
+            .any { it.name == "Kopi susu es manis" && it.revenue == 7000 })
+        assertEquals(1, CashBookLogic.history(s, "kopi susu", CashPeriod.HARI_INI, now).size)
+        assertEquals(15_000, CashBookLogic.totalToday(s, now))
+    }
+
+    @Test
+    fun legacyTransactionDisplayItemsFallBackToCategoryAndAmount() {
+        val tx = WarnetTransaction("old", now, "Billing PC", 3000, "Tunai", "PC 1")
+        assertEquals(listOf("Billing PC" to 3000), CashBookLogic.displayItems(tx))
+    }
+
+    @Test
     fun legacyExtendTransactionCountsAsPcSource() {
         val s = WarnetState(transactions = listOf(
             WarnetTransaction("x", now, "Tambah waktu", 3000, "Tunai", "PC 3 · +60 menit"),

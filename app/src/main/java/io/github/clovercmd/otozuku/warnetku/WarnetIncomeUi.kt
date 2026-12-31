@@ -146,12 +146,14 @@ fun IncomeSection(state: WarnetState, now: Long) {
         items(history.take(100)) { tx ->
             GlassCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    CashBookLogic.displayItems(tx).forEach { (name, price) ->
+                        Row {
+                            Text(name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                            Text(WarnetKuLogic.rupiah(price), color = Brand.Lime, fontWeight = FontWeight.Bold)
+                        }
+                    }
                     Row {
-                        Text(
-                            CashBookLogic.decodeItems(tx.items).joinToString(", ") { it.first }
-                                .ifBlank { tx.category },
-                            Modifier.weight(1f), fontWeight = FontWeight.Bold,
-                        )
+                        Text("Total", Modifier.weight(1f), color = Brand.Muted)
                         Text(WarnetKuLogic.rupiah(tx.amount), color = Brand.Lime, fontWeight = FontWeight.Bold)
                     }
                     Text(

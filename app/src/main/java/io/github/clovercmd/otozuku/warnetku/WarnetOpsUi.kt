@@ -505,8 +505,9 @@ fun CashierSection(
                         )
                         Button(onClick = {
                             val price = customPrice.toIntOrNull() ?: 0
-                            if (customName.isNotBlank() && price > 0) {
-                                cart = cart + (customName to price)
+                            val cleanName = CashBookLogic.normalizeItemName(customName)
+                            if (cleanName.isNotBlank() && price > 0) {
+                                cart = cart + (cleanName to price)
                                 customName = ""; customPrice = ""
                             }
                         }) { Text("Tambah") }
