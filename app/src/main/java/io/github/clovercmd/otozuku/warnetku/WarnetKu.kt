@@ -18,6 +18,8 @@ import io.github.clovercmd.otozuku.data.LogEntity
 import io.github.clovercmd.otozuku.data.OtozukuDb
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -136,17 +138,8 @@ object WarnetKuLogic {
     fun isExpired(session: WarnetSession, now: Long): Boolean =
         session.status == "active" && remainingMs(session, now) <= 0
 
-    fun revenueToday(state: WarnetState, now: Long): Int {
-        val start = Calendar.getInstance().apply {
-            timeInMillis = now
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
-        val end = start + 86_400_000L
-        return state.transactions
-            .filter { it.at in start until end && it.amount > 0 }
-            .sumOf { it.amount }
-    }
+    /** Satu-satunya perhitungan pemasukan hari ini, dipakai Kasir/Dashboard/Pemasukan/widget/tile. */
+    fun revenueToday(state: WarnetState, now: Long): Int = CashBookLogic.totalToday(state, now)
 
     fun voucherStock(state: WarnetState, durationMinutes: Int? = null): Int =
         state.vouchers.count {
@@ -399,14 +392,25 @@ object WarnetKuStore {
     private const val PREFS = "otozuku_warnetku"
     private const val KEY = "state_json"
 
+    /**
+     * Sumber data tunggal WarnetKu di proses aplikasi. Setiap save() langsung
+     * memancarkan state baru, jadi Kasir, Dashboard, Pemasukan, history, dan
+     * kartu ringkasan di Beranda berubah tanpa restart/pindah tab.
+     */
+    private val _state = MutableStateFlow<WarnetState?>(null)
+    val state: StateFlow<WarnetState?> = _state
+
     fun load(context: Context): WarnetState {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            ?: return WarnetKuLogic.defaultState()
-        return runCatching { WarnetKuLogic.importJson(raw) }
-            .getOrDefault(WarnetKuLogic.defaultState())
+        val loaded = if (raw == null) WarnetKuLogic.defaultState()
+            else runCatching { WarnetKuLogic.importJson(raw) }
+                .getOrDefault(WarnetKuLogic.defaultState())
+        _state.value = loaded
+        return loaded
     }
 
     fun save(context: Context, state: WarnetState) {
+        _state.value = state
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY, WarnetKuLogic.exportJson(state)).apply()
         WarnetKuNotifications.scheduleAll(context, state)

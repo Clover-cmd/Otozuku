@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -50,7 +51,8 @@ import java.util.UUID
 @Composable
 fun WarnetKuSummaryCard(onOpen: () -> Unit) {
     val context = LocalContext.current
-    val state = remember { WarnetKuStore.load(context) }
+    remember { WarnetKuStore.load(context) }
+    val state = WarnetKuStore.state.collectAsState().value ?: WarnetKuLogic.defaultState()
     val activePc = state.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PC }
     val activePhone = state.sessions.count { it.status == "active" && it.kind == WarnetUnitKind.PHONE }
     GlassCard(Modifier.fillMaxWidth()) {
@@ -62,7 +64,7 @@ fun WarnetKuSummaryCard(onOpen: () -> Unit) {
                 color = Brand.Muted,
             )
             Text(
-                "Pendapatan hari ini ${WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(state, System.currentTimeMillis()))}",
+                "Pemasukan hari ini ${WarnetKuLogic.rupiah(CashBookLogic.totalToday(state, System.currentTimeMillis()))}",
                 color = Brand.Lime, fontWeight = FontWeight.Bold,
             )
             Button(onClick = onOpen) { Text("Buka WarnetKu") }
@@ -79,7 +81,8 @@ private data class SellDraft(val voucher: WarnetVoucher)
 fun WarnetKuTab() {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
-    var state by remember { mutableStateOf(WarnetKuStore.load(context)) }
+    remember { WarnetKuStore.load(context) }
+    val state = WarnetKuStore.state.collectAsState().value ?: WarnetKuLogic.defaultState()
     var ops by remember { mutableStateOf(WarnetOpsStore.load(context)) }
     var section by remember { mutableStateOf("Dashboard") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -90,9 +93,11 @@ fun WarnetKuTab() {
     var receipt by remember { mutableStateOf<String?>(null) }
 
     fun update(next: WarnetState) {
-        val previousIds = state.transactions.map { it.id }.toSet()
+        val previous = WarnetKuStore.state.value ?: state
+        val previousIds = previous.transactions.map { it.id }.toSet()
         val added = next.transactions.filter { it.id !in previousIds && it.amount > 0 }
-        state = next
+        // Simpan dulu ke sumber tunggal: Dashboard/Pemasukan/history langsung ikut berubah.
+        WarnetKuStore.save(context, next)
         if (added.size == 1) {
             val tx = added.first()
             WarnetOpsNotifications.show(
@@ -102,7 +107,6 @@ fun WarnetKuTab() {
                 991005,
             )
         }
-        WarnetKuStore.save(context, next)
         WarnetOpsNotifications.scheduleThresholds(context, next, ops)
         val low = WarnetOpsLogic.lowStockVouchers(next, ops.settings.lowStockThreshold)
         if (low.isNotEmpty()) {
@@ -261,7 +265,11 @@ fun WarnetKuTab() {
                         category = if (draft.kind == WarnetUnitKind.PC) "Billing PC" else "Sewa HP",
                         amount = paid, method = method,
                         note = "${draft.unitName} · $customer · $minutes menit",
-                        refId = session.id,
+                        refId = session.id, customer = customer,
+                        operator = ops.shifts.firstOrNull { it.endedAt == 0L }?.operator.orEmpty(),
+                        items = CashBookLogic.encodeItems(listOf(
+                            (if (draft.kind == WarnetUnitKind.PC) "PC ${minutes / 60} jam" else "Sewa HP ${minutes / 60} jam") to paid,
+                        )),
                     )
                 ) else emptyList()
                 update(state.copy(
@@ -304,7 +312,11 @@ fun WarnetKuTab() {
                         id = UUID.randomUUID().toString(), at = System.currentTimeMillis(),
                         category = "Tambah waktu", amount = paid, method = method,
                         note = "${draft.session.unitName} · +$minutes menit",
-                        refId = draft.session.id,
+                        refId = draft.session.id, customer = draft.session.customer,
+                        operator = ops.shifts.firstOrNull { it.endedAt == 0L }?.operator.orEmpty(),
+                        items = CashBookLogic.encodeItems(listOf(
+                            (if (draft.session.kind == WarnetUnitKind.PC) "PC ${minutes / 60} jam" else "Sewa HP ${minutes / 60} jam") to paid,
+                        )),
                     )
                 ) else emptyList()
                 update(state.copy(
@@ -361,7 +373,11 @@ fun WarnetKuTab() {
                             id = UUID.randomUUID().toString(), at = finished.endedAt,
                             category = "Pelunasan billing", amount = paidNow, method = method,
                             note = "${draft.session.unitName} · ${draft.session.customer}",
-                            refId = draft.session.id,
+                            refId = draft.session.id, customer = draft.session.customer,
+                            operator = ops.shifts.firstOrNull { it.endedAt == 0L }?.operator.orEmpty(),
+                            items = CashBookLogic.encodeItems(listOf(
+                                (if (draft.session.kind == WarnetUnitKind.PC) "PC pelunasan" else "Sewa HP pelunasan") to paidNow,
+                            )),
                         )
                     ) else emptyList()
                     update(state.copy(
@@ -422,7 +438,11 @@ fun WarnetKuTab() {
                         id = UUID.randomUUID().toString(), at = soldAt,
                         category = "Voucher Wi-Fi", amount = paid, method = method,
                         note = "${sold.code} · ${WarnetKuLogic.voucherLabel(sold.durationMinutes)} · $customer",
-                        refId = sold.id,
+                        refId = sold.id, customer = customer.ifBlank { "Pelanggan" },
+                        operator = ops.shifts.firstOrNull { it.endedAt == 0L }?.operator.orEmpty(),
+                        items = CashBookLogic.encodeItems(listOf(
+                            "Voucher ${WarnetKuLogic.voucherLabel(sold.durationMinutes)}" to paid,
+                        )),
                     )
                     update(state.copy(
                         vouchers = state.vouchers.map { if (it.id == sold.id) sold else it },
@@ -569,11 +589,11 @@ private fun WarnetDashboard(state: WarnetState, now: Long) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MetricCard(
-                    "Pendapatan hari ini",
-                    WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(state, now)),
+                    "Pemasukan hari ini",
+                    WarnetKuLogic.rupiah(CashBookLogic.totalToday(state, now)),
                     Modifier.weight(1f),
                 )
-                MetricCard("Transaksi", state.transactions.count { sameDay(it.at, now) }.toString(), Modifier.weight(1f))
+                MetricCard("Transaksi", CashBookLogic.countToday(state, now).toString(), Modifier.weight(1f))
             }
         }
         item {
@@ -933,7 +953,7 @@ private fun HistorySection(state: WarnetState) {
         item {
             Text("Riwayat WarnetKu", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
-                "Pendapatan hari ini ${WarnetKuLogic.rupiah(WarnetKuLogic.revenueToday(state, System.currentTimeMillis()))}",
+                "Pemasukan hari ini ${WarnetKuLogic.rupiah(CashBookLogic.totalToday(state, System.currentTimeMillis()))}",
                 color = Brand.Lime,
             )
         }

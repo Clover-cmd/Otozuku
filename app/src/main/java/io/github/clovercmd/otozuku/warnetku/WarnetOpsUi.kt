@@ -336,7 +336,8 @@ private fun PcControlDialog(
                                             UUID.randomUUID().toString(), started.startedAt,
                                             "Billing PC", price, "Tunai",
                                             "${cell.name} · ${started.customer} · $minutes menit",
-                                            started.id,
+                                            started.id, customer = started.customer,
+                                            items = CashBookLogic.encodeItems(listOf("PC ${minutes / 60} jam" to price)),
                                         )
                                     ) + state.transactions,
                                 ))
@@ -366,6 +367,8 @@ private fun PcControlDialog(
                                             UUID.randomUUID().toString(),
                                             System.currentTimeMillis(), "Tambah waktu", extra,
                                             "Tunai", "${cell.name} · +$minutes menit", session.id,
+                                            customer = session.customer,
+                                            items = CashBookLogic.encodeItems(listOf("PC ${minutes / 60} jam" to extra)),
                                         )
                                     ) + state.transactions,
                                 ))
@@ -448,6 +451,10 @@ fun CashierSection(
         item {
             Text("Kasir satu layar", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("PC, sewa HP, voucher, makanan, minuman, dan print dalam satu transaksi.", color = Brand.Muted)
+            Text(
+                "Pemasukan hari ini ${WarnetKuLogic.rupiah(CashBookLogic.totalToday(state, System.currentTimeMillis()))} · tersinkron ke Dashboard & Pemasukan",
+                color = Brand.Lime, fontWeight = FontWeight.Bold,
+            )
             val low = WarnetOpsLogic.lowStockVouchers(state, ops.settings.lowStockThreshold)
             if (low.isNotEmpty()) {
                 Text(

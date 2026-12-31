@@ -64,6 +64,9 @@ object CashBookLogic {
 
     fun totalToday(state: WarnetState, now: Long): Int = total(state, CashPeriod.HARI_INI, now)
 
+    fun countToday(state: WarnetState, now: Long): Int =
+        range(CashPeriod.HARI_INI, now).let { (from, until) -> incomeIn(state, from, until).size }
+
     fun totalYesterday(state: WarnetState, now: Long): Int {
         val today = startOfDay(now)
         return incomeIn(state, today - 86_400_000L, today).sumOf { it.amount }
@@ -85,9 +88,9 @@ object CashBookLogic {
         else -> "Lainnya"
     }
 
-    private fun sourceOfCategory(category: String): String = when {
-        category.contains("PC", true) -> "PC"
-        category.contains("HP", true) -> "Sewa HP"
+    private fun sourceOfCategory(category: String, note: String = ""): String = when {
+        category.contains("PC", true) || note.startsWith("PC ") -> "PC"
+        category.contains("HP", true) || note.startsWith("HP ") -> "Sewa HP"
         category.contains("Voucher", true) -> "Voucher Wi-Fi"
         category.contains("Makanan", true) || category.contains("Minuman", true) -> "Makanan/minuman"
         category.contains("Print", true) -> "Print"
@@ -100,7 +103,7 @@ object CashBookLogic {
         range(period, now).let { (from, until) -> incomeIn(state, from, until) }.forEach { tx ->
             val items = decodeItems(tx.items)
             if (items.isEmpty()) {
-                val source = sourceOfCategory(tx.category)
+                val source = sourceOfCategory(tx.category, tx.note)
                 totals[source] = (totals[source] ?: 0) + tx.amount
             } else {
                 items.forEach { (name, price) ->

@@ -3,6 +3,7 @@ package io.github.clovercmd.otozuku
 import io.github.clovercmd.otozuku.warnetku.CashBookLogic
 import io.github.clovercmd.otozuku.warnetku.CashPeriod
 import io.github.clovercmd.otozuku.warnetku.WarnetState
+import io.github.clovercmd.otozuku.warnetku.WarnetKuLogic
 import io.github.clovercmd.otozuku.warnetku.WarnetTransaction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -52,5 +53,31 @@ class WarnetIncomeTest {
         assertTrue(ranks.any { it.name == "PC 2 jam" && it.revenue == 5000 })
         assertEquals(1, CashBookLogic.history(s, "andi", CashPeriod.HARI_INI, now).size)
         assertEquals(2, CashBookLogic.history(s, "", CashPeriod.HARI_INI, now).size)
+    }
+
+    @Test
+    fun cashierCheckoutSyncsDashboardIncomeHistorySourcesAndRanks() {
+        val before = state()
+        val checkout = WarnetTransaction(
+            "checkout", now, "Kasir", 7000, "Tunai", "PC 1 jam, Minuman",
+            customer = "Budi",
+            items = CashBookLogic.encodeItems(listOf("PC 1 jam" to 3000, "Minuman" to 4000)),
+        )
+        val after = before.copy(transactions = listOf(checkout) + before.transactions)
+        // Dashboard, tab Pemasukan, dan notifikasi membaca total yang sama.
+        assertEquals(CashBookLogic.totalToday(after, now), WarnetKuLogic.revenueToday(after, now))
+        assertEquals(17_000, CashBookLogic.totalToday(after, now))
+        assertEquals(3, CashBookLogic.countToday(after, now))
+        assertEquals(8000, CashBookLogic.bySource(after, CashPeriod.HARI_INI, now).toMap()["PC"])
+        assertTrue(CashBookLogic.productRanks(after, CashPeriod.HARI_INI, now).any { it.name == "PC 1 jam" })
+        assertEquals(1, CashBookLogic.history(after, "budi", CashPeriod.HARI_INI, now).size)
+    }
+
+    @Test
+    fun legacyExtendTransactionCountsAsPcSource() {
+        val s = WarnetState(transactions = listOf(
+            WarnetTransaction("x", now, "Tambah waktu", 3000, "Tunai", "PC 3 · +60 menit"),
+        ))
+        assertEquals(3000, CashBookLogic.bySource(s, CashPeriod.HARI_INI, now).toMap()["PC"])
     }
 }
