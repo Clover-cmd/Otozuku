@@ -90,7 +90,18 @@ fun WarnetKuTab() {
     var receipt by remember { mutableStateOf<String?>(null) }
 
     fun update(next: WarnetState) {
+        val previousIds = state.transactions.map { it.id }.toSet()
+        val added = next.transactions.filter { it.id !in previousIds && it.amount > 0 }
         state = next
+        if (added.size == 1) {
+            val tx = added.first()
+            WarnetOpsNotifications.show(
+                context, "Pemasukan ${WarnetKuLogic.rupiah(tx.amount)}",
+                "${tx.category} · ${tx.method} · total hari ini " +
+                    WarnetKuLogic.rupiah(CashBookLogic.totalToday(next, System.currentTimeMillis())),
+                991005,
+            )
+        }
         WarnetKuStore.save(context, next)
         WarnetOpsNotifications.scheduleThresholds(context, next, ops)
         val low = WarnetOpsLogic.lowStockVouchers(next, ops.settings.lowStockThreshold)
@@ -155,7 +166,7 @@ fun WarnetKuTab() {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             listOf(
-                "Dashboard", "Asisten", "Peta PC", "Kasir", "Laporan", "Internet", "Antrean", "Shift",
+                "Dashboard", "Asisten", "Peta PC", "Kasir", "Pemasukan", "Laporan", "Internet", "Antrean", "Shift",
                 "Kesehatan", "Pelanggan", "Smart Billing", "PC", "HP",
                 "Voucher", "Riwayat", "Atur",
             ).forEach { item ->
@@ -173,6 +184,7 @@ fun WarnetKuTab() {
             "Internet" -> InternetSection()
             "Peta PC" -> PcMapSection(state, now) { update(it) }
             "Kasir" -> CashierSection(state, ops) { update(it) }
+            "Pemasukan" -> IncomeSection(state, now)
             "Antrean" -> BookingSection(state, ops) { updateOps(it) }
             "Shift" -> ShiftSection(state, ops) { updateOps(it) }
             "Kesehatan" -> HealthSection(state, ops) { updateOps(it) }

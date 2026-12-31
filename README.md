@@ -22,6 +22,17 @@ APK tersedia di [GitHub Releases](https://github.com/Clover-cmd/otozuku/releases
 > berubah di versi berikutnya, kamu mungkin perlu uninstall versi lama
 > sebelum update.
 
+## v2.4 — Pemasukan dan kembalian bergambar
+
+Tab Pemasukan baru (pemasukan saja, tanpa pengeluaran): total pemasukan hari
+ini satu angka besar, perbandingan kemarin, total 7 hari dan bulan ini,
+rincian sumber (PC, sewa HP, voucher Wi-Fi, makanan/minuman, print), produk
+terlaris, dan history transaksi yang bisa dicari/difilter per periode.
+Setiap transaksi pemasukan baru memicu notifikasi berisi nominal dan total
+hari ini. Kasir satu layar kini menampilkan total dan kembalian besar,
+tombol uang cepat, dan saran pecahan kembalian dengan ilustrasi uang generik
+berwarna per nominal (bukan salinan desain uang asli).
+
 ## v2.3 — Laporan, internet, asisten, kembalian
 
 Laporan keuangan lengkap (grafik harian 7 hari, mingguan 8 minggu, bulanan

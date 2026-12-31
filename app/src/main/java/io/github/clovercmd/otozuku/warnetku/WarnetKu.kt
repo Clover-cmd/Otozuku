@@ -79,6 +79,10 @@ data class WarnetTransaction(
     val method: String,
     val note: String,
     val refId: String = "",
+    val customer: String = "",
+    val operator: String = "",
+    /** Item terstruktur "nama|harga;nama|harga" untuk history dan produk terlaris. */
+    val items: String = "",
 )
 
 data class WarnetState(
@@ -235,7 +239,9 @@ object WarnetKuLogic {
             transactions.put(JSONObject()
                 .put("id", t.id).put("at", t.at).put("category", t.category)
                 .put("amount", t.amount).put("method", t.method)
-                .put("note", t.note).put("refId", t.refId))
+                .put("note", t.note).put("refId", t.refId)
+                .put("customer", t.customer).put("operator", t.operator)
+                .put("items", t.items))
         }
         return JSONObject()
             .put("app", "Otozuku")
@@ -317,6 +323,9 @@ object WarnetKuLogic {
                     method = t.optString("method"),
                     note = t.optString("note"),
                     refId = t.optString("refId"),
+                    customer = t.optString("customer"),
+                    operator = t.optString("operator"),
+                    items = t.optString("items"),
                 )
             }
         }.orEmpty()

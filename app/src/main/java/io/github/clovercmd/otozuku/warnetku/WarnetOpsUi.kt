@@ -529,7 +529,11 @@ fun CashierSection(
                             )
                         }
                     }
-                    Text("Total ${WarnetKuLogic.rupiah(total)}", color = Brand.Lime, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Total ${WarnetKuLogic.rupiah(total)}",
+                        color = Brand.Lime, fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
                     // Kalkulator kembalian
                     OutlinedTextField(
                         value = paidText,
@@ -567,15 +571,15 @@ fun CashierSection(
                             Text(
                                 "Kembalian ${WarnetKuLogic.rupiah(change)}",
                                 color = Brand.Lime, fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.displaySmall,
                             )
                             if (change > 0) {
-                                Text(
-                                    "Saran pecahan: " + ChangeLogic.breakdown(change)
-                                        .joinToString(" + ") {
-                                            "${it.second} x ${WarnetKuLogic.rupiah(it.first)}"
-                                        },
-                                    color = Brand.Muted,
-                                )
+                                Text("Saran pecahan kembalian:", color = Brand.Muted)
+                                ChangeLogic.breakdown(change).chunked(3).forEach { row ->
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        row.forEach { (denom, count) -> MoneyArt(denom, count) }
+                                    }
+                                }
                             }
                         }
                     }
@@ -614,6 +618,9 @@ fun CashierSection(
                                 UUID.randomUUID().toString(), System.currentTimeMillis(),
                                 "Kasir", total, method,
                                 notes.joinToString(", ") + " · " + customer.ifBlank { "Pelanggan" },
+                                customer = customer.ifBlank { "Pelanggan" },
+                                operator = ops.shifts.firstOrNull { it.endedAt == 0L }?.operator.orEmpty(),
+                                items = CashBookLogic.encodeItems(cart),
                             )
                             next = next.copy(transactions = listOf(transaction) + next.transactions)
                             onUpdate(next)
