@@ -148,10 +148,18 @@ object WarnetOpsLogic {
         else -> "Kontrol live terkunci: database/skema Smart Billing belum terverifikasi di PC kasir."
     }
 
-    fun lowStockVouchers(state: WarnetState, threshold: Int): List<Pair<Int, Int>> =
-        WarnetKuLogic.voucherPresets(state.settings).map { (duration, _) ->
-            duration to WarnetKuLogic.voucherStock(state, duration)
-        }.filter { it.second <= threshold }
+    fun lowStockVouchers(state: WarnetState, threshold: Int): List<Pair<Int, Int>> {
+        // Hanya durasi yang pernah diisi stoknya. Durasi yang belum pernah
+        // diinput bukan "hampir habis" — memperingatkannya tiap transaksi
+        // cuma jadi notifikasi berisik (terlihat di pemakaian kasir nyata
+        // 2027-01-01: lima transaksi PC, lima peringatan stok 0 yang sama).
+        val everStocked = state.vouchers.map { it.durationMinutes }.toSet()
+        return WarnetKuLogic.voucherPresets(state.settings)
+            .filter { (duration, _) -> duration in everStocked }
+            .map { (duration, _) ->
+                duration to WarnetKuLogic.voucherStock(state, duration)
+            }.filter { it.second <= threshold }
+    }
 
     fun shiftRevenue(state: WarnetState, shift: WarnetShift, until: Long): Int =
         state.transactions

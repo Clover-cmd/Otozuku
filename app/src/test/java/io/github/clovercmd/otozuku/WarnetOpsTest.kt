@@ -75,7 +75,14 @@ class WarnetOpsTest {
         )
         val low = WarnetOpsLogic.lowStockVouchers(state, 5)
         assertTrue(low.contains(240 to 2))
-        assertTrue(low.contains(1440 to 0))
+        // Durasi yang belum pernah diisi stoknya tidak diperingatkan.
+        assertTrue(low.none { it.first == 1440 })
+    }
+
+    @Test
+    fun lowStockSilentWhenVouchersNeverStocked() {
+        // Kasir PC saja, voucher belum pernah diinput: tidak ada peringatan.
+        assertTrue(WarnetOpsLogic.lowStockVouchers(WarnetState(), 5).isEmpty())
     }
 
     @Test

@@ -121,7 +121,10 @@ fun WarnetKuTab() {
         }
         WarnetOpsNotifications.scheduleThresholds(context, next, ops)
         val low = WarnetOpsLogic.lowStockVouchers(next, ops.settings.lowStockThreshold)
-        if (low.isNotEmpty()) {
+        val previousLow = WarnetOpsLogic.lowStockVouchers(previous, ops.settings.lowStockThreshold)
+        // Ingatkan sekali saat stok baru menipis/berubah, bukan diulang
+        // pada setiap transaksi kasir berikutnya.
+        if (low.isNotEmpty() && low != previousLow) {
             WarnetOpsNotifications.show(
                 context, "Stok voucher hampir habis",
                 low.joinToString { "${WarnetKuLogic.voucherLabel(it.first)} sisa ${it.second}" },
